@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>开关 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">表单 / 输入</div>
+        <h1 class="detail-title">开关</h1>
+        <div class="detail-en">switch / toggle</div>
+      </div>
+
+      <!-- 自绘 SVG 插画：两个开关，左关右开，圆点滑动 -->
+      <div class="illustration">
+        <svg viewBox="0 0 320 200" width="320" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" result="n"/>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8"/>
+            </filter>
+          </defs>
+
+          <!-- 关态开关（左）：灰色槽 + 圆点在左 -->
+          <g filter="url(#rough)">
+            <rect x="40" y="70" width="90" height="40" rx="20" fill="#d4cdbf" stroke="#a89c8e" stroke-width="2"/>
+            <circle cx="60" cy="90" r="14" fill="#f4f1ea" stroke="#a89c8e" stroke-width="2"/>
+            <!-- "关"字位 -->
+            <rect x="84" y="86" width="28" height="4" rx="1" fill="#9a9389"/>
+          </g>
+
+          <!-- 中间拨动箭头（anim-pull 左右拨动感）-->
+          <g class="anim-pull" style="transform-origin:160px 90px">
+            <path d="M150 90 l18 0 m-6 -6 l6 6 l-6 6" stroke="#b08968" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+
+          <!-- 开态开关（右）：豆沙绿槽 + 圆点在右 -->
+          <g filter="url(#rough)" class="anim-fade">
+            <rect x="190" y="70" width="90" height="40" rx="20" fill="#7d8b6e" stroke="#6b785e" stroke-width="2"/>
+            <circle cx="260" cy="90" r="14" fill="#f4f1ea" stroke="#6b785e" stroke-width="2"/>
+            <!-- "开"字位 -->
+            <rect x="204" y="86" width="28" height="4" rx="1" fill="#f4f1ea"/>
+          </g>
+
+          <!-- 下方标签说明 -->
+          <g opacity="0.7">
+            <rect x="58" y="130" width="40" height="3" rx="1" fill="#9a9389"/>
+            <rect x="226" y="130" width="40" height="3" rx="1" fill="#7d8b6e"/>
+          </g>
+
+          <!-- 上方手指/拨动暗示 -->
+          <g class="anim-fade">
+            <path d="M260 50 l0 12" stroke="#b08968" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 3"/>
+            <circle cx="260" cy="46" r="2" fill="#b08968"/>
+          </g>
+        </svg>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>一个能左右拨的滑块，表示某项功能"开"还是"关"。像实体开关一样，拨一下就切换状态，没有中间态。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>多选框（checkbox）</b>：方框打勾，表示"要/不要"。开关是滑动的、表示"开/关一个即时生效的功能"（比如夜间模式），感觉更像物理开关。</li>
+          <li><b>单选按钮（radio）</b>：几个里选一个，互相排斥。开关只管自己一个项的开合，不和别人联动。</li>
+          <li><b>按钮（button）</b>：点一下触发一次动作。开关是切换"持续的状态"，拨到开就一直开着，再拨才关。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-switch">复制</button>
+          <div id="prompt-switch">做一个开关（switch）：
+- 关态：灰色槽，圆点在左；开态：豆沙绿槽，圆点在右
+- 点击切换，圆点带滑动动画（约 0.2s）平滑滑过去
+- 槽的颜色也跟着从灰变绿
+- 切换后立即生效（比如打开夜间模式），不用额外点保存
+- 状态有明确的"开/关"语义，别让人猜
+- 当前是哪个状态，一眼能看出来（颜色 + 圆点位置）</div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-2);margin-top:14px">
+          几个一定要告诉 AI 的坑：① 开关是用来切"即时生效"的状态（像夜间模式、消息提醒），需要点"保存"才提交的表单选项，更适合用多选框；② 开关旁边一定要有文字标签说明这是什么的开关，光一个滑块用户看不懂；③ 切换要有反馈，要么立刻看到效果，要么短暂提示"已开启"，别拨了没动静；④ 不要做"半开"的中间态，开关就是非开即关。
+        </p>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 开关 / switch。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

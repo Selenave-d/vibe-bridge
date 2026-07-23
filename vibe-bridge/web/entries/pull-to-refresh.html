@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>下拉刷新 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">滚动 / 列表</div>
+        <h1 class="detail-title">下拉刷新</h1>
+        <div class="detail-en">pull-to-refresh</div>
+      </div>
+
+      <!-- 自绘 SVG 插画：表现"顶部下拉、转圈、刷新" -->
+      <div class="illustration">
+        <svg viewBox="0 0 320 200" width="300" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="rough2" x="-5%" y="-5%" width="110%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" result="n"/>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8"/>
+            </filter>
+          </defs>
+
+          <!-- 手机外框（粗粝手绘线）-->
+          <rect x="110" y="14" width="100" height="172" rx="12" fill="none" stroke="#8a9aa8" stroke-width="2" filter="url(#rough2)"/>
+
+          <!-- 下拉的刷新提示区：带 pull 动画（往下拽的感觉）-->
+          <g class="anim-pull" style="transform-origin:160px 30px">
+            <circle cx="160" cy="34" r="8" fill="none" stroke="#7d8b6e" stroke-width="2"/>
+            <path d="M160 30 l0 8 m-3 -3 l3 3 l3 -3" stroke="#7d8b6e" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+
+          <!-- 列表内容（被往下推的样子）-->
+          <g filter="url(#rough2)">
+            <rect x="124" y="56"  width="72" height="20" rx="2" fill="#ebe7dd" stroke="#c9a89b" stroke-width="1.5"/>
+            <rect x="132" y="63"  width="40" height="2.5" rx="1" fill="#a89c8e"/>
+
+            <rect x="124" y="82"  width="72" height="20" rx="2" fill="#ebe7dd" stroke="#c9a89b" stroke-width="1.5"/>
+            <rect x="132" y="89"  width="50" height="2.5" rx="1" fill="#a89c8e"/>
+
+            <rect x="124" y="108" width="72" height="20" rx="2" fill="#ebe7dd" stroke="#c9a89b" stroke-width="1.5"/>
+            <rect x="132" y="115" width="36" height="2.5" rx="1" fill="#a89c8e"/>
+
+            <rect x="124" y="134" width="72" height="20" rx="2" fill="#ebe7dd" stroke="#c9a89b" stroke-width="1.5" class="anim-fade"/>
+            <rect x="132" y="141" width="44" height="2.5" rx="1" fill="#a89c8e"/>
+          </g>
+
+          <!-- 手指/下拉手势暗示 -->
+          <path d="M160 4 l0 8 M156 8 l4 4 l4 -4" stroke="#b08968" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>在页面（或列表）顶部用手指往下拽，拽过一定距离松手，就自动刷新当前内容。几乎只在手机/触屏上出现。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>无限滚动</b>：滑到列表底部，加载更多旧内容。下拉刷新是在顶部往下拽，刷新当前内容。一个续命、一个刷新，方向相反。</li>
+          <li><b>刷新按钮</b>：页面上有个刷新图标，点一下刷新。下拉刷新是拽页面刷新，没有按钮，更符合手机操作习惯。</li>
+          <li><b>桌面端一般没有下拉刷新</b>：这是手机/触屏的交互，电脑网页上别硬塞。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-2">复制</button>
+          <div id="prompt-2">给这个页面/列表加下拉刷新（仅移动端）：
+- 手指在顶部往下拽，页面跟着下移，顶部露出刷新提示（转圈 + 文字）
+- 下拽超过一定距离（约 60-80px），提示变成"松手刷新"
+- 松手后触发刷新：转圈 + 请求最新数据
+- 数据拿到后，内容更新，页面自动缩回原位
+- 刷新失败要提示，别让转圈一直转</div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-2);margin-top:14px">
+          几个一定要告诉 AI 的坑：① 只做移动端，桌面端不要做；② 刷新中的状态要有，别让用户不知道在不在刷新；③ 刷新失败要给明确提示，别静默失败；④ 刷新的是"当前页最新数据"，不是"加载更多"——别和无限滚动搞混。
+        </p>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 下拉刷新 / pull-to-refresh。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

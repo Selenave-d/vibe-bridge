@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>模态框 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">反馈 / 弹层</div>
+        <h1 class="detail-title">模态框</h1>
+        <div class="detail-en">modal / dialog</div>
+      </div>
+
+      <!-- 自绘 SVG 插画：半透明遮罩盖住整页，中间浮一个带标题/内容/按钮的卡片，静态叠层 -->
+      <div class="illustration">
+        <svg viewBox="0 0 320 200" width="320" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" result="n"/>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8"/>
+            </filter>
+          </defs>
+
+          <!-- 背后的页面（被压暗）-->
+          <rect x="30" y="20" width="260" height="160" rx="4" fill="#ebe7dd" stroke="#d4cdbf" stroke-width="1.5" filter="url(#rough)"/>
+          <g filter="url(#rough)" opacity="0.5">
+            <rect x="44" y="34" width="100" height="5" rx="1" fill="#a89c8e"/>
+            <rect x="44" y="46" width="140" height="3" rx="1" fill="#c9a89b"/>
+            <rect x="44" y="54" width="120" height="3" rx="1" fill="#c9a89b"/>
+          </g>
+
+          <!-- 半透明遮罩层：盖住整页，fade -->
+          <rect x="30" y="20" width="260" height="160" rx="4" fill="#3a3631" opacity="0.45" class="anim-fade"/>
+
+          <!-- 中间的模态卡片 -->
+          <g filter="url(#rough)">
+            <rect x="80" y="48" width="160" height="104" rx="4" fill="#f4f1ea" stroke="#7d8b6e" stroke-width="1.8"/>
+            <!-- 标题 -->
+            <rect x="96" y="62" width="80" height="6" rx="1" fill="#3a3631"/>
+            <!-- 关闭叉（右上角）-->
+            <path d="M222 60 l8 8 m0 -8 l-8 8" stroke="#9a9389" stroke-width="1.6" stroke-linecap="round"/>
+            <!-- 正文 -->
+            <rect x="96" y="80"  width="128" height="3" rx="1" fill="#a89c8e"/>
+            <rect x="96" y="88"  width="110" height="3" rx="1" fill="#a89c8e"/>
+            <rect x="96" y="96"  width="100" height="3" rx="1" fill="#a89c8e"/>
+            <!-- 底部按钮 -->
+            <rect x="150" y="122" width="38" height="18" rx="2" fill="#ebe7dd" stroke="#a89c8e" stroke-width="1.2"/>
+            <rect x="194" y="122" width="38" height="18" rx="2" fill="#7d8b6e"/>
+            <rect x="204" y="128" width="18" height="3" rx="1" fill="#f4f1ea"/>
+          </g>
+
+          <!-- 标注：遮罩 -->
+          <text x="40" y="170" font-family="serif" font-size="9" fill="#9a9389">遮罩层</text>
+          <path d="M64 166 l24 -10" stroke="#9a9389" stroke-width="1" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>点某个按钮后，整个页面被一层半透明遮罩盖住变暗，中间浮出一张卡片，挡住背后的内容、逼用户先处理它（填表、确认、看详情）。不处理完关不掉，背后点不动。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>Toast 轻提示</b>：底部冒一下就消失，不挡操作。模态框是"必须先理我"的重交互，挡住一切。一轻一重。</li>
+          <li><b>确认框（confirm）</b>：是模态框的一种特例，专门用来问"确定要删除吗"。模态框是通用容器，里面可以是表单、详情、设置等任何东西。</li>
+          <li><b>抽屉（drawer / sheet）</b>：从侧边或底部滑出来的面板。模态框是从屏幕正中浮出、通常带遮罩。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-modal">复制</button>
+          <div id="prompt-modal">给这个页面加一个模态框：
+- 点击触发后，铺一层半透明遮罩盖住整页，中间浮出卡片
+- 卡片有标题、关闭按钮（右上角叉）、正文、底部操作按钮
+- 关闭方式：点叉、点遮罩空白区、按 Esc，三种都要支持
+- 打开时锁定背景滚动，关闭后恢复
+- 出现/消失用淡入淡出 + 轻微缩放，别突然弹出
+- 移动端宽度自适应，别超出屏幕</div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-2);margin-top:14px">
+          几个一定要告诉 AI 的坑：① 必须能用键盘 Esc 关闭、能用 Tab 在卡片内焦点循环，否则无障碍不过关；② 打开模态要锁 body 滚动，否则背后跟着滚很怪；③ 多层嵌套模态容易出 bug，能避免就避免；④ 别什么都用模态，能内联展示的就别弹。
+        </p>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 模态框 / modal。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

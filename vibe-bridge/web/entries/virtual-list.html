@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>虚拟列表 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">滚动 / 列表</div>
+        <h1 class="detail-title">虚拟列表</h1>
+        <div class="detail-en">virtual list / virtual scroll</div>
+      </div>
+
+      <!-- 自绘 SVG 插画：可视区只渲染少数几行，上下都是虚影"未渲染"，表现"万条数据只画看得见的" -->
+      <div class="illustration">
+        <svg viewBox="0 0 320 200" width="320" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" result="n"/>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8"/>
+            </filter>
+            <linearGradient id="fadeTop" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ebe7dd" stop-opacity="0.1"/>
+              <stop offset="100%" stop-color="#ebe7dd" stop-opacity="1"/>
+            </linearGradient>
+          </defs>
+
+          <!-- 滚动容器外框 -->
+          <rect x="90" y="20" width="140" height="160" rx="4" fill="none" stroke="#8a9aa8" stroke-width="1.8" stroke-dasharray="3 2" filter="url(#rough)"/>
+
+          <!-- 上方"未渲染"区：虚影条，低透明度 -->
+          <g opacity="0.3">
+            <rect x="100" y="28" width="120" height="16" rx="2" fill="#d4cdbf"/>
+            <rect x="100" y="48" width="120" height="16" rx="2" fill="#d4cdbf"/>
+            <rect x="100" y="68" width="120" height="16" rx="2" fill="#d4cdbf"/>
+          </g>
+
+          <!-- 中间"可视区"：真实渲染的几行，高亮边框，带 scroll 动画 -->
+          <g filter="url(#rough)" class="anim-scroll">
+            <rect x="96" y="90" width="128" height="20" rx="2" fill="#ebe7dd" stroke="#7d8b6e" stroke-width="1.8"/>
+            <rect x="108" y="98" width="50" height="3" rx="1" fill="#b08968"/>
+            <rect x="108" y="104" width="34" height="2.5" rx="1" fill="#c9a89b"/>
+
+            <rect x="96" y="114" width="128" height="20" rx="2" fill="#ebe7dd" stroke="#7d8b6e" stroke-width="1.8"/>
+            <rect x="108" y="122" width="64" height="3" rx="1" fill="#b08968"/>
+            <rect x="108" y="128" width="40" height="2.5" rx="1" fill="#c9a89b"/>
+
+            <rect x="96" y="138" width="128" height="20" rx="2" fill="#ebe7dd" stroke="#7d8b6e" stroke-width="1.8"/>
+            <rect x="108" y="146" width="44" height="3" rx="1" fill="#b08968"/>
+            <rect x="108" y="152" width="30" height="2.5" rx="1" fill="#c9a89b"/>
+          </g>
+
+          <!-- 下方"未渲染"区：虚影条 -->
+          <g opacity="0.3">
+            <rect x="100" y="162" width="120" height="14" rx="2" fill="#d4cdbf"/>
+          </g>
+
+          <!-- 侧边滚动条 + 可视窗口指示 -->
+          <rect x="236" y="22" width="6" height="156" rx="3" fill="#ebe7dd" stroke="#d4cdbf" stroke-width="1"/>
+          <rect x="236" y="70" width="6" height="50" rx="3" fill="#b08968" class="anim-scroll"/>
+
+          <!-- 标注：万条数据 -->
+          <text x="50" y="100" font-family="serif" font-size="10" fill="#9a9389">10000</text>
+          <text x="50" y="114" font-family="serif" font-size="10" fill="#9a9389">条数据</text>
+          <text x="40" y="150" font-family="serif" font-size="9" fill="#7d8b6e">只画看得见的</text>
+        </svg>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>当列表有成千上万条数据时，不把全部都渲染出来，只渲染"当前屏幕能看见的那几行"，滚到哪儿画到哪儿。看起来像超长列表，实际 DOM 里永远只有十来个元素，不卡。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>无限滚动（infinite scroll）</b>：解决的是"数据要分批加载"。虚拟列表解决的是"数据已经全在内存、但渲染太多会卡"。一个管数据从哪来，一个管屏幕画什么。</li>
+          <li><b>懒加载（lazy load）</b>：通常指图片滚到视野才加载。虚拟列表是连 DOM 都不创建，比图片懒加载更彻底。</li>
+          <li><b>分页（pagination）</b>：一页页翻，每次只显示一页。虚拟列表是连续滚动、视觉上是一整条，只是底层只渲染可见的。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-virtual-list">复制</button>
+          <div id="prompt-virtual-list">给这个超长列表（上万条数据）做虚拟列表渲染：
+- 只渲染当前可视区域内及附近缓冲区的行，可视区外的行不创建 DOM
+- 用一个等高的占位容器撑起总滚动高度，让滚动条长度正确
+- 滚动时根据 scrollTop 计算应该显示哪些行，动态替换 DOM 内容
+- 每行高度固定（或预先测量好），否则定位会错乱
+- 优先用现成库（如 react-window / vue-virtual-scroller），别手写</div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-2);margin-top:14px">
+          几个一定要告诉 AI 的坑：① 行高必须固定或可提前算出，变高行会让定位全乱；② 内部不要用会影响高度的异步内容（图片懒加载后撑高会跳）；③ 滚动条、跳转锚点、Ctrl+F 搜索全都会失效或需要特殊处理，别假装没事。
+        </p>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 虚拟列表 / virtual list。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

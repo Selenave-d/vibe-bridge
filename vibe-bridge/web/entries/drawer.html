@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>抽屉菜单 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">导航 / 结构</div>
+        <h1 class="detail-title">抽屉菜单</h1>
+        <div class="detail-en">drawer</div>
+      </div>
+
+      <!-- 自绘 SVG 插画：左侧抽屉滑出，右侧遮罩 -->
+      <div class="illustration">
+        <svg viewBox="0 0 320 200" width="320" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" result="n"/>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8"/>
+            </filter>
+          </defs>
+
+          <!-- 背景页面（被遮罩盖住一半，半透明灰）-->
+          <g opacity="0.5">
+            <rect x="20" y="20" width="280" height="160" rx="4" fill="#ebe7dd" stroke="#d4cdbf" stroke-width="1.5" filter="url(#rough)"/>
+            <rect x="34" y="34" width="100" height="5" rx="1" fill="#a89c8e"/>
+            <rect x="34" y="50" width="200" height="3" rx="1" fill="#c9a89b"/>
+            <rect x="34" y="58" width="180" height="3" rx="1" fill="#c9a89b"/>
+          </g>
+          <!-- 遮罩层（右侧，anim-fade）-->
+          <rect x="170" y="20" width="130" height="160" rx="0" fill="#3a3631" opacity="0.35" class="anim-fade"/>
+
+          <!-- 抽屉面板（从左滑出，anim-pull 左右滑动感）-->
+          <g class="anim-pull" style="transform-origin:120px 100px" filter="url(#rough)">
+            <rect x="20" y="20" width="150" height="160" rx="0" fill="#f4f1ea" stroke="#7d8b6e" stroke-width="2"/>
+            <!-- 阴影暗示 -->
+            <line x1="170" y1="20" x2="170" y2="180" stroke="#3a3631" stroke-width="3" opacity="0.2"/>
+
+            <!-- 抽屉里的菜单项 -->
+            <rect x="34" y="40" width="80" height="5" rx="1" fill="#7d8b6e"/>
+            <line x1="20" y1="64" x2="170" y2="64" stroke="#d4cdbf" stroke-width="1"/>
+
+            <!-- 菜单项 1（高亮当前）-->
+            <rect x="26" y="74" width="124" height="22" rx="2" fill="#7d8b6e" opacity="0.25"/>
+            <circle cx="38" cy="85" r="3" fill="#7d8b6e"/>
+            <rect x="48" y="83" width="60" height="3" rx="1" fill="#3a3631"/>
+
+            <!-- 菜单项 2 -->
+            <circle cx="38" cy="111" r="3" fill="none" stroke="#a89c8e" stroke-width="1.5"/>
+            <rect x="48" y="109" width="70" height="3" rx="1" fill="#6b645b"/>
+
+            <!-- 菜单项 3 -->
+            <circle cx="38" cy="137" r="3" fill="none" stroke="#a89c8e" stroke-width="1.5"/>
+            <rect x="48" y="135" width="56" height="3" rx="1" fill="#6b645b"/>
+
+            <!-- 菜单项 4 -->
+            <circle cx="38" cy="163" r="3" fill="none" stroke="#a89c8e" stroke-width="1.5"/>
+            <rect x="48" y="161" width="80" height="3" rx="1" fill="#6b645b"/>
+          </g>
+
+          <!-- 顶部汉堡按钮（左上角，触发器）-->
+          <g filter="url(#rough)">
+            <line x1="186" y1="32" x2="206" y2="32" stroke="#3a3631" stroke-width="2" stroke-linecap="round"/>
+            <line x1="186" y1="40" x2="206" y2="40" stroke="#3a3631" stroke-width="2" stroke-linecap="round"/>
+            <line x1="186" y1="48" x2="206" y2="48" stroke="#3a3631" stroke-width="2" stroke-linecap="round"/>
+          </g>
+
+          <!-- 滑出方向箭头 -->
+          <g class="anim-fade">
+            <path d="M196 100 l20 0 m-6 -5 l6 5 l-6 5" stroke="#b08968" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>点一个按钮（通常是左上角的汉堡 ☰），一块菜单面板从屏幕侧边滑出来盖在内容上，背后内容被半透明遮罩盖住。再点遮罩或关闭键就滑回去。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>模态弹窗（modal）</b>：从中间弹出，通常居中、带明确"确定/取消"按钮，强制你处理。抽屉是从侧边滑出、偏导航用途，更轻。</li>
+          <li><b>顶部下拉菜单</b>：从顶部某按钮下方展开一列选项，通常较短。抽屉是整块侧边面板，能放更多内容。</li>
+          <li><b>手风琴（accordion）</b>：内容区里垂直展开折叠。抽屉是覆盖在页面上的浮层，有遮罩、会挡住原内容。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-drawer">复制</button>
+          <div id="prompt-drawer">做一个侧边抽屉菜单：
+- 左上角汉堡按钮 ☰ 触发，点开后菜单从左侧滑出
+- 菜单滑出的同时，背后出现半透明遮罩盖住原内容
+- 点遮罩、或点菜单里的关闭按钮、或按 Esc，菜单滑回去、遮罩消失
+- 滑动用过渡动画（约 0.25s），别瞬间出现/消失
+- 菜单里的项点击后跳转，同时自动收起抽屉
+- 抽屉打开时禁止背景内容滚动</div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-2);margin-top:14px">
+          几个一定要告诉 AI 的坑：① 必须有遮罩层，而且点遮罩要能关闭，这是基本习惯；② 打开抽屉时背景要禁止滚动，否则背后内容跟着滚很乱；③ 动画时间别太长（0.2-0.3s），否则显得卡；④ Esc 键关闭要支持，键盘用户和桌面端都依赖它；⑤ 关闭后焦点要回到触发按钮上，否则用键盘的人会"丢"焦点；⑥ z-index 层级要够高，别被别的浮层盖住。
+        </p>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 抽屉菜单 / drawer。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

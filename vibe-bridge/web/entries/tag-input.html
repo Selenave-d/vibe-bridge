@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>标签输入 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">表单 / 输入</div>
+        <h1 class="detail-title">标签输入</h1>
+        <div class="detail-en">tag input</div>
+      </div>
+
+      <!-- 自绘 SVG 插画：输入框 + 已成型的几个标签 + 回车变标签 -->
+      <div class="illustration">
+        <svg viewBox="0 0 320 200" width="320" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" result="n"/>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8"/>
+            </filter>
+          </defs>
+
+          <!-- 输入框外框 -->
+          <rect x="30" y="60" width="260" height="80" rx="4" fill="#ebe7dd" stroke="#7d8b6e" stroke-width="2" filter="url(#rough)"/>
+
+          <!-- 已成型的标签 1（带小叉）-->
+          <g filter="url(#rough)">
+            <rect x="42" y="74" width="56" height="22" rx="11" fill="#7d8b6e"/>
+            <rect x="52" y="82" width="26" height="3" rx="1" fill="#f4f1ea"/>
+            <!-- 关闭小叉 -->
+            <path d="M86 80 l4 4 m0 -4 l-4 4" stroke="#f4f1ea" stroke-width="1.5" stroke-linecap="round"/>
+          </g>
+
+          <!-- 已成型的标签 2 -->
+          <g filter="url(#rough)">
+            <rect x="104" y="74" width="48" height="22" rx="11" fill="#b08968"/>
+            <rect x="112" y="82" width="22" height="3" rx="1" fill="#f4f1ea"/>
+            <path d="M140 80 l4 4 m0 -4 l-4 4" stroke="#f4f1ea" stroke-width="1.5" stroke-linecap="round"/>
+          </g>
+
+          <!-- 正在输入的文字 + 光标 + 即将成型（anim-fade 呼吸表示在输入）-->
+          <g class="anim-fade" filter="url(#rough)">
+            <rect x="160" y="74" width="44" height="22" rx="11" fill="none" stroke="#c9a89b" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <rect x="168" y="82" width="20" height="3" rx="1" fill="#8a9aa8"/>
+            <line x1="192" y1="78" x2="192" y2="92" stroke="#8a9aa8" stroke-width="1.5"/>
+          </g>
+
+          <!-- 回车键暗示（anim-pull 按动感）-->
+          <g class="anim-pull" style="transform-origin:240px 150px">
+            <rect x="214" y="138" width="52" height="22" rx="3" fill="#3a3631" filter="url(#rough)"/>
+            <rect x="224" y="146" width="32" height="3" rx="1" fill="#e8e3d8"/>
+            <!-- 回车箭头 -->
+            <path d="M232 142 l-4 4 l4 4" stroke="#e8e3d8" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+
+          <!-- 上方文字提示："输入后回车" -->
+          <g opacity="0.8">
+            <rect x="120" y="32" width="80" height="3" rx="1" fill="#b08968"/>
+            <path d="M160 38 l0 18" stroke="#b08968" stroke-width="1.2" stroke-dasharray="2 3"/>
+          </g>
+
+          <!-- 下方已有标签计数提示 -->
+          <g opacity="0.6">
+            <rect x="42" y="118" width="60" height="3" rx="1" fill="#9a9389"/>
+          </g>
+        </svg>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>在一个框里打字，敲回车（或逗号）就把刚打的字变成一个小标签贴进框里，能贴好几个。常用在"添加标签/关键词"的场景。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>普通输入框</b>：打一段文字就是一段，没有"分块"概念。标签输入是把每个词变成独立的小块（标签），可单独删除。</li>
+          <li><b>下拉选择器</b>：从固定列表里挑。标签输入是自己打字生成，内容是开放的不是预设的。</li>
+          <li><b>多选框</b>：勾选给定的几个。标签输入是用户自由输入任意文本成标签。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-tag">复制</button>
+          <div id="prompt-tag">做一个标签输入框：
+- 框内可以打字，按回车或逗号把当前输入变成一个标签（小药丸样式，带 ×）
+- 标签贴在框内左侧，光标始终在最右可继续输入
+- 点标签上的 × 删除该标签；退格键在输入为空时删除最后一个标签
+- 支持设置最大数量（比如最多 5 个），满了不能再加
+- 重复的标签不重复添加
+- 输入为空时不生成空标签</div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-2);margin-top:14px">
+          几个一定要告诉 AI 的坑：① 触发成标签的键要约定清楚（一般回车 + 逗号），别只用回车，否则用户打完逗号还在框里就提交了会乱；② 空内容别生成空标签，要去空格再判断；③ 退格删除最后一个标签是很顺手的功能，别忘了做；④ 重复标签要去重，否则一堆一样的很难看；⑤ 标签数量要有限制，否则框会被撑爆；⑥ 标签里的 × 删除按钮点击区域要够大，别小到点不准。
+        </p>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 标签输入 / tag input。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

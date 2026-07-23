@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>日期选择器 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">表单 / 输入</div>
+        <h1 class="detail-title">日期选择器</h1>
+        <div class="detail-en">date picker</div>
+      </div>
+
+      <!-- 自绘 SVG 插画：输入框 + 弹出日历 -->
+      <div class="illustration">
+        <svg viewBox="0 0 320 200" width="320" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" result="n"/>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8"/>
+            </filter>
+          </defs>
+
+          <!-- 顶部输入框（显示选中的日期）-->
+          <g filter="url(#rough)">
+            <rect x="70" y="14" width="180" height="30" rx="3" fill="#ebe7dd" stroke="#7d8b6e" stroke-width="1.8"/>
+            <rect x="84" y="25" width="90" height="5" rx="1" fill="#3a3631"/>
+            <!-- 日历小图标 -->
+            <rect x="214" y="22" width="16" height="14" rx="1.5" fill="none" stroke="#7d8b6e" stroke-width="1.5"/>
+            <line x1="214" y1="27" x2="230" y2="27" stroke="#7d8b6e" stroke-width="1.5"/>
+            <line x1="219" y1="20" x2="219" y2="24" stroke="#7d8b6e" stroke-width="1.5"/>
+            <line x1="225" y1="20" x2="225" y2="24" stroke="#7d8b6e" stroke-width="1.5"/>
+          </g>
+
+          <!-- 弹出的日历面板（anim-rise 向下冒出）-->
+          <g class="anim-rise" filter="url(#rough)">
+            <rect x="40" y="54" width="240" height="130" rx="4" fill="#f4f1ea" stroke="#b08968" stroke-width="1.8"/>
+
+            <!-- 月份头：左右切换箭头 + "2026 年 7 月" -->
+            <path d="M58 74 l-6 5 l6 5" stroke="#6b645b" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M262 74 l6 5 l-6 5" stroke="#6b645b" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="120" y="71" width="80" height="5" rx="1" fill="#3a3631"/>
+
+            <!-- 星期表头 -->
+            <g fill="#9a9389" font-family="sans-serif" font-size="7" text-anchor="middle">
+              <text x="60" y="96">日</text><text x="90" y="96">一</text><text x="120" y="96">二</text>
+              <text x="150" y="96">三</text><text x="180" y="96">四</text><text x="210" y="96">五</text>
+              <text x="240" y="96">六</text>
+            </g>
+            <line x1="52" y1="102" x2="268" y2="102" stroke="#d4cdbf" stroke-width="1"/>
+
+            <!-- 日期格点（用小圆/方块表示）-->
+            <g fill="#6b645b">
+              <!-- 第一周 -->
+              <circle cx="60" cy="114" r="2"/><circle cx="90" cy="114" r="2"/><circle cx="120" cy="114" r="2"/>
+              <circle cx="150" cy="114" r="2"/><circle cx="180" cy="114" r="2"/><circle cx="210" cy="114" r="2"/>
+              <circle cx="240" cy="114" r="2"/>
+              <!-- 第二周 -->
+              <circle cx="60" cy="130" r="2"/><circle cx="90" cy="130" r="2"/><circle cx="120" cy="130" r="2"/>
+              <circle cx="150" cy="130" r="2"/><circle cx="180" cy="130" r="2"/><circle cx="210" cy="130" r="2"/>
+              <circle cx="240" cy="130" r="2"/>
+            </g>
+
+            <!-- 选中日（高亮圆圈，anim-fade 呼吸）-->
+            <g class="anim-fade">
+              <circle cx="150" cy="146" r="8" fill="#7d8b6e"/>
+              <circle cx="150" cy="146" r="2.5" fill="#f4f1ea"/>
+            </g>
+
+            <!-- 第四周灰点 -->
+            <g fill="#c9a89b">
+              <circle cx="60" cy="146" r="2"/><circle cx="90" cy="146" r="2"/><circle cx="120" cy="146" r="2"/>
+              <circle cx="180" cy="146" r="2"/><circle cx="210" cy="146" r="2"/><circle cx="240" cy="146" r="2"/>
+              <circle cx="60" cy="162" r="2"/><circle cx="90" cy="162" r="2"/><circle cx="120" cy="162" r="2"/>
+              <circle cx="150" cy="162" r="2"/><circle cx="180" cy="162" r="2"/><circle cx="210" cy="162" r="2"/>
+              <circle cx="240" cy="162" r="2"/>
+              <circle cx="60" cy="176" r="2"/><circle cx="90" cy="176" r="2"/><circle cx="120" cy="176" r="2"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>点一个输入框，弹出一个小日历，在上面点某一天，选中的日期就填进框里。省得用户手敲日期、还容易写错格式。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>普通文本输入框</b>：直接打字"2026/7/24"，格式容易乱（有人写 7-24 有人写 0724）。日期选择器是点选，格式统一不会错。</li>
+          <li><b>日期范围选择器</b>：选"从哪天到哪天"两个日期，带高亮区间。普通日期选择器只选一个日子。</li>
+          <li><b>下拉选年月日</b>：三个下拉框分别选年、月、日。日期选择器是可视化日历，翻月点天，更直观。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-date">复制</button>
+          <div id="prompt-date">做一个日期选择器：
+- 输入框只读，点一下弹出日历面板，禁止手敲
+- 面板顶部：月份 + 左右箭头切换月份
+- 中间：星期表头（日一二三四五六）+ 当月日期网格
+- 今天加个标记，选中的日期高亮（豆沙绿圆点）
+- 点某天，日期填进输入框，面板收起
+- 点面板外也能收起
+- 上下月切换时日历整体刷新，不用关了重开</div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-2);margin-top:14px">
+          几个一定要告诉 AI 的坑：① 输入框设成只读，别让用户手敲，否则格式又乱了；② 周日到底排第一还是周一排第一，国内外不一样，要约定清楚；③ 今天和"选中"是两回事，要分别用不同的标记，别混；④ 月份切换要平滑，别每翻一月就重新弹出一次；⑤ 移动端能用原生 input type="date"就别自己造，自带滚轮选更顺手。
+        </p>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 日期选择器 / date picker。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

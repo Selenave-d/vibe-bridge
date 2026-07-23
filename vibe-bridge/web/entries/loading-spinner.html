@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>加载转圈 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">加载 / 占位</div>
+        <h1 class="detail-title">加载转圈</h1>
+        <div class="detail-en">loading spinner</div>
+      </div>
+
+      <!-- 自绘 SVG 插画：一个圆环在转（spin 动画），周围配几种常见样式变体 -->
+      <div class="illustration">
+        <svg viewBox="0 0 320 200" width="320" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" result="n"/>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8"/>
+            </filter>
+          </defs>
+
+          <!-- 主转圈：圆环带缺口，spin 旋转 -->
+          <g filter="url(#rough)" class="anim-spin" style="transform-origin:80px 100px">
+            <circle cx="80" cy="100" r="26" fill="none" stroke="#d4cdbf" stroke-width="4"/>
+            <path d="M80 74 a26 26 0 0 1 26 26" fill="none" stroke="#7d8b6e" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <text x="60" y="150" font-family="serif" font-size="10" fill="#9a9389">加载中…</text>
+
+          <!-- 第二种：双点对冲 -->
+          <g filter="url(#rough)" class="anim-spin" style="transform-origin:160px 100px">
+            <circle cx="160" cy="78" r="6" fill="#b08968"/>
+            <circle cx="160" cy="122" r="6" fill="#c9a89b"/>
+          </g>
+          <text x="142" y="150" font-family="serif" font-size="10" fill="#9a9389">三点</text>
+
+          <!-- 第三种：齿轮/多瓣，转 -->
+          <g filter="url(#rough)" class="anim-spin" style="transform-origin:240px 100px">
+            <g stroke="#8a9aa8" stroke-width="3" stroke-linecap="round">
+              <line x1="240" y1="74" x2="240" y2="84"/>
+              <line x1="240" y1="116" x2="240" y2="126"/>
+              <line x1="214" y1="100" x2="224" y2="100"/>
+              <line x1="256" y1="100" x2="266" y2="100"/>
+              <line x1="222" y1="82" x2="229" y2="89"/>
+              <line x1="251" y1="111" x2="258" y2="118"/>
+              <line x1="258" y1="82" x2="251" y2="89"/>
+              <line x1="229" y1="111" x2="222" y2="118"/>
+            </g>
+            <circle cx="240" cy="100" r="6" fill="none" stroke="#8a9aa8" stroke-width="2"/>
+          </g>
+          <text x="222" y="150" font-family="serif" font-size="10" fill="#9a9389">齿轮</text>
+
+          <!-- 顶部小标注 -->
+          <path d="M150 36 l20 0 m-4 -3 l4 3 l-4 3" stroke="#b08968" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="120" y="32" font-family="serif" font-size="9" fill="#b08968">都在转</text>
+        </svg>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>页面或按钮在加载时，显示一个不停转的圆圈（或几根线、几个点在动），告诉用户"正在处理，请等一下"。最简单、最常见的加载反馈。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>骨架屏（skeleton）</b>：画出未来内容的灰色形状。转圈只表达"等一下"，骨架屏还顺便告诉你"等完长这样"。空白多时骨架屏更友好。</li>
+          <li><b>进度条（progress bar）</b>：能看出走了多少（有具体百分比）。转圈是"不确定要等多久"的转，没有进度信息。</li>
+          <li><b>按钮内 loading</b>：点提交后按钮自己变成转圈，禁用点击。是转圈的一种用法，不是另一种东西。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-loading-spinner">复制</button>
+          <div id="prompt-loading-spinner">给这个加载场景加一个 loading 转圈：
+- 数据加载时显示一个不停旋转的转圈图标（圆环带缺口或多瓣旋转）
+- 旋转用 CSS animation 无限循环，用 prefers-reduced-motion 做降级（减少动画）
+- 转圈旁边配一句"加载中…"文字
+- 加载完成后移除转圈，显示真实内容
+- 超过一定时间（如 5 秒）还没好，考虑给个"加载时间较长"的提示或重试按钮</div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-2);margin-top:14px">
+          几个一定要告诉 AI 的坑：① 转圈别转太久还不出结果，超过几秒要有超时兜底，别让用户干等；② 如果能知道具体进度（如上传），优先用进度条而不是转圈，转圈只用于"不知道要多久"的场景；③ 遵守 prefers-reduced-motion，给晕动症用户一个不转的静态版本。
+        </p>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 加载转圈 / loading spinner。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

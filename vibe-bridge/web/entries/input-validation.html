@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>输入校验 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">表单 / 输入</div>
+        <h1 class="detail-title">输入校验</h1>
+        <div class="detail-en">input validation</div>
+      </div>
+
+      <!-- 自绘 SVG 插画：输入框 + 红字提示 + 抖动 -->
+      <div class="illustration">
+        <svg viewBox="0 0 320 200" width="320" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" result="n"/>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8"/>
+            </filter>
+          </defs>
+
+          <!-- 输入框：红框表示填错，带抖动感（anim-pull 轻微晃）-->
+          <g filter="url(#rough)" class="anim-pull" style="transform-origin:160px 70px">
+            <rect x="40" y="50" width="240" height="40" rx="3" fill="#ebe7dd" stroke="#b08968" stroke-width="2"/>
+            <!-- 占位文字 -->
+            <rect x="54" y="64" width="90" height="4" rx="1" fill="#a89c8e"/>
+            <!-- 光标 -->
+            <line x1="150" y1="58" x2="150" y2="82" stroke="#7d8b6e" stroke-width="1.5"/>
+            <!-- 已输入的错误内容 -->
+            <rect x="56" y="63" width="70" height="6" rx="1" fill="#8a9aa8"/>
+          </g>
+
+          <!-- 右侧错误感叹号 -->
+          <g class="anim-fade">
+            <circle cx="262" cy="70" r="9" fill="none" stroke="#b08968" stroke-width="2"/>
+            <line x1="262" y1="66" x2="262" y2="71" stroke="#b08968" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="262" cy="75" r="0.8" fill="#b08968"/>
+          </g>
+
+          <!-- 红字错误提示（向下冒出，anim-rise）-->
+          <g class="anim-rise" filter="url(#rough)">
+            <path d="M52 96 l-4 -8 l56 0 l4 8 z" fill="#c9a89b" stroke="#b08968" stroke-width="1.5"/>
+            <rect x="40" y="96" width="240" height="26" rx="3" fill="#ebe7dd" stroke="#c9a89b" stroke-width="1.5"/>
+            <!-- 红字提示文字 -->
+            <circle cx="52" cy="109" r="3" fill="#b08968"/>
+            <rect x="60" y="106" width="150" height="3" rx="1" fill="#b08968"/>
+            <rect x="60" y="113" width="100" height="3" rx="1" fill="#c9a89b"/>
+          </g>
+
+          <!-- 下方"对号"对比：正确态 -->
+          <g opacity="0.5">
+            <path d="M60 158 l8 8 l16 -18" stroke="#7d8b6e" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="86" y="160" width="80" height="3" rx="1" fill="#a89c8e"/>
+            <rect x="86" y="167" width="120" height="3" rx="1" fill="#d4cdbf"/>
+          </g>
+        </svg>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>用户在输入框里填了不符合要求的内容（邮箱格式错、密码太短、必填没填），当场用红字告诉他哪里错了、怎么改。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>表单提交后的报错</b>：点"提交"才校验，错了弹一条总提示。输入校验是边填边查，光标离开框（或正在打字）就反馈，不用等到提交。</li>
+          <li><b>必填星号（*）</b>：只是提前标出来"这里必填"，不判断对错。输入校验是真正检查内容合不合规。</li>
+          <li><b>占位提示（placeholder）</b>：输入框里灰字"请输入邮箱"，是示范格式，不是错误反馈。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-validation">复制</button>
+          <div id="prompt-validation">给这个表单加输入校验：
+- 邮箱：正则校验格式，错就框变红 + 框下红字"邮箱格式不正确"
+- 密码：至少 8 位、含字母和数字，不满足红字提示具体要求
+- 必填项：空着就提示"此项必填"
+- 校验时机：输入框失焦时校验，提交时再统一校验一次
+- 输入正确后，红框和红字要立刻消失（变回正常态）
+- 提交时如果有错，自动滚动并聚焦到第一个出错的框</div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-2);margin-top:14px">
+          几个一定要告诉 AI 的坑：① 不要等点提交才校验，那样用户体验差，但也不能每敲一个字就校验（会闪），一般"失焦校验 + 提交再校验"；② 错误信息要具体，别只说"输入有误"，要说"邮箱缺少 @"；③ 改对了要马上清除报错，别一直挂着红框；④ 前端校验只是体验优化，后端必须再校验一遍，前端能被绕过。
+        </p>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 输入校验 / input validation。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

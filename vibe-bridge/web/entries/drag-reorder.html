@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>拖拽排序 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">交互 / 操作</div>
+        <h1 class="detail-title">拖拽排序</h1>
+        <div class="detail-en">drag-to-reorder</div>
+      </div>
+
+      <!-- 自绘 SVG 插画：列表项中有一项被"拽起来"，带拖手柄 -->
+      <div class="illustration">
+        <svg viewBox="0 0 320 200" width="320" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" result="n"/>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8"/>
+            </filter>
+            <radialGradient id="dragShadow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#6b645b" stop-opacity="0.5"/>
+              <stop offset="100%" stop-color="#6b645b" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <!-- 列表容器 -->
+          <rect x="50" y="20" width="220" height="160" rx="4" fill="none" stroke="#d4cdbf" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+          <!-- 静止项 A -->
+          <g filter="url(#rough)">
+            <rect x="62" y="30" width="196" height="30" rx="3" fill="#ebe7dd" stroke="#c9a89b" stroke-width="1.5"/>
+            <!-- 拖拽手柄（两列点） -->
+            <circle cx="74" cy="42" r="1.3" fill="#8a9aa8"/><circle cx="74" cy="48" r="1.3" fill="#8a9aa8"/>
+            <circle cx="79" cy="42" r="1.3" fill="#8a9aa8"/><circle cx="79" cy="48" r="1.3" fill="#8a9aa8"/>
+            <rect x="92" y="42" width="80" height="3" rx="1" fill="#a89c8e"/>
+            <rect x="92" y="49" width="50" height="2.5" rx="1" fill="#c9a89b"/>
+          </g>
+
+          <!-- 被拽起的项 B（浮起 + 阴影 + anim-rise 表拖动） -->
+          <ellipse cx="160" cy="100" rx="100" ry="9" fill="url(#dragShadow)" class="anim-fade"/>
+          <g filter="url(#rough)" class="anim-rise" style="transform-origin:160px 82px">
+            <rect x="62" y="68" width="196" height="30" rx="3" fill="#f4f1ea" stroke="#7d8b6e" stroke-width="2"/>
+            <circle cx="74" cy="80" r="1.3" fill="#7d8b6e"/><circle cx="74" cy="86" r="1.3" fill="#7d8b6e"/>
+            <circle cx="79" cy="80" r="1.3" fill="#7d8b6e"/><circle cx="79" cy="86" r="1.3" fill="#7d8b6e"/>
+            <rect x="92" y="80" width="90" height="3" rx="1" fill="#7d8b6e"/>
+            <rect x="92" y="87" width="60" height="2.5" rx="1" fill="#a89c8e"/>
+          </g>
+
+          <!-- 静止项 C（原 B 的位置留出虚线占位） -->
+          <rect x="62" y="104" width="196" height="30" rx="3" fill="none" stroke="#b08968" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <!-- 静止项 D -->
+          <g filter="url(#rough)">
+            <rect x="62" y="140" width="196" height="30" rx="3" fill="#ebe7dd" stroke="#c9a89b" stroke-width="1.5"/>
+            <circle cx="74" cy="152" r="1.3" fill="#8a9aa8"/><circle cx="74" cy="158" r="1.3" fill="#8a9aa8"/>
+            <circle cx="79" cy="152" r="1.3" fill="#8a9aa8"/><circle cx="79" cy="158" r="1.3" fill="#8a9aa8"/>
+            <rect x="92" y="152" width="70" height="3" rx="1" fill="#a89c8e"/>
+            <rect x="92" y="159" width="45" height="2.5" rx="1" fill="#c9a89b"/>
+          </g>
+
+          <!-- 拖拽方向箭头（上下双向） -->
+          <g class="anim-fade">
+            <path d="M286 80 l0 -8 m0 0 l-3 3 m3 -3 l3 3" stroke="#b08968" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M286 86 l0 8 m0 0 l-3 -3 m3 3 l3 -3" stroke="#b08968" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>按住列表里的一项，拖到别的位置松手，顺序就改了。常见于待办清单、歌单、看板拖卡片。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>上移/下移按钮</b>：点箭头一项项挪。拖拽排序是直接拽着过去，更快但需要手稳。</li>
+          <li><b>拖拽上传</b>：把电脑里的文件拖到网页上传。同样是"拖"，但拖的是外部文件进页面，不是页面内排序。</li>
+          <li><b>滑动删除（swipe）</b>：手指横向滑一项出来删除。拖拽排序是纵向挪动改顺序，不删东西。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-drag-reorder">复制</button>
+          <div id="prompt-drag-reorder">给这个列表加拖拽排序：
+- 每项左侧有拖拽手柄（小图标），按住手柄才能拖，别整项都能拖（会误触）
+- 拖动时该项浮起、变大阴影、半透明跟随鼠标
+- 拖到目标位置时，其他项平滑让位（带过渡动画）
+- 松手后顺序真的更新到数据里，刷新还在
+- 桌面用鼠标，移动端要支持触摸（touch 事件）
+- 可选：拖动时显示一条虚线占位，表示"放这里"</div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-2);margin-top:14px">
+          几个一定要告诉 AI 的坑：① 移动端触摸和桌面鼠标是两套事件，别只做鼠标；② 松手后顺序要写回数据并保存，别只改了画面；③ 拖动时其他项让位要有动画，否则跳变很突兀；④ 建议只在手柄上触发拖拽，整项可拖会和内部按钮/链接冲突。
+        </p>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 拖拽排序 / drag-to-reorder。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>
