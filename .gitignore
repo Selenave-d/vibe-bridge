@@ -1,0 +1,26 @@
+# 编辑器 / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 本地工具产物（ZCode 等 agent 运行时）
+.zcode/
+.agents/
+dist/
+*.skill
+
+# 依赖（预留，当前无）
+node_modules/
+__pycache__/
+*.pyc
+
+# 打包产物
+build/
+*.log
