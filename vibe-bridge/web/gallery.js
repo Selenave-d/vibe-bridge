@@ -172,6 +172,161 @@ const ENTRIES = [
     thumb:`<svg viewBox="0 0 120 60"><rect x="0" y="0" width="120" height="60" fill="#3a3631" opacity="0.3"/>
       <rect x="36" y="8" width="48" height="44" rx="2" fill="#f4f1ea" stroke="#7d8b6e" stroke-width="1.5"/>
       <circle cx="60" cy="30" r="10" fill="#c9a89b"/><path d="M44 12 l4 4 M76 12 l-4 4 M44 48 l4 -4 M76 48 l-4 -4" stroke="#f4f1ea" stroke-width="1.5"/></svg>` },
+
+  /* ============ 第二批新增 20 条（→ 50 条）============ */
+  // —— 滚动 / 列表（+2）——
+  { slug:"pagination", cat:"scroll", zh:"分页", en:"pagination",
+    desc:"底部有'1 2 3 … 下一页'按钮，要点才翻页。", made:true,
+    thumb:`<svg viewBox="0 0 120 60"><g fill="#ebe7dd" stroke="#d4cdbf"><rect x="14" y="26" width="14" height="14" rx="2"/><rect x="32" y="26" width="14" height="14" rx="2"/></g>
+      <rect x="50" y="26" width="14" height="14" rx="2" fill="#7d8b6e"/><text x="57" y="36" font-size="9" fill="#fff" font-family="sans-serif">3</text>
+      <g fill="#ebe7dd" stroke="#d4cdbf"><rect x="68" y="26" width="14" height="14" rx="2"/><rect x="86" y="26" width="14" height="14" rx="2"/></g></svg>` },
+  { slug:"empty-state", cat:"scroll", zh:"空状态", en:"empty state",
+    desc:"列表没数据时显示的'暂无内容'插画提示。", made:true,
+    thumb:`<svg viewBox="0 0 120 60"><rect x="14" y="8" width="92" height="44" rx="3" fill="#ebe7dd" stroke="#d4cdbf" stroke-dasharray="4 3"/>
+      <rect x="46" y="20" width="28" height="14" rx="2" fill="#c9a89b" opacity="0.6"/>
+      <rect x="40" y="38" width="40" height="3" rx="1" fill="#a89c8e"/></svg>` },
+
+  // —— 反馈 / 提示（+5）——
+  { slug:"badge", cat:"feedback", zh:"徽标", en:"badge",
+    desc:"图标右上角的小红点，表示'有新的'。", made:true,
+    thumb:`<svg viewBox="0 0 120 60"><rect x="40" y="20" width="24" height="24" rx="4" fill="#8a9aa8"/>
+      <circle cx="66" cy="20" r="5" fill="#b85c4a"/></svg>` },
+  { slug:"badge-count", cat:"feedback", zh:"数字徽标", en:"badge count",
+    desc:"图标右上角的数字，表示有几条未读。", made:true,
+    thumb:`<svg viewBox="0 0 120 60"><rect x="40" y="20" width="24" height="24" rx="4" fill="#8a9aa8"/>
+      <circle cx="66" cy="20" r="8" fill="#b85c4a"/><text x="66" y="23" font-size="9" fill="#fff" text-anchor="middle" font-family="sans-serif">9</text></svg>` },
+  { slug:"tooltip", cat:"feedback", zh:"工具提示", en:"tooltip",
+    desc:"鼠标悬停时弹出的小气泡说明。", made:true,
+    thumb:`<svg viewBox="0 0 120 60"><rect x="36" y="34" width="48" height="10" rx="3" fill="#3a3631"/>
+      <path d="M56 34 l4 -6 l4 6" fill="#3a3631"/>
+      <rect x="44" y="38" width="32" height="2" fill="#a89c8e"/></svg>` },
+  { slug:"steps", cat:"feedback", zh:"步骤条", en:"steps",
+    desc:"显示'第几步/共几步'的进度导航（如注册流程）。", made:true,
+    thumb:`<svg viewBox="0 0 120 60"><circle cx="24" cy="30" r="7" fill="#7d8b6e"/><path d="M31 30 l28 0" stroke="#7d8b6e" stroke-width="2"/>
+      <circle cx="60" cy="30" r="7" fill="#7d8b6e"/><path d="M67 30 l28 0" stroke="#d4cdbf" stroke-width="2"/>
+      <circle cx="96" cy="30" r="7" fill="none" stroke="#d4cdbf" stroke-width="2"/></svg>` },
+  { slug:"btn-loading", cat:"feedback", zh:"按钮加载", en:"button loading",
+    desc:"点按钮后，按钮变成转圈+禁用，表示正在处理。", made:true,
+    thumb:`<svg viewBox="0 0 120 60"><rect x="34" y="22" width="52" height="18" rx="3" fill="#7d8b6e"/>
+      <g class="anim-spin"><circle cx="46" cy="31" r="4" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="6 4"/></g>
+      <rect x="56" y="29" width="20" height="3" rx="1" fill="#fff"/></svg>` },
+
+  // —— 表单 / 输入（+7）——
+  { slug:"placeholder", cat:"form", zh:"占位符", en:"placeholder",
+    desc:"输入框里灰色的提示文字，输入就消失。", made:true,
+    thumb:`<svg viewBox="0 0 120 60"><rect x="14" y="22" width="92" height="18" rx="2" fill="#f4f1ea" stroke="#d4cdbf" stroke-width="1.5"/>
+      <rect x="20" y="29" width="48" height="3" rx="1" fill="#c9a89b" opacity="0.7"/></svg>` },
+  { slug:"search-box", cat:"form", zh:"搜索框", en:"search box",
+    desc:"带放大镜图标的输入框，专门用来搜索。", made:true,
+    thumb:`<svg viewBox="0 0 120 60"><rect x="14" y="22" width="92" height="18" rx="9" fill="#f4f1ea" stroke="#d4cdbf" stroke-width="1.5"/>
+      <circle cx="26" cy="31" r="3" fill="none" stroke="#7d8b6e" stroke-width="1.5"/><path d="M28 33 l3 3" stroke="#7d8b6e" stroke-width="1.5"/>
+      <rect x="40" y="29" width="40" height="3" rx="1" fill="#a89c8e"/></svg>` },
+  { slug:"range-slider", cat:"form", zh:"范围滑块", en:"range slider",
+    desc:"拖动圆点选一个数值范围（如价格 100-500）。", made:true,
+    thumb:`<svg viewBox="0 0 120 60"><path d="M18 30 l84 0" stroke="#d4cdbf" stroke-width="3" stroke-linecap="round"/>
+      <path d="M38 30 l32 0" stroke="#7d8b6e" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="38" cy="30" r="6" fill="#f4f1ea" stroke="#7d8b6e" stroke-width="2"/><circle cx="70" cy="30" r="6" fill="#f4f1ea" stroke="#7d8b6e" stroke-width="2"/></svg>` },
+  { slug:"radio", cat:"form", zh:"单选", en:"radio",
+    desc:"几个选项里只能选一个（圆圈，选中是实心点）。", made:true,
+    thumb:`<svg viewBox="0 0 120 60"><circle cx="26" cy="30" r="7" fill="none" stroke="#7d8b6e" stroke-width="1.8"/><circle cx="26" cy="30" r="3" fill="#7d8b6e"/>
+      <rect x="40" y="28" width="28" height="3" rx="1" fill="#a89c8e"/>
+      <circle cx="80" cy="30" r="7" fill="none" stroke="#d4cdbf" stroke-width="1.8"/><rect x="94" y="28" width="20" height="3" rx="1" fill="#c9a89b"/></svg>` },
+  { slug:"checkbox", cat:"form", zh:"复选框", en:"checkbox",
+    desc:"可以勾选多个的方框（打勾表示选中）。", made:true,
+    thumb:`<svg viewBox="0 0 120 60"><rect x="20" y="22" width="14" height="14" rx="2" fill="#7d8b6e"/><path d="M24 29 l3 3 l5 -6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="40" y="28" width="28" height="3" rx="1" fill="#a89c8e"/>
+      <rect x="78" y="22" width="14" height="14" rx="2" fill="none" stroke="#d4cdbf" stroke-width="1.8"/><rect x="98" y="28" width="20" height="3" rx="1" fill="#c9a89b"/></svg>` },
+  { slug:"input-number", cat:"form", zh:"计数器", en:"input number",
+    desc:"带 +/- 按钮的数字输入框，用来选数量。", made:true,
+    thumb:`<svg viewBox="0 0 120 60"><rect x="30" y="22" width="60" height="18" rx="2" fill="#f4f1ea" stroke="#d4cdbf" stroke-width="1.5"/>
+      <rect x="30" y="22" width="16" height="18" fill="#ebe7dd" stroke="#d4cdbf"/><path d="M38 30 l-4 0 m2 -2 l0 4" stroke="#3a3631" stroke-width="1.5"/>
+      <text x="60" y="35" font-size="10" fill="#3a3631" text-anchor="middle" font-family="sans-serif">2</text>
+      <rect x="74" y="22" width="16" height="18" fill="#ebe7dd" stroke="#d4cdbf"/><path d="M82 30 l4 0 m-2 -2 l0 4" stroke="#3a3631" stroke-width="1.5"/></svg>` },
+  { slug:"file-upload", cat:"form", zh:"文件上传", en:"file upload",
+    desc:"拖拽或点击选择文件的上传区域。", made:true,
+    thumb:`<svg viewBox="0 0 120 60"><rect x="14" y="10" width="92" height="40" rx="3" fill="#f4f1ea" stroke="#7d8b6e" stroke-width="1.5" stroke-dasharray="5 3"/>
+      <path d="M60 18 l0 14 m-6 -8 l6 -6 l6 6" stroke="#7d8b6e" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="40" y="36" width="40" height="3" rx="1" fill="#a89c8e"/></svg>` },
+
+  // —— 导航 / 结构（+4）——
+  { slug:"carousel", cat:"nav", zh:"轮播", en:"carousel",
+    desc:"图片/卡片自动或手动左右切换的横排（banner 常用）。", made:true,
+    thumb:`<svg viewBox="0 0 120 60"><rect x="20" y="14" width="80" height="32" rx="2" fill="#c9a89b"/>
+      <path d="M14 30 l-4 0 m2 -2 l-2 2 l2 2 M106 30 l4 0 m-2 -2 l2 2 l-2 2" stroke="#7d8b6e" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <g fill="#7d8b6e"><circle cx="56" cy="50" r="2"/><circle cx="62" cy="50" r="2" opacity="0.4"/><circle cx="68" cy="50" r="2" opacity="0.4"/></g></svg>` },
+  { slug:"dropdown-menu", cat:"nav", zh:"下拉菜单", en:"dropdown menu",
+    desc:"点按钮，下方弹出一列操作选项。", made:true,
+    thumb:`<svg viewBox="0 0 120 60"><rect x="34" y="14" width="52" height="14" rx="2" fill="#7d8b6e"/>
+      <path d="M76 20 l-4 4 l-4 -4" stroke="#fff" stroke-width="1.5" fill="none"/>
+      <g fill="#ebe7dd" stroke="#d4cdbf"><rect x="34" y="30" width="52" height="8" rx="1"/><rect x="34" y="40" width="52" height="8" rx="1"/></g></svg>` },
+  { slug:"side-nav", cat:"nav", zh:"侧边导航", en:"side navigation",
+    desc:"页面左侧常驻的垂直导航菜单（后台常见）。", made:true,
+    thumb:`<svg viewBox="0 0 120 60"><rect x="14" y="8" width="26" height="44" rx="2" fill="#3a3631" opacity="0.85"/>
+      <g fill="#a89c8e"><rect x="18" y="14" width="18" height="3" rx="1"/><rect x="18" y="22" width="18" height="3" rx="1" fill="#7d8b6e"/></g>
+      <rect x="44" y="8" width="62" height="44" rx="2" fill="#ebe7dd" stroke="#d4cdbf"/></svg>` },
+  { slug:"split-pane", cat:"nav", zh:"分屏面板", en:"split pane",
+    desc:"左右两块区域，中间可拖动调整宽度。", made:true,
+    thumb:`<svg viewBox="0 0 120 60"><rect x="14" y="8" width="40" height="44" rx="2" fill="#ebe7dd" stroke="#d4cdbf"/>
+      <rect x="56" y="8" width="4" height="44" fill="#7d8b6e"/><circle cx="58" cy="30" r="2" fill="#3a3631"/>
+      <rect x="62" y="8" width="44" height="44" rx="2" fill="#f4f1ea" stroke="#d4cdbf"/></svg>` },
+
+  // —— 视觉 / 风格（+3）——
+  { slug:"border-radius", cat:"visual", zh:"圆角", en:"border radius",
+    desc:"方块四角变圆润，不像直角那么硬。", made:true,
+    thumb:`<svg viewBox="0 0 120 60"><rect x="20" y="14" width="36" height="32" fill="#ebe7dd" stroke="#d4cdbf"/>
+      <rect x="64" y="14" width="36" height="32" rx="8" fill="#7d8b6e" opacity="0.8"/></svg>` },
+  { slug:"spacing", cat:"visual", zh:"间距", en:"spacing",
+    desc:"元素之间留白的距离，影响呼吸感。", made:true,
+    thumb:`<svg viewBox="0 0 120 60"><rect x="20" y="22" width="20" height="16" rx="2" fill="#7d8b6e" opacity="0.7"/>
+      <rect x="50" y="22" width="20" height="16" rx="2" fill="#7d8b6e" opacity="0.7"/>
+      <rect x="80" y="22" width="20" height="16" rx="2" fill="#7d8b6e" opacity="0.7"/>
+      <path d="M40 44 l10 0" stroke="#b08968" stroke-width="1" stroke-dasharray="2 1"/></svg>` },
+  { slug:"avatar", cat:"visual", zh:"头像", en:"avatar",
+    desc:"用户头像——圆形或方形的图片占位。", made:true,
+    thumb:`<svg viewBox="0 0 120 60"><circle cx="60" cy="30" r="16" fill="#c9a89b" stroke="#7d8b6e" stroke-width="1.5"/>
+      <circle cx="60" cy="26" r="5" fill="#f4f1ea"/><path d="M50 40 Q60 32 70 40" fill="#f4f1ea"/></svg>` },
+
+  /* ============ 第三批：设计风格 8 条 ============ */
+  { slug:"flat-design", cat:"visual", zh:"扁平化", en:"flat design",
+    desc:"去掉阴影和质感，纯色块+简单图标，干净利落。", made:true,
+    thumb:`<svg viewBox="0 0 120 60"><rect x="20" y="14" width="34" height="32" rx="2" fill="#7d8b6e"/>
+      <rect x="66" y="14" width="34" height="32" rx="2" fill="#c9a89b"/>
+      <circle cx="37" cy="30" r="7" fill="#f4f1ea"/><rect x="74" y="26" width="18" height="8" rx="1" fill="#f4f1ea"/></svg>` },
+  { slug:"skeuomorphism", cat:"visual", zh:"拟物", en:"skeuomorphism",
+    desc:"模仿真实材质（皮革/金属/纸张），有质感有细节。", made:true,
+    thumb:`<svg viewBox="0 0 120 60"><rect x="20" y="14" width="80" height="32" rx="4" fill="#b08968"/>
+      <rect x="24" y="18" width="72" height="24" rx="2" fill="#a89c8e" opacity="0.5"/>
+      <circle cx="60" cy="30" r="8" fill="#3a3631" opacity="0.3"/><circle cx="60" cy="30" r="5" fill="#f4f1ea"/></svg>` },
+  { slug:"neumorphism", cat:"visual", zh:"新拟态", en:"neumorphism",
+    desc:"元素从背景'凸出'或'凹下'，柔和的双向阴影。", made:true,
+    thumb:`<svg viewBox="0 0 120 60"><rect x="14" y="8" width="92" height="44" rx="4" fill="#ebe7dd"/>
+      <circle cx="60" cy="30" r="14" fill="#ebe7dd" stroke="#d4cdbf" stroke-width="6" opacity="0.7"/></svg>` },
+  { slug:"minimalism", cat:"visual", zh:"极简", en:"minimalism",
+    desc:"大量留白，只保留最核心元素，少即是多。", made:true,
+    thumb:`<svg viewBox="0 0 120 60"><rect x="14" y="8" width="92" height="44" fill="#f4f1ea"/>
+      <rect x="40" y="26" width="40" height="3" rx="1" fill="#3a3631"/>
+      <rect x="48" y="34" width="24" height="2" rx="1" fill="#a89c8e"/></svg>` },
+  { slug:"dark-mode", cat:"visual", zh:"暗色模式", en:"dark mode",
+    desc:"深色背景+浅色文字，护眼、省电、有科技感。", made:true,
+    thumb:`<svg viewBox="0 0 120 60"><rect x="14" y="8" width="92" height="44" rx="3" fill="#3a3631"/>
+      <rect x="22" y="18" width="30" height="3" rx="1" fill="#f4f1ea"/>
+      <rect x="22" y="26" width="50" height="2" rx="1" fill="#a89c8e"/>
+      <rect x="22" y="32" width="44" height="2" rx="1" fill="#a89c8e"/>
+      <circle cx="90" cy="38" r="6" fill="#7d8b6e"/></svg>` },
+  { slug:"editorial", cat:"visual", zh:"杂志风", en:"editorial",
+    desc:"像杂志排版，大标题+分栏+图文混排，有阅读节奏。", made:true,
+    thumb:`<svg viewBox="0 0 120 60"><rect x="14" y="10" width="50" height="6" rx="1" fill="#3a3631"/>
+      <rect x="14" y="20" width="44" height="2" rx="1" fill="#a89c8e"/><rect x="14" y="25" width="44" height="2" rx="1" fill="#a89c8e"/>
+      <rect x="70" y="10" width="36" height="32" rx="2" fill="#c9a89b"/></svg>` },
+  { slug:"card-layout", cat:"visual", zh:"卡片式布局", en:"card layout",
+    desc:"内容切成一个个独立卡片，整齐排列、各自独立。", made:true,
+    thumb:`<svg viewBox="0 0 120 60"><g fill="#f4f1ea" stroke="#d4cdbf"><rect x="14" y="12" width="28" height="36" rx="2"/><rect x="46" y="12" width="28" height="36" rx="2"/><rect x="78" y="12" width="28" height="36" rx="2"/></g>
+      <rect x="18" y="16" width="20" height="8" rx="1" fill="#7d8b6e" opacity="0.7"/></svg>` },
+  { slug:"brutalism", cat:"visual", zh:"粗野主义", en:"brutalism",
+    desc:"故意粗粝、高对比、打破网格，强烈视觉冲击。", made:true,
+    thumb:`<svg viewBox="0 0 120 60"><rect x="14" y="8" width="50" height="44" fill="#3a3631"/>
+      <rect x="64" y="20" width="42" height="20" fill="#b85c4a"/>
+      <rect x="20" y="16" width="30" height="10" fill="#f4f1ea"/></svg>` },
 ];
 
 /* ---------- 渲染 ---------- */

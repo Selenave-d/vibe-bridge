@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>新拟态 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">视觉 / 风格</div>
+        <h1 class="detail-title">新拟态</h1>
+        <div class="detail-en">neumorphism</div>
+      </div>
+
+      <!-- 自绘 SVG 插画：同色背景上一个圆形，用一亮一暗两道阴影模拟凸起感 -->
+      <div class="illustration">
+        <svg viewBox="0 0 320 200" width="320" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" result="n"/>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8"/>
+            </filter>
+            <!-- 新拟态核心：双向阴影（一亮一暗，模拟单一光源从左上来）-->
+            <!-- 暗阴影：右下方向（offset 偏右下，模糊大）-->
+            <filter id="darkSh" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="6"/>
+              <feOffset dx="8" dy="8" result="off"/>
+              <feFlood flood-color="#d4cdbf"/>
+              <feComposite in2="off" operator="in"/>
+              <feComposite in="SourceGraphic"/>
+            </filter>
+          </defs>
+
+          <!-- 同色背景底板（新拟态的灵魂：元素和背景同色）-->
+          <rect x="10" y="10" width="300" height="180" fill="#ebe7dd"/>
+
+          <g filter="url(#rough)">
+            <!-- 元素1：凸起的圆 -->
+            <!-- 暗阴影（右下）-->
+            <circle cx="90" cy="100" r="40" fill="#ebe7dd" stroke="#d4cdbf" stroke-width="0.5" transform="translate(6,6)" opacity="0.9"/>
+            <!-- 亮阴影（左上）-->
+            <circle cx="90" cy="100" r="40" fill="#ebe7dd" stroke="#f4f1ea" stroke-width="0.5" transform="translate(-6,-6)" opacity="0.9"/>
+            <!-- 圆本体（覆盖在中间，露出双向阴影边缘）-->
+            <circle cx="90" cy="100" r="40" fill="#ebe7dd"/>
+
+            <!-- 圆中间的简单图标（播放三角）-->
+            <path d="M83 88 l16 12 l-16 12 z" fill="#a89c8e"/>
+
+            <!-- 元素2：凸起的圆角方块 -->
+            <rect x="170" y="62" width="100" height="76" rx="18" fill="#ebe7dd" stroke="#d4cdbf" stroke-width="0.5" transform="translate(5,5)" opacity="0.9"/>
+            <rect x="170" y="62" width="100" height="76" rx="18" fill="#ebe7dd" stroke="#f4f1ea" stroke-width="0.5" transform="translate(-5,-5)" opacity="0.9"/>
+            <rect x="170" y="62" width="100" height="76" rx="18" fill="#ebe7dd"/>
+
+            <!-- 方块里的内容（开关感）-->
+            <rect x="186" y="92" width="46" height="16" rx="8" fill="#d4cdbf"/>
+            <circle cx="222" cy="100" r="9" fill="#ebe7dd" stroke="#f4f1ea" stroke-width="0.5" transform="translate(-2,-2)" opacity="0.7"/>
+            <circle cx="222" cy="100" r="9" fill="#ebe7dd"/>
+          </g>
+
+          <!-- 标注双向阴影 -->
+          <path d="M132 100 h6" stroke="#b85c4a" stroke-width="1" stroke-linecap="round"/>
+          <text x="146" y="103" font-family="serif" font-size="9" fill="#b85c4a">暗→</text>
+          <text x="90" y="170" text-anchor="middle" font-family="serif" font-size="11" fill="#9a9389">凸起（亮在左上·暗在右下）</text>
+          <text x="220" y="160" text-anchor="middle" font-family="serif" font-size="11" fill="#9a9389">同色背景</text>
+
+          <text x="160" y="190" text-anchor="middle" font-family="serif" font-size="10" fill="#a89c8e" font-style="italic">柔和我爱·元素像从背景里长出来</text>
+        </svg>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>元素和背景同色，靠"一明一暗两道柔和阴影"让按钮、卡片看起来像从背景里"挤出来"或"按进去"的。视觉上特别柔和软糯，像橡皮泥捏的。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>拟物（skeuomorphism）</b>：新拟态是它的"极简后代"。拟物模仿具体真实物体（皮革、金属、玻璃），细节多；新拟态只保留"凸起/凹陷"的柔和错觉，不模仿任何具体材质。</li>
+          <li><b>扁平化（flat design）</b>：扁平化零阴影零立体；新拟态的灵魂恰恰是那两道阴影，没了阴影它就什么都不是。</li>
+          <li><b>普通阴影卡片</b>：普通卡片是"卡片浮在背景之上"（背景和卡片不同色，卡片下方一道投影）。新拟态是"卡片和背景同色，阴影双向（一亮一暗）"。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-neu">复制</button>
+          <div id="prompt-neu">用新拟态（neumorphism）风格做这个界面：
+- 元素和背景同色（关键！比如背景 #ebe7dd，按钮也填 #ebe7dd）
+- 每个元素加两道柔和阴影：
+  · 亮阴影：box-shadow 左上方（如 -6px -6px 12px #f4f1ea）
+  · 暗阴影：box-shadow 右下方（如 6px 6px 12px #d4cdbf）
+- 阴影要大而模糊（blur 12px+），柔和不锐利
+- 凸起效果用 inset 反向阴影可以做"按下去"的凹陷感
+- 不要边框，不要渐变，靠阴影分层</div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-2);margin-top:14px">
+          几个一定要告诉 AI 的坑：① 新拟态最大问题是"可访问性差"——同色 + 柔和阴影，对比度极低，弱视用户和阳光下基本看不清，关键交互别用；② 颜色一旦和背景不同色，新拟态立刻失效（变成普通阴影卡片），必须严格同色；③ 阴影方向要全局统一（假设光从左上来，所有元素的亮阴影都在左上），否则乱；④ 别滥用，整个界面全是软软凸起会失去重点，主按钮反而该"硬"一点突出。
+        </p>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 新拟态 / neumorphism。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

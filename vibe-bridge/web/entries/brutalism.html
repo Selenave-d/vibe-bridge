@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>粗野主义 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">视觉 / 风格</div>
+        <h1 class="detail-title">粗野主义</h1>
+        <div class="detail-en">brutalism</div>
+      </div>
+
+      <!-- 自绘 SVG 插画：粗糙色块拼接、强烈对比、不规则排版 -->
+      <div class="illustration">
+        <svg viewBox="0 0 320 200" width="320" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" result="n"/>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8"/>
+            </filter>
+            <!-- 粗野主义用更强的扰动，强调"粗粝" -->
+            <filter id="rough2" x="-10%" y="-10%" width="120%" height="120%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="n"/>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="3.5"/>
+            </filter>
+          </defs>
+
+          <!-- 底色：纸色，故意露白边 -->
+          <rect x="0" y="0" width="320" height="200" fill="#f4f1ea"/>
+
+          <g filter="url(#rough2)">
+            <!-- 不规则色块拼接：故意打破网格，色块大小不一、位置错落 -->
+            <!-- 大深色块（左上，压住）-->
+            <rect x="18" y="20" width="130" height="56" fill="#3a3631"/>
+            <!-- 暗红块（右上，错位凸出）-->
+            <rect x="186" y="14" width="116" height="44" fill="#b85c4a"/>
+
+            <!-- 中间一条粗糙分隔（不水平，故意歪）-->
+            <path d="M14 92 l292 -4" stroke="#3a3631" stroke-width="2.5" fill="none"/>
+
+            <!-- 左下：浅色块 + 粗黑字 -->
+            <rect x="20" y="108" width="96" height="78" fill="#ebe7dd" stroke="#3a3631" stroke-width="2"/>
+            <!-- 中间：深色窄竖块 -->
+            <rect x="126" y="100" width="44" height="86" fill="#3a3631"/>
+            <!-- 右下：暗红块（比左下高，打破对齐）-->
+            <rect x="180" y="100" width="120" height="62" fill="#b85c4a"/>
+            <!-- 右下角小色块（凸出来）-->
+            <rect x="244" y="166" width="58" height="22" fill="#7d8b6e"/>
+          </g>
+
+          <!-- 粗黑大字标题（深色块上反白）-->
+          <g filter="url(#rough)">
+            <text x="28" y="58" font-family="serif" font-size="26" font-weight="900" fill="#f4f1ea" letter-spacing="-1">RAW.</text>
+          </g>
+          <!-- 暗红块上的字 -->
+          <text x="196" y="42" font-family="serif" font-size="11" font-weight="700" fill="#f4f1ea" letter-spacing="2">NO GRID</text>
+
+          <!-- 左下浅块里的粗字 -->
+          <text x="30" y="138" font-family="serif" font-size="14" font-weight="900" fill="#3a3631">粗</text>
+          <text x="30" y="158" font-family="serif" font-size="14" font-weight="900" fill="#3a3631">粝</text>
+          <text x="54" y="176" font-family="serif" font-size="8" fill="#6b645b" letter-spacing="1">UNPOLISHED</text>
+
+          <!-- 中间深色竖块上的反白字 -->
+          <text x="148" y="146" text-anchor="middle" font-family="serif" font-size="12" font-weight="900" fill="#f4f1ea" transform="rotate(-90 148 146)">LOUD</text>
+
+          <!-- 右下暗红块上的字 -->
+          <text x="190" y="124" font-family="serif" font-size="18" font-weight="900" fill="#f4f1ea">!</text>
+          <text x="190" y="146" font-family="serif" font-size="9" fill="#f4f1ea" letter-spacing="1">BREAK</text>
+          <text x="190" y="156" font-family="serif" font-size="9" fill="#f4f1ea" letter-spacing="1">THE</text>
+          <text x="190" y="166" font-family="serif" font-size="9" fill="#f4f1ea" letter-spacing="1">RULES</text>
+
+          <!-- 右下小绿块字 -->
+          <text x="273" y="181" text-anchor="middle" font-family="serif" font-size="9" font-weight="700" fill="#3a3631">UGLY?</text>
+
+          <!-- 故意露出的"错位"标注线 -->
+          <path d="M16 86 l-4 0" stroke="#b85c4a" stroke-width="1.5"/>
+          <path d="M306 88 l4 0" stroke="#b85c4a" stroke-width="1.5"/>
+        </svg>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>故意"丑"、故意粗粝、故意打破一切排版规矩的设计风格。粗黑边框、撞色色块、不规整的错位、露骨的系统默认字体、裸露的结构。像 90 年代初的网页，又像街头传单——追求的是"反精致"的原始冲击力。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>复古 / 怀旧（retro）</b>：复古是模仿某个年代的美学（像素风、80 年代霓虹），有审美追求。粗野主义是主动"反美学"，丑得有态度。复古怀旧，粗野挑衅。</li>
+          <li><b>做坏了 / 烂设计</b>：粗野主义是"精心地做丑"，每一个错位、撞色都服务于一种态度和品牌个性。烂设计是"真不会做"。前者看得出意图，后者只剩混乱。</li>
+          <li><b>极简（minimalism）</b>：恰恰相反。极简是精心做减法追求精致，粗野主义是故意加粗粝追求反精致。一个克制一个放肆。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-brut">复制</button>
+          <div id="prompt-brut">用粗野主义（brutalism）风格做这个页面：
+- 故意打破网格：色块大小不一、位置错落、不对齐
+- 强烈撞色：深墨色 + 莫兰迪暗红 + 浅纸色，高对比大胆拼接
+- 粗黑边框（border 2-3px solid），粗黑大字（font-weight 900）
+- 用系统默认字体（如 Times、Courier），不追求花哨
+- 色块之间硬碰硬拼接，不要柔和过渡、不要圆角、不要阴影
+- 露骨的排版：文字可以溢出、旋转、压在色块上
+- 追求"反精致"的原始冲击力，故意粗粝、故意"丑"</div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-2);margin-top:14px">
+          几个一定要告诉 AI 的坑：① 粗野主义门槛其实很高——"故意丑"需要极强的版式控制力，AI 容易做成"真烂"而不是"酷丑"，要反复调；② 不适合商业/正式场景（银行、医疗、企业官网），适合个人作品集、艺术展、独立品牌、实验项目，用错地方会显得不专业；③ 可读性会牺牲，关键操作（购买、注册）还是要保证能看清能点，别为了酷把功能也搞废；④ 要有明确的"态度/品牌个性"撑着，否则粗粝就只是杂乱；⑤ 配色虽撞但要克制在莫兰迪体系内，别真上彩虹，否则又土又乱。
+        </p>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 粗野主义 / brutalism。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

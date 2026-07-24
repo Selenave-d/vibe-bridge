@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>范围滑块 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">表单 / 输入</div>
+        <h1 class="detail-title">范围滑块</h1>
+        <div class="detail-en">range slider</div>
+      </div>
+
+      <!-- 自绘 SVG 插画：轨道 + 两个可拖圆点 + 选区高亮 + 数值标签 -->
+      <div class="illustration">
+        <svg viewBox="0 0 320 200" width="320" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" result="n"/>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8"/>
+            </filter>
+          </defs>
+
+          <!-- 轨道（背景灰槽）-->
+          <g filter="url(#rough)">
+            <rect x="40" y="92" width="240" height="10" rx="5" fill="#d4cdbf" stroke="#a89c8e" stroke-width="1.5"/>
+          </g>
+
+          <!-- 选区高亮（豆沙绿，两圆点之间）-->
+          <g filter="url(#rough)">
+            <rect x="80" y="92" width="160" height="10" rx="5" fill="#7d8b6e"/>
+          </g>
+
+          <!-- 左圆点（最小值手柄，anim-pull 微微可拖动）-->
+          <g class="anim-pull" style="transform-origin:80px 97px">
+            <circle cx="80" cy="97" r="13" fill="#f4f1ea" stroke="#6b785e" stroke-width="2.4"/>
+            <line x1="76" y1="93" x2="84" y2="93" stroke="#6b785e" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="76" y1="97" x2="84" y2="97" stroke="#6b785e" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="76" y1="101" x2="84" y2="101" stroke="#6b785e" stroke-width="1.5" stroke-linecap="round"/>
+          </g>
+
+          <!-- 右圆点（最大值手柄，anim-pull）-->
+          <g class="anim-pull" style="transform-origin:240px 97px;animation-delay:.4s">
+            <circle cx="240" cy="97" r="13" fill="#f4f1ea" stroke="#6b785e" stroke-width="2.4"/>
+            <line x1="236" y1="93" x2="244" y2="93" stroke="#6b785e" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="236" y1="97" x2="244" y2="97" stroke="#6b785e" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="236" y1="101" x2="244" y2="101" stroke="#6b785e" stroke-width="1.5" stroke-linecap="round"/>
+          </g>
+
+          <!-- 数值标签气泡：上方两个数值（anim-rise）-->
+          <g class="anim-rise" filter="url(#rough)">
+            <!-- 左气泡 -->
+            <path d="M70 62 l20 0 l0 14 l-6 -4 l-8 0 z" fill="#ebe7dd" stroke="#6b785e" stroke-width="1.5"/>
+            <rect x="74" y="66" width="12" height="3" rx="1" fill="#3a3631"/>
+            <!-- 右气泡 -->
+            <path d="M230 62 l20 0 l0 14 l-6 -4 l-8 0 z" fill="#ebe7dd" stroke="#6b785e" stroke-width="1.5"/>
+            <rect x="234" y="66" width="12" height="3" rx="1" fill="#3a3631"/>
+          </g>
+
+          <!-- 两端极值刻度文字 -->
+          <g opacity="0.7">
+            <rect x="38" y="124" width="16" height="3" rx="1" fill="#9a9389"/>
+            <rect x="266" y="124" width="16" height="3" rx="1" fill="#9a9389"/>
+          </g>
+
+          <!-- 拖动方向暗示箭头 -->
+          <g class="anim-fade" opacity="0.8">
+            <path d="M148 132 l24 0 m-6 -5 l6 5 l-6 5" stroke="#b08968" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>一根轨道加可拖动的圆点，用来选一个数值或一个范围（比如价格"100~500 元"、亮度 60%）。拖圆点就能改值，比敲数字直观，适合连续的、不需要很精确的设置。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>计数器（number input）</b>：敲精确数字，适合"买 3 件"这种要确切值的。滑块是凭感觉拖，适合"亮度调到差不多"这种模糊的连续值。</li>
+          <li><b>单选（radio）</b>：从几个固定档位里选一个。滑块是在一个区间里自由滑动，取值是连续的、不预设档位。</li>
+          <li><b>进度条（progress bar）</b>：显示"已完成多少"，是只读的状态展示。滑块是给用户拖动调值的输入控件。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-slider">复制</button>
+          <div id="prompt-slider">做一个范围滑块（range slider）：
+- 一根横向轨道，两个圆点手柄，拖动选一个价格区间（比如 0~1000 元）
+- 两手柄之间的轨道高亮成豆沙绿，表示选中的范围
+- 拖动时上方气泡实时显示当前数值（左边 100，右边 500）
+- 左手柄不能超过右手柄，互相限制
+- 两端标出最小值和最大值
+- 拖动手感顺滑，鼠标和触摸都能拖</div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-2);margin-top:14px">
+          几个一定要告诉 AI 的坑：① 滑块只适合"差不多就行"的模糊值（亮度、价格区间），要精确数字（数量、年龄）就用计数器，别滥用滑块；② 当前数值一定要实时显示出来，否则用户拖到哪了都不知道；③ 范围滑块的两个手柄要互相约束，最小值手柄不能拖到最大值手柄右边；④ 步长（step）要设合理，比如价格按 10 跳，别每像素都变；⑤ 移动端圆点要够大方便手指拖，别做得很小。
+        </p>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 范围滑块 / range slider。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>侧边导航 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">导航 / 结构</div>
+        <h1 class="detail-title">侧边导航</h1>
+        <div class="detail-en">side nav</div>
+      </div>
+
+      <!-- 自绘 SVG 插画：左侧深色常驻垂直菜单栏，几个菜单项，当前项高亮；右侧大片内容区 -->
+      <div class="illustration">
+        <svg viewBox="0 0 320 200" width="320" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" result="n"/>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8"/>
+            </filter>
+          </defs>
+
+          <!-- 外框：整个界面 -->
+          <rect x="20" y="20" width="280" height="160" rx="5" fill="#f4f1ea" stroke="#3a3631" stroke-width="1.5"/>
+
+          <!-- 左侧深色侧边栏 -->
+          <g filter="url(#rough)">
+            <rect x="20" y="20" width="84" height="160" fill="#3a3631"/>
+            <!-- 侧边栏 logo 占位 -->
+            <circle cx="40" cy="40" r="6" fill="none" stroke="#b08968" stroke-width="1.5"/>
+            <rect x="52" y="37" width="40" height="4" rx="1" fill="#a89c8e"/>
+
+            <!-- 菜单项1（普通）-->
+            <rect x="28" y="64" width="8" height="8" rx="1" fill="none" stroke="#a89c8e" stroke-width="1.4"/>
+            <rect x="44" y="66" width="50" height="4" rx="1" fill="#a89c8e"/>
+
+            <!-- 菜单项2（当前激活：整条高亮块 + 强调色文字）-->
+            <rect x="24" y="84" width="76" height="22" rx="3" fill="#7d8b6e"/>
+            <rect x="30" y="90" width="8" height="8" rx="1" fill="#f4f1ea"/>
+            <rect x="46" y="92" width="50" height="4" rx="1" fill="#f4f1ea"/>
+            <!-- 激活项左侧竖条强调 -->
+            <rect x="20" y="84" width="4" height="22" fill="#b08968"/>
+
+            <!-- 菜单项3（普通）-->
+            <rect x="28" y="118" width="8" height="8" rx="1" fill="none" stroke="#a89c8e" stroke-width="1.4"/>
+            <rect x="44" y="120" width="44" height="4" rx="1" fill="#a89c8e"/>
+
+            <!-- 菜单项4（普通）-->
+            <rect x="28" y="138" width="8" height="8" rx="1" fill="none" stroke="#a89c8e" stroke-width="1.4"/>
+            <rect x="44" y="140" width="52" height="4" rx="1" fill="#a89c8e"/>
+          </g>
+
+          <!-- 右侧内容区 -->
+          <g filter="url(#rough)">
+            <!-- 内容标题 -->
+            <rect x="120" y="40" width="120" height="7" rx="1.5" fill="#3a3631"/>
+            <rect x="120" y="54" width="60" height="3" rx="1" fill="#9a9389"/>
+            <!-- 内容卡片1 -->
+            <rect x="120" y="72" width="164" height="44" rx="3" fill="#ebe7dd" stroke="#d4cdbf" stroke-width="1"/>
+            <circle cx="136" cy="94" r="8" fill="none" stroke="#b08968" stroke-width="1.5"/>
+            <rect x="152" y="86" width="110" height="4" rx="1" fill="#6b645b"/>
+            <rect x="152" y="96" width="80" height="3" rx="1" fill="#a89c8e"/>
+            <!-- 内容卡片2 -->
+            <rect x="120" y="124" width="164" height="44" rx="3" fill="#ebe7dd" stroke="#d4cdbf" stroke-width="1"/>
+            <rect x="134" y="138" width="80" height="4" rx="1" fill="#6b645b"/>
+            <rect x="134" y="148" width="120" height="3" rx="1" fill="#a89c8e"/>
+          </g>
+
+          <!-- 指向当前激活项的提示（anim-fade）-->
+          <g class="anim-fade">
+            <path d="M16 95 l-2 0 m0 0 a2 2 0 1 0 2 -2" stroke="#b08968" stroke-width="0" fill="none"/>
+          </g>
+        </svg>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>屏幕左侧常驻的一条垂直菜单栏，列出主要功能入口，点哪个就在右侧主区切换对应内容。适合功能多、层级平的管理后台或文档站，菜单始终在、随时能跳。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>顶部导航栏</b>：菜单横在顶部，占的是垂直方向以外、高度有限，项多了得折叠。侧边导航纵向排列，能放更多项、还能分组。</li>
+          <li><b>标签页（tabs）</b>：切的是同一块内容区，且菜单和内容紧挨着、视觉一体。侧边导航是独立常驻栏 + 大片内容区，跳的常是不同页面。</li>
+          <li><b>抽屉菜单（drawer）</b>：默认收起、点了才从侧面滑出来，平时看不见。侧边导航是一直显示在那的。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-side-nav">复制</button>
+          <div id="prompt-side-nav">做一个侧边导航：
+- 左侧一条常驻的垂直深色菜单栏，纵向排列若干菜单项（图标 + 文字）
+- 当前所在页对应的菜单项高亮（强调色底块 + 左侧竖条标记）
+- 点击某项，右侧主内容区切换到对应页面/内容
+- 菜单始终可见，不随主区滚动消失
+- 项较多时可分组（加分隔线或小标题）
+- 窄屏时可收成只留图标的窄条，或折叠成抽屉</div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-2);margin-top:14px">
+          几个一定要告诉 AI 的坑：① 当前激活态必须明显（底色 + 左侧竖条），别让用户不知道自己在哪一页；② 菜单栏要 sticky 固定、别跟着主区滚走；③ 文字别被图标挤断行，菜单宽度要够；④ 窄屏（移动端）常驻侧栏会很挤，要做收起或抽屉化；⑤ 层级深时可支持折叠子菜单，但别嵌套太深让人迷路。
+        </p>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 侧边导航 / side nav。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

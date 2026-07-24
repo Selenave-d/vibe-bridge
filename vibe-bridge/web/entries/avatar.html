@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>头像 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">视觉 / 风格</div>
+        <h1 class="detail-title">头像</h1>
+        <div class="detail-en">avatar</div>
+      </div>
+
+      <!-- 自绘 SVG 插画：大圆头像（内含人形剪影），右侧再放一排小头像 + 一个文字占位头像 -->
+      <div class="illustration">
+        <svg viewBox="0 0 320 200" width="320" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" result="n"/>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8"/>
+            </filter>
+            <!-- 头像剪影用的裁剪：圆形 -->
+            <clipPath id="avClip">
+              <circle cx="100" cy="100" r="56"/>
+            </clipPath>
+          </defs>
+
+          <!-- 主头像：大圆，底色灰粉 #c9a89b，内含人形剪影 #f4f1ea -->
+          <g filter="url(#rough)">
+            <!-- 头像底圆 + 描边 -->
+            <circle cx="100" cy="100" r="56" fill="#c9a89b" stroke="#3a3631" stroke-width="2"/>
+
+            <!-- 人形剪影（用裁剪保证不溢出圆）-->
+            <g clip-path="url(#avClip)">
+              <!-- 头部圆 -->
+              <circle cx="100" cy="86" r="20" fill="#f4f1ea"/>
+              <!-- 肩膀/上身：一个圆角弧形 -->
+              <path d="M64 156 a36 36 0 0 1 72 0 z" fill="#f4f1ea"/>
+            </g>
+          </g>
+
+          <!-- 右侧一排小头像（不同底色，示意"一组用户"），带一个文字头像 -->
+          <g filter="url(#rough)">
+            <!-- 小头像1：豆沙绿底 -->
+            <circle cx="200" cy="68" r="20" fill="#7d8b6e" stroke="#3a3631" stroke-width="1.4"/>
+            <circle cx="200" cy="63" r="7" fill="#f4f1ea"/>
+            <path d="M188 88 a12 12 0 0 1 24 0 z" fill="#f4f1ea"/>
+
+            <!-- 小头像2：赭石底 -->
+            <circle cx="248" cy="68" r="20" fill="#b08968" stroke="#3a3631" stroke-width="1.4"/>
+            <circle cx="248" cy="63" r="7" fill="#f4f1ea"/>
+            <path d="M236 88 a12 12 0 0 1 24 0 z" fill="#f4f1ea"/>
+
+            <!-- 文字头像：暖灰底 + 首字母 -->
+            <circle cx="200" cy="128" r="20" fill="#8a9aa8" stroke="#3a3631" stroke-width="1.4"/>
+            <text x="200" y="135" text-anchor="middle" font-family="serif" font-size="18" font-weight="700" fill="#f4f1ea">L</text>
+
+            <!-- 方形头像（圆角）：示意头像不一定是圆 -->
+            <rect x="232" y="108" width="40" height="40" rx="6" fill="#a89c8e" stroke="#3a3631" stroke-width="1.4"/>
+            <circle cx="252" cy="122" r="7" fill="#f4f1ea"/>
+            <path d="M238 144 a14 14 0 0 1 28 0 z" fill="#f4f1ea"/>
+          </g>
+
+          <!-- 在线状态点（anim-fade 呼吸）-->
+          <g class="anim-fade">
+            <circle cx="144" cy="142" r="7" fill="#7d8b6e" stroke="#f4f1ea" stroke-width="2"/>
+          </g>
+
+          <!-- 标注线：指向主头像 -->
+          <g filter="url(#rough)">
+            <line x1="156" y1="100" x2="172" y2="100" stroke="#9a9389" stroke-width="1" stroke-dasharray="2 2"/>
+          </g>
+        </svg>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>代表一个用户的圆形（或圆角方形）小图，通常是用户头像照片；没有照片时就用人形剪影、首字母或随机色块来占位。出现在评论区、列表、个人主页等地方。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>图标（icon）</b>：代表功能或动作（设置、搜索），是通用符号。头像代表的是"具体某个人"，带身份属性。</li>
+          <li><b>logo / 品牌标</b>：代表产品或组织。头像代表用户本人，两者常并列出现（如顶栏左 logo、右头像）。</li>
+          <li><b>占位图（placeholder）</b>：内容还没加载时的临时图。头像是占位图的一种常见用途（无图时用剪影/首字母顶上），但占位图范围更广。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-avatar">复制</button>
+          <div id="prompt-avatar">做用户头像：
+- 默认圆形（或圆角方形），尺寸固定几个档（如 24/32/48/72px）
+- 有真实照片就显示照片，用 object-fit: cover 裁剪填满，别变形
+- 没有照片时降级：用人形剪影，或取用户名首字母 + 一个由名字派生的底色
+- 多个头像叠加显示（如"这几个人点赞了"）时，后一个压前一个一小段
+- 可选：右下角加一个在线状态小圆点
+- 头像是可点击的，点开进个人主页</div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-2);margin-top:14px">
+          几个一定要告诉 AI 的坑：① 图片必须 object-fit: cover 填充，否则非正方形照片会被拉伸变形;② 一定要做"无图降级"——别图片加载失败就裂图，给个剪影或首字母兜底;③ 底色要有规律（比如按用户名 hash 取色），别一人一个随机色显得乱;④ 头像要能点击进主页，别只是张死图;⑤ 在小尺寸（如 16px）下首字母或细节会糊，那时干脆只用剪影或纯色。
+        </p>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 头像 / avatar。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>暗色模式 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">视觉 / 风格</div>
+        <h1 class="detail-title">暗色模式</h1>
+        <div class="detail-en">dark mode</div>
+      </div>
+
+      <!-- 自绘 SVG 插画：深色面板 + 浅色文字 + 亮色强调元素（莫兰迪墨色体系，不用蓝） -->
+      <div class="illustration">
+        <svg viewBox="0 0 320 200" width="320" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" result="n"/>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8"/>
+            </filter>
+            <!-- 深色面板渐变：墨色 -->
+            <linearGradient id="darkPanel" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3a3631"/>
+              <stop offset="100%" stop-color="#2a2723"/>
+            </linearGradient>
+            <!-- 强调按钮渐变：豆沙绿 -->
+            <linearGradient id="accBtn" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#8a9a7c"/>
+              <stop offset="100%" stop-color="#7d8b6e"/>
+            </linearGradient>
+          </defs>
+
+          <!-- 外层纸色衬底，突出"这是一个暗色面板 demo" -->
+          <rect x="30" y="24" width="260" height="152" rx="6" fill="#f4f1ea" stroke="#d4cdbf" stroke-width="0.6"/>
+
+          <g filter="url(#rough)">
+            <!-- 深色面板本体 -->
+            <rect x="40" y="34" width="240" height="132" rx="5" fill="url(#darkPanel)"/>
+
+            <!-- 顶部标题（浅色文字）-->
+            <text x="56" y="60" font-family="serif" font-size="14" font-weight="700" fill="#f4f1ea">夜间阅读</text>
+            <text x="56" y="76" font-family="serif" font-size="9" fill="#9a9389" letter-spacing="2">DARK MODE</text>
+
+            <!-- 分隔细线 -->
+            <line x1="56" y1="86" x2="264" y2="86" stroke="#6b645b" stroke-width="0.6"/>
+
+            <!-- 正文行（浅色，模拟文字段落）-->
+            <rect x="56" y="98" width="150" height="3.5" rx="1" fill="#c9a89b" opacity="0.7"/>
+            <rect x="56" y="108" width="170" height="3.5" rx="1" fill="#a89c8e" opacity="0.6"/>
+            <rect x="56" y="118" width="120" height="3.5" rx="1" fill="#a89c8e" opacity="0.6"/>
+
+            <!-- 亮色强调元素：豆沙绿按钮 -->
+            <rect x="56" y="134" width="64" height="22" rx="3" fill="url(#accBtn)"/>
+            <text x="88" y="149" text-anchor="middle" font-family="serif" font-size="10" font-weight="700" fill="#3a3631">开始</text>
+
+            <!-- 右侧强调小圆点（暖色，莫兰迪暗红）-->
+            <circle cx="250" cy="145" r="5" fill="#b85c4a"/>
+            <text x="250" y="162" text-anchor="middle" font-family="serif" font-size="8" fill="#9a9389">强调</text>
+          </g>
+
+          <!-- 标注 -->
+          <text x="160" y="178" text-anchor="middle" font-family="serif" font-size="9" fill="#9a9389">深底·浅字·一点亮色</text>
+        </svg>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>界面整体反过来：深色背景 + 浅色文字，而不是默认的白底黑字。适合夜间、低光环境，也被很多人纯粹当作审美偏好长期开着。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>夜间模式 / 护眼模式</b>：夜间模式常指把蓝光降低、屏幕变黄变暖（色温调整），不一定是深色背景。暗色模式是"反色"——深底浅字。两者常被叠加使用。</li>
+          <li><b>高对比模式</b>：那是为视力障碍设计的极端黑白对比（纯黑纯白）。暗色模式是审美/实用选择，配色有层次，不是纯黑白。</li>
+          <li><b>OLED 纯黑主题</b>：暗色模式的一种极端变体，背景用纯黑（#000）来省电。普通暗色模式背景可以是深灰、深褐，不一定纯黑。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-dark">复制</button>
+          <div id="prompt-dark">给这个界面做暗色模式（dark mode）：
+- 背景：深色但不一定是纯黑，用深褐/深灰（如 #3a3631）
+- 文字：浅色（米白 #f4f1ea），但不要纯白，纯白刺眼
+- 强调元素：用一个亮的强调色（莫兰迪豆沙绿/暗红）突出按钮/链接
+- 次级文字用中等灰度，区分层级
+- 不要把所有颜色都简单反相，暗色模式要重新调色（饱和度、对比都要重做）
+- 提供切换开关，记住用户偏好</div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-2);margin-top:14px">
+          几个一定要告诉 AI 的坑：① 别用纯黑 #000 配纯白 #fff，对比太强刺眼，深灰深褐 + 米白才舒服；② 暗色模式下饱和色会显得更刺眼，颜色要重新压低饱和度；③ 图片、图标、阴影在暗色下表现不同，要专门做暗色版本，不能直接复用；④ 暗色模式不是简单 CSS filter: invert，那样照片会变成底片效果，要逐个组件重做配色；⑤ 注意对比度，暗色背景上灰字容易看不清，正文文字对比度至少 4.5:1。
+        </p>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 暗色模式 / dark mode。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

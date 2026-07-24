@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>占位符 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">表单 / 输入</div>
+        <h1 class="detail-title">占位符</h1>
+        <div class="detail-en">placeholder</div>
+      </div>
+
+      <!-- 自绘 SVG 插画：输入框 + 灰字"请输入"，输入即消失 -->
+      <div class="illustration">
+        <svg viewBox="0 0 320 200" width="320" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" result="n"/>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8"/>
+            </filter>
+          </defs>
+
+          <!-- 空态输入框（上）：框 + 灰字"请输入"占位 -->
+          <g filter="url(#rough)">
+            <rect x="40" y="44" width="240" height="38" rx="3" fill="#ebe7dd" stroke="#a89c8e" stroke-width="2"/>
+            <!-- 灰字占位符"请输入" -->
+            <rect x="54" y="58" width="12" height="10" rx="1" fill="#a89c8e"/>
+            <rect x="69" y="58" width="6" height="10" rx="1" fill="#a89c8e"/>
+            <rect x="78" y="58" width="12" height="10" rx="1" fill="#a89c8e"/>
+            <rect x="93" y="58" width="12" height="10" rx="1" fill="#a89c8e"/>
+          </g>
+
+          <!-- 中间向下箭头：表示"输入"动作（anim-pull 轻晃）-->
+          <g class="anim-pull" style="transform-origin:160px 96px">
+            <path d="M160 84 l0 16 m-6 -6 l6 6 l6 -6" stroke="#b08968" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+
+          <!-- 已输入态（下）：框 + 正式文字 + 光标，占位符已消失 -->
+          <g filter="url(#rough)" class="anim-fade">
+            <rect x="40" y="118" width="240" height="38" rx="3" fill="#ebe7dd" stroke="#7d8b6e" stroke-width="2"/>
+            <!-- 已输入文字（墨色）-->
+            <rect x="54" y="132" width="10" height="10" rx="1" fill="#3a3631"/>
+            <rect x="67" y="132" width="10" height="10" rx="1" fill="#3a3631"/>
+            <rect x="80" y="132" width="10" height="10" rx="1" fill="#3a3631"/>
+            <rect x="93" y="132" width="10" height="10" rx="1" fill="#3a3631"/>
+            <!-- 光标 -->
+            <line x1="110" y1="126" x2="110" y2="148" stroke="#7d8b6e" stroke-width="1.5"/>
+          </g>
+
+          <!-- 右上角小提示：占位符标签 -->
+          <g opacity="0.6">
+            <rect x="40" y="24" width="60" height="3" rx="1" fill="#a89c8e"/>
+          </g>
+        </svg>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>输入框里那段灰色的提示文字（比如"请输入邮箱""搜索…"）。它只在框空着的时候显示，用户一打字就自动消失，是教人怎么填的示范。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>标签（label）</b>：框外面固定的文字说明（"邮箱："），一直都在。占位符是框里临时显示的灰字，输入就没了。</li>
+          <li><b>默认值（default value）</b>：框里预填的真实内容，需要用户自己删改。占位符只是提示，不算真正的内容，提交时不会提交它。</li>
+          <li><b>错误提示（error message）</b>：填错了才出现的红字。占位符是一开始就给的好范例，跟对错无关。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-placeholder">复制</button>
+          <div id="prompt-placeholder">给这个输入框加占位符（placeholder）：
+- 框空着时显示灰字"请输入邮箱"，颜色比正文浅（灰色）
+- 用户一开始打字，占位符立刻消失
+- 清空内容后，占位符重新出现
+- 占位符只是提示，不能当真实值提交（提交空框要按"未填"处理）
+- 邮箱框提示"请输入邮箱"、搜索框提示"搜索…"，给的是格式示范而不是废话</div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-2);margin-top:14px">
+          几个一定要告诉 AI 的坑：① 占位符不能代替标签，它输入就消失了，用户填到一半回头看就不知道这个框要填啥，重要的字段还是要在框外放 label；② 不要用占位符写一堆说明（像"请输入 6-20 位字母数字"），太长又浅色，看不清也记不住，长说明放框下面；③ 占位符颜色要明显比正文浅（灰色），否则用户分不清这是自己填的还是提示。
+        </p>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 占位符 / placeholder。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>空状态 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">滚动 / 列表</div>
+        <h1 class="detail-title">空状态</h1>
+        <div class="detail-en">empty state</div>
+      </div>
+
+      <!-- 自绘 SVG 插画：虚线框里一个空盒子 + 文案，呼吸式淡入淡出 -->
+      <div class="illustration">
+        <svg viewBox="0 0 320 200" width="320" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" result="n"/>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8"/>
+            </filter>
+          </defs>
+
+          <!-- 外层虚线框：表示"列表容器是空的" -->
+          <rect x="50" y="24" width="220" height="152" rx="4" fill="#ebe7dd"
+                stroke="#a89c8e" stroke-width="1.4" stroke-dasharray="5 5" filter="url(#rough)"/>
+
+          <!-- 空盒子（开口朝上，里面空空） -->
+          <g filter="url(#rough)" class="anim-fade">
+            <!-- 盒身后部 -->
+            <path d="M120 92 L160 76 L200 92 L200 130 L160 146 L120 130 Z"
+                  fill="#d4cdbf" stroke="#6b645b" stroke-width="1.6" stroke-linejoin="round"/>
+            <!-- 盒口（开口面）-->
+            <path d="M120 92 L160 108 L200 92" fill="#ebe7dd" stroke="#6b645b" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M160 108 L160 146" stroke="#6b645b" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+            <!-- 盒内阴影暗示"空" -->
+            <path d="M128 96 L160 111 L192 96" fill="none" stroke="#9a9389" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
+          </g>
+
+          <!-- 盒子上一根飘出来的"无"字气线，手绘感 -->
+          <g class="anim-fade">
+            <path d="M150 70 q4 -8 0 -14 q-4 -6 2 -10" stroke="#c9a89b" stroke-width="1.3"
+                  fill="none" stroke-linecap="round"/>
+            <path d="M168 70 q4 -8 0 -14 q-4 -6 2 -10" stroke="#c9a89b" stroke-width="1.3"
+                  fill="none" stroke-linecap="round"/>
+          </g>
+
+          <!-- 底部文案占位 -->
+          <g filter="url(#rough)">
+            <rect x="110" y="158" width="100" height="3.5" rx="1" fill="#a89c8e"/>
+            <rect x="130" y="166" width="60"  height="3"   rx="1" fill="#c9a89b"/>
+          </g>
+
+          <!-- 角落小问号，暗示"为什么是空的？" -->
+          <text x="252" y="56" font-family="serif" font-size="20" fill="#8a9aa8" opacity="0.6">?</text>
+
+          <!-- 底部一个"添加"主按钮占位，鼓励用户行动 -->
+          <g filter="url(#rough)">
+            <rect x="125" y="190" width="0" height="0" fill="none"/>
+          </g>
+        </svg>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>列表、搜索、收件箱里一条数据都没有时，别只留个白屏或干巴巴的"无数据"。空状态是放一张插画、一句解释、一个引导动作（"去添加""去搜索"），告诉用户"为什么空"和"下一步该干嘛"，把空白变成机会。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>错误状态（error state）</b>：请求失败、数据没拿到，是"出错了"。空状态是"请求成功了但就是没数据"，一切正常，只是没有内容。</li>
+          <li><b>加载状态（loading）</b>：数据还在转圈路上，别急着显示空状态，否则用户以为加载完了什么都没有。loading 和 empty 要分清楚先后。</li>
+          <li><b>404 页面</b>：整页找不到。空状态通常是一个列表/区块内部没数据，页面本身是存在的。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-empty">复制</button>
+          <div id="prompt-empty">给这个列表加空状态：
+- 当列表数据为空（[]）时，显示一个空状态，而不是空白
+- 包含：一个简洁的插画/图标 + 一句说明文案 + 一个引导按钮
+- 文案要告诉用户"为什么空"和"怎么办"：
+  · 收藏列表空 → "还没有收藏，去看看感兴趣的内容"
+  · 搜索无结果 → "没找到相关内容，换个关键词试试"
+- 引导按钮要能跳到对应操作（去浏览、去添加、清空筛选条件）
+- 注意区分：加载中显示 loading，加载完才显示空状态，别把加载中误判成空</div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-2);margin-top:14px">
+          几个一定要告诉 AI 的坑：① 文案别只写"暂无数据"这种废话，要说清原因和下一步；② 空状态要有可点的主按钮，别只画个图就完事，用户不知道接下来干嘛；③ 筛选/搜索场景下的空，最好给个"清除筛选"的快捷入口。
+        </p>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 空状态 / empty state。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

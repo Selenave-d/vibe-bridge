@@ -66,6 +66,7 @@ Ask at most one focused question; do not interrogate. If the user clearly just w
 | `references/layer-translate.md` | Translate layer rules | Translate layer |
 | `references/layer-gallery.md` | Gallery layer rules + red lines | Gallery layer |
 | `references/learning-door.md` | Learning door rules | User wants to learn |
+| `references/backend-glossary.md` | Backend term quick-reference (no visual form) | User hits backend term / error (API, DB, JWT, CORS…) |
 | `templates/translate-output.md` | Translate output format (mandatory) | Every Translate use |
 | `templates/gallery-entry.md` | Gallery entry format | Gallery + need to generate |
 | `gallery/` | Existing gallery entries | Gallery layer—search here first |

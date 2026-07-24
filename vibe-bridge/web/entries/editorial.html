@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>杂志风 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">视觉 / 风格</div>
+        <h1 class="detail-title">杂志风</h1>
+        <div class="detail-en">editorial</div>
+      </div>
+
+      <!-- 自绘 SVG 插画：大标题横条 + 下方左右分栏（左文字右色块） -->
+      <div class="illustration">
+        <svg viewBox="0 0 320 200" width="320" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" result="n"/>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8"/>
+            </filter>
+            <!-- 右侧色块用的渐变 -->
+            <linearGradient id="edBlock" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#c9a89b"/>
+              <stop offset="100%" stop-color="#b08968"/>
+            </linearGradient>
+          </defs>
+
+          <g filter="url(#rough)">
+            <!-- 顶部大标题横条：占满宽，大字 -->
+            <rect x="20" y="20" width="280" height="44" fill="#3a3631"/>
+            <text x="32" y="50" font-family="serif" font-size="22" font-weight="700" fill="#f4f1ea" letter-spacing="1">头版头条</text>
+            <!-- 小栏目标 -->
+            <text x="264" y="50" font-family="serif" font-size="9" fill="#b08968" letter-spacing="2">VOL.01</text>
+
+            <!-- 左栏：文字（多行段落感）-->
+            <text x="32" y="84" font-family="serif" font-size="8" fill="#b85c4a" letter-spacing="2">— 专栏</text>
+            <text x="32" y="100" font-family="serif" font-size="12" font-weight="700" fill="#3a3631">副标题在这里</text>
+            <!-- 段落行（细线模拟正文）-->
+            <rect x="32" y="110" width="120" height="2.5" rx="0.5" fill="#6b645b"/>
+            <rect x="32" y="118" width="120" height="2.5" rx="0.5" fill="#9a9389"/>
+            <rect x="32" y="126" width="110" height="2.5" rx="0.5" fill="#9a9389"/>
+            <rect x="32" y="134" width="120" height="2.5" rx="0.5" fill="#9a9389"/>
+            <rect x="32" y="142" width="90" height="2.5" rx="0.5" fill="#9a9389"/>
+            <!-- 首字母放大（杂志经典手法）-->
+            <text x="32" y="170" font-family="serif" font-size="16" font-weight="700" fill="#b85c4a">A</text>
+            <rect x="46" y="160" width="106" height="2.5" rx="0.5" fill="#9a9389"/>
+            <rect x="46" y="168" width="100" height="2.5" rx="0.5" fill="#9a9389"/>
+
+            <!-- 中间分隔竖线 -->
+            <line x1="170" y1="76" x2="170" y2="180" stroke="#d4cdbf" stroke-width="0.8"/>
+
+            <!-- 右栏：大色块（图文混排的"图"）-->
+            <rect x="184" y="80" width="116" height="100" fill="url(#edBlock)"/>
+            <!-- 色块上的"图片"占位线条 -->
+            <circle cx="226" cy="118" r="18" fill="#f4f1ea" opacity="0.85"/>
+            <path d="M200 160 q30 -30 60 0 l40 0 l0 20 l-100 0 z" fill="#7d8b6e" opacity="0.7"/>
+            <!-- 图注 -->
+            <text x="184" y="192" font-family="serif" font-size="8" fill="#9a9389" font-style="italic">图：示意 / photo</text>
+          </g>
+        </svg>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>把网页当纸质杂志来排：超大标题、分栏（多列）、图文混排、首字母放大、清晰的栏目层级。读起来像在翻一本印刷品，强调"内容为王"的阅读体验。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>卡片式布局（card layout）</b>：卡片式把内容切成一个个独立方块网格排列。杂志风更强调"长文阅读流"和分栏，是一整版排布，不是方块堆叠。两者可混用。</li>
+          <li><b>博客模板</b>：博客是按时间倒序的文章列表，结构固定。杂志风是单页/单文的版式设计，追求印刷品般的排版美感。</li>
+          <li><b>报纸版式</b>：亲戚关系。报纸更密、栏更多、黑白为主；杂志风更精致、留白多、用色大胆、配大图。都是"印刷品逻辑搬到屏幕"。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-edit">复制</button>
+          <div id="prompt-edit">用杂志风（editorial）排版这篇文章/页面：
+- 顶部超大标题横条，字号要大、有冲击力，配栏目编号/期号
+- 正文用多栏（column-count 2-3），像报纸杂志的分栏阅读
+- 图文混排：图片可以跨栏、文字环绕图片
+- 首字母放大（drop cap），段首第一个字特别大
+- 字体：衬线体做标题和正文（印刷感），无衬线做小标注
+- 留白讲究，行距宽（line-height 1.8+），阅读舒适
+- 用细线、小标号区分栏目层级</div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-2);margin-top:14px">
+          几个一定要告诉 AI 的坑：① 杂志风在手机上很容易垮——分栏在窄屏没法用，必须做响应式（小屏改成单栏），否则文字挤成一团；② 大标题要配大留白才显气质，挤在屏幕里会显得"假大空"；③ 衬线字体在低分辨率屏幕上可能发虚，要选为屏幕优化过的衬线体（如思源宋体）；④ 图文混排别玩脱，文字绕图绕不好就乱，宁可规矩点；⑤ 内容质量不过关时杂志风反而暴露问题——版式越精致，水内容越显眼。
+        </p>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 杂志风 / editorial。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>
