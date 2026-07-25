@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>侧边导航 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-sn{display:flex;height:340px;background:#fff;border-radius:4px;overflow:hidden}
+.demo-sn .sn-side{width:150px;background:#3a3631;padding:14px 0;flex-shrink:0}
+.demo-sn .sn-item{padding:12px 18px;font-size:14px;color:#b0aaa0;cursor:pointer;border-left:3px solid transparent;transition:all .15s;display:flex;align-items:center;gap:8px}.demo-sn .sn-item:hover{background:rgba(255,255,255,0.04);color:#fff}.demo-sn .sn-item.act{color:#fff;background:rgba(255,255,255,0.08);border-left-color:#7d8b6e}
+.demo-sn .sn-main{flex:1;padding:28px;overflow-y:auto}.demo-sn .sn-h{font-size:18px;font-weight:600;color:#3a3631;margin:0 0 12px}.demo-sn .sn-p{font-size:13px;color:#6b645b;line-height:1.7}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端效果 · 导航 / 结构</div>
+        <h1 class="detail-title">侧边导航</h1>
+        <div class="detail-en">side navigation</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-sn"><div class="sn-side" id="sn-side"><div class="sn-item act" data-i="0">📊 概览</div><div class="sn-item" data-i="1">📦 订单</div><div class="sn-item" data-i="2">👥 用户</div><div class="sn-item" data-i="3">📈 数据</div><div class="sn-item" data-i="4">⚙️ 设置</div></div><div class="sn-main" id="sn-main"></div></div>
+<script>(function(){var data=[['概览','欢迎来到管理后台。这里展示关键指标：今日订单 128、新增用户 56、收入 ¥12,800。'],['订单','管理所有订单。可筛选状态、批量发货、导出 Excel。'],['用户','查看和管理注册用户。可封禁、调整权限、查看消费记录。'],['数据分析','销售趋势、用户增长、转化漏斗等可视化报表。'],['设置','店铺信息、支付方式、通知规则、权限角色等配置项。']];var side=document.getElementById('sn-side'),main=document.getElementById('sn-main');side.addEventListener('click',function(e){var t=e.target.closest('.sn-item');if(!t)return;side.querySelectorAll('.sn-item').forEach(function(x){x.classList.remove('act');});t.classList.add('act');var d=data[+t.dataset.i];main.innerHTML='<h4 class="sn-h">'+d[0]+'</h4><p class="sn-p">'+d[1]+'</p>';});main.innerHTML='<h4 class="sn-h">'+data[0][0]+'</h4><p class="sn-p">'+data[0][1]+'</p>';})();</script>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>屏幕左侧常驻的一条垂直菜单栏，列出主要功能入口，点哪个就在右侧主区切换对应内容。适合功能多、层级平的管理后台或文档站，菜单始终在、随时能跳。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>后台管理系统左侧常驻的垂直导航菜单。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>顶部导航栏</b>：菜单横在顶部，占的是垂直方向以外、高度有限，项多了得折叠。侧边导航纵向排列，能放更多项、还能分组。</li>
+          <li><b>标签页（tabs）</b>：切的是同一块内容区，且菜单和内容紧挨着、视觉一体。侧边导航是独立常驻栏 + 大片内容区，跳的常是不同页面。</li>
+          <li><b>抽屉菜单（drawer）</b>：默认收起、点了才从侧面滑出来，平时看不见。侧边导航是一直显示在那的。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-side-nav">复制</button>
+          <div id="prompt-side-nav">做一个侧边导航</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 侧边导航 / side nav。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

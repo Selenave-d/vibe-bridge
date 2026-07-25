@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>徽标 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-bg{background:#f4f1ea;padding:30px;border-radius:4px;display:flex;gap:40px;align-items:center;justify-content:center}
+.demo-bg .b-item{position:relative;font-size:26px;color:#8a9aa8;cursor:pointer}
+.demo-bg .b-dot{position:absolute;top:-2px;right:-2px;width:10px;height:10px;background:#b85c4a;border-radius:50%;border:2px solid #f4f1ea}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端效果 · 反馈 / 提示</div>
+        <h1 class="detail-title">徽标</h1>
+        <div class="detail-en">badge</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div class="demo-bg"><div class="b-item">🔔<span class="b-dot"></span></div><div class="b-item">✉️<span class="b-dot"></span></div><div class="b-item">💬</div></div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>图标右上角一个小圆点（常是红色），表示"这里有新东西，你还没看"。铃铛上有红点说明有新通知，信封上有红点说明有新消息。点进去看了之后红点就消失，是一种不打扰、又能让你知道"有事等着你"的轻提示。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>App 图标右上角的小红点，告诉你'有新消息/未读'。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>数字徽标（badge with count）</b>：红点里带个数字（如 3、99+），告诉你具体有几条。普通徽标只有个点，表"有新的"，数字徽标表"有几条"。</li>
+          <li><b>状态点（status dot）</b>：常指在线/离线/忙碌那种状态指示色块，长期存在。徽标是"未读/新增"提醒，看了就消失，是临时的。</li>
+          <li><b>标签（tag / chip）</b>：是内容分类标记（如"热门""新品"），常在内容旁边。徽标是叠在图标角上的提醒点，位置和用途都不同。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-badge">复制</button>
+          <div id="prompt-badge">给这些图标加未读徽标</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 徽标 / badge。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

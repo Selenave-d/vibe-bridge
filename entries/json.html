@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>JSON · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.be-card{width:100%;background:#f7faf6;padding:36px;border-radius:4px}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">后端术语 · 接口 / 通信</div>
+        <h1 class="detail-title">JSON</h1>
+        <div class="detail-en">JSON</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="be-card"><div style="background:#3a3631;border-radius:6px;padding:16px;text-align:left;font-family:monospace;font-size:13px;line-height:1.8"><span style="color:#9a9389">{</span><br/>&nbsp;&nbsp;<span style="color:#7d8b6e">"name"</span>:<span style="color:#c9a89b">"vibe"</span>,<br/>&nbsp;&nbsp;<span style="color:#7d8b6e">"version"</span>:<span style="color:#b89a6b">2</span>,<br/>&nbsp;&nbsp;<span style="color:#7d8b6e">"ok"</span>:<span style="color:#b08968">true</span><br/><span style="color:#9a9389">}</span></div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>JSON 是一种<b>数据打包格式</b>，用"键:值"把数据排好，人也能读。接口来回传的数据绝大多数长这样。报"解析 JSON 失败"，说明回来的东西不是这个格式（可能是个报错页，不是数据）。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>接口来回传的数据格式，报'解析 JSON 失败'说明回来的不是数据。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul><li><b>JSON ≠ 数据库</b>：JSON 是数据"打包运输"的格式，数据库是数据"存放"的地方。</li><li><b>JSON vs XML</b>：两者都是数据格式，JSON 更轻、更流行，XML 更老更重。</li></ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-json">复制</button>
+          <div id="prompt-json">接口返回的数据帮我用 JSON 格式，字段名用英文，列出有哪些字段。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 JSON。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

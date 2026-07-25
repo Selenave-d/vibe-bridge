@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>表（table） · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.be-card{width:100%;background:#f7faf6;padding:36px;border-radius:4px}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">后端术语 · 数据存储</div>
+        <h1 class="detail-title">表（table）</h1>
+        <div class="detail-en">table</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="be-card"><div style="background:#fff;border:1px solid #d4cdbf;border-radius:6px;overflow:hidden;max-width:300px;margin:0 auto"><div style="display:grid;grid-template-columns:1fr 2fr 2fr;background:#8a9aa8;color:#fff;font-size:12px;font-weight:600"><div style="padding:8px">id</div><div style="padding:8px">name</div><div style="padding:8px">email</div></div><div style="display:grid;grid-template-columns:1fr 2fr 2fr;font-size:12px;color:#3a3631;border-bottom:1px solid #f0ede5"><div style="padding:8px;font-family:monospace">1</div><div style="padding:8px">王小明</div><div style="padding:8px">wang@x.com</div></div><div style="display:grid;grid-template-columns:1fr 2fr 2fr;font-size:12px;color:#3a3631;border-bottom:1px solid #f0ede5"><div style="padding:8px;font-family:monospace">2</div><div style="padding:8px">李静</div><div style="padding:8px">li@x.com</div></div><div style="display:grid;grid-template-columns:1fr 2fr 2fr;font-size:12px;color:#3a3631"><div style="padding:8px;font-family:monospace">3</div><div style="padding:8px">张伟</div><div style="padding:8px">zhang@x.com</div></div></div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>表（table）是数据库里的一张表，<b>像 Excel 表</b>——一行是一条记录，一列是一个属性。你的"用户""文章""订单"通常各自占一张表。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>你的'用户''文章''订单'各自在数据库里占一张表（像 Excel）。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul><li><b>表 ≠ Excel 文件</b>：长得像，但数据库的表支持多人并发、复杂查询、关联其它表。</li><li><b>一个功能可能涉及多张表</b>：比如"订单"要关联"用户表"和"商品表"。</li></ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-table">复制</button>
+          <div id="prompt-table">帮我建一张 [用户] 表，字段有名字、邮箱、注册时间，每条要有唯一 id。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 表（table） / table。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

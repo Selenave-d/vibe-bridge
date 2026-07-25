@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>TanStack Table · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-tt{background:#fff;padding:20px;border-radius:4px}.demo-tt table{width:100%;border-collapse:collapse;font-size:13px}.demo-tt th{background:transparent;border-bottom:2px solid #3a3631;padding:10px;text-align:left;color:#3a3631;cursor:pointer}.demo-tt th:hover{color:#7d8b6e}.demo-tt td{padding:10px;border-bottom:1px solid #f0ede5;color:#6b645b}.demo-tt .tt-note{margin-top:14px;padding:10px;background:#f7faf6;border-radius:6px;font-size:12px;color:#7d8b6e}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端技术栈 · UI 组件库</div>
+        <h1 class="detail-title">TanStack Table</h1>
+        <div class="detail-en">TanStack Table</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div class="demo-tt"><table><thead><tr><th>姓名 ↕</th><th>部门 ↕</th><th>金额 ↕</th></tr></thead><tbody><tr><td>王小明</td><td>销售</td><td>¥1,200</td></tr><tr><td>李静</td><td>市场</td><td>¥800</td></tr><tr><td>张伟</td><td>研发</td><td>¥3,400</td></tr></tbody></table><div class="tt-note">💡 headless：表格逻辑（排序/分页）归库管，<b>样式完全你自己写</b>——100% 自由</div></div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>TanStack Table 是个 <b>headless（无样式）表格库</b>——只给你排序/筛选/分页/分组等<b>逻辑</b>，样式完全由你自己定。配 React/Vue 用，适合要完全自定义外观的表格。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>想要完全自定义样式的表格，但只想要排序/分页逻辑。</p>
+      </section>
+
+      <section class="section">
+        <h2>什么时候选它 / 容易搞混的</h2>
+        <ul><li><b>headless = 无样式</b>：它不给你现成表格外观，你要自己写 CSS，换来 100% 样式自由。</li><li><b>要开箱即用 → 用 AG Grid</b>：AG Grid 带完整样式和复杂功能，TanStack 要自己搭。</li><li><b>仅 React/Vue 生态</b>：原生 JS 项目用它意义不大。</li></ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-tanstack-table">复制</button>
+          <div id="prompt-tanstack-table">用 TanStack Table 给我做个表格，逻辑用它的（排序/分页），样式我自己定。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 TanStack Table。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

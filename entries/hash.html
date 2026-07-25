@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>密码加密（hash） · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">后端术语 · 鉴权 / 安全</div>
+        <h1 class="detail-title">密码加密（hash）</h1>
+        <div class="detail-en">hash</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div style="background:#f7faf6;padding:24px;border-radius:4px"><div style="display:flex;align-items:center;justify-content:center;gap:10px"><div style="background:#fff;border:1.5px solid #8a9aa8;border-radius:6px;padding:10px 14px;font-family:monospace;font-size:13px;color:#3a3631">123456</div><div style="color:#b08968">→</div><div style="background:#b08968;color:#fff;border-radius:6px;padding:8px 12px;font-size:11px">hash 函数</div><div style="color:#b08968">→</div><div style="background:#3a3631;border-radius:6px;padding:10px 14px;font-family:monospace;font-size:11px;color:#c9a89b">a1f9c2...（乱码）</div></div><div style="text-align:center;margin-top:10px;font-size:12px;color:#6b645b">原密码变不回来，就算被偷也看不出</div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>密码加密（hash）是把密码<b>变成一串乱码存起来</b>，就算数据库被偷也看不出原密码。合规要求"不能明文存密码"，靠的就是它。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>合规要求'不能明文存密码'——靠 hash 把密码变乱码。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul><li><b>hash ≠ 加密</b>：加密能解密还原，hash 是单向的（变不回原密码），所以更安全。</li><li><b>同样的密码 hash 出来一样</b>：所以要加"盐"（salt）让每个人的 hash 不同。</li></ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-hash">复制</button>
+          <div id="prompt-hash">用户密码存进数据库前先 hash 一下，别明文存。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 密码加密（hash） / hash。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

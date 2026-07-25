@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>暗色模式 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-dark { background:#1e1e1e; border-radius:6px; overflow:hidden; font-family:-apple-system,sans-serif; color:#e0e0e0; }
+.demo-dark .dd-bar { background:#252526; padding:12px 16px; display:flex; align-items:center; gap:8px; border-bottom:1px solid #333; }
+.demo-dark .dd-dot { width:11px;height:11px;border-radius:50%; }
+.demo-dark .dd-body { padding:18px; }
+.demo-dark .dd-h { color:#fff; font-size:17px; font-weight:600; margin:0 0 6px; }
+.demo-dark .dd-p { color:#9da0a8; font-size:13px; margin:0 0 16px; line-height:1.6; }
+.demo-dark .dd-row { display:flex; justify-content:space-between; padding:10px 12px; background:#2a2a2c; border-radius:6px; margin-bottom:8px; font-size:13px; }
+.demo-dark .dd-row b { color:#7d8b6e; }
+.demo-dark .dd-btn { padding:7px 16px; background:#7d8b6e; color:#fff; border:none; border-radius:5px; font-size:13px; }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">设计风格 · 整体风格</div>
+        <h1 class="detail-title">暗色模式</h1>
+        <div class="detail-en">dark mode</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div class="demo-dark">
+  <div class="dd-bar">
+    <div class="dd-dot" style="background:#b85c4a"></div>
+    <div class="dd-dot" style="background:#b89a6b"></div>
+    <div class="dd-dot" style="background:#7d8b6e"></div>
+  </div>
+  <div class="dd-body">
+    <h4 class="dd-h">本月概览</h4>
+    <p class="dd-p">深色背景减少眩光，适合夜间或长时间使用。</p>
+    <div class="dd-row"><span>订单数</span><b>1,284</b></div>
+    <div class="dd-row"><span>收入</span><b>¥48,200</b></div>
+    <div style="margin-top:14px"><button class="dd-btn">查看详情</button></div>
+  </div>
+</div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>界面整体反过来：深色背景 + 浅色文字，而不是默认的白底黑字。适合夜间、低光环境，也被很多人纯粹当作审美偏好长期开着。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>夜间/护眼的深色背景+浅色文字，几乎所有 App 都有切换。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>夜间模式 / 护眼模式</b>：夜间模式常指把蓝光降低、屏幕变黄变暖（色温调整），不一定是深色背景。暗色模式是"反色"——深底浅字。两者常被叠加使用。</li>
+          <li><b>高对比模式</b>：那是为视力障碍设计的极端黑白对比（纯黑纯白）。暗色模式是审美/实用选择，配色有层次，不是纯黑白。</li>
+          <li><b>OLED 纯黑主题</b>：暗色模式的一种极端变体，背景用纯黑（#000）来省电。普通暗色模式背景可以是深灰、深褐，不一定纯黑。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-dark-mode">复制</button>
+          <div id="prompt-dark-mode">给这个界面做暗色模式（dark mode）</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 暗色模式 / dark mode。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>虚拟列表 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-vl{height:340px;background:#fff;border-radius:4px;overflow:hidden;position:relative;font-family:-apple-system,sans-serif}
+.demo-vl .vl-head{background:#3a3631;color:#fff;padding:10px 16px;font-size:12px;display:flex;justify-content:space-between}
+.demo-vl .vl-vp{height:calc(100% - 38px);overflow-y:auto;position:relative}
+.demo-vl .vl-row{height:44px;padding:0 16px;display:flex;align-items:center;border-bottom:1px solid #f0ede5;font-size:13px}
+.demo-vl .vl-id{width:60px;color:#9a9389;font-family:monospace}
+.demo-vl .vl-name{flex:1;color:#3a3631;font-weight:500}
+.demo-vl .vl-amt{color:#7d8b6e;font-weight:600}
+.demo-vl .vl-st{width:50px;text-align:right;font-size:11px;padding:2px 6px;border-radius:3px}
+.demo-vl .vl-st.ok{background:#eaf0e6;color:#7d8b6e}.demo-vl .vl-st.wait{background:#f5ecd9;color:#b89a6b}
+.demo-vl .vl-tag{position:absolute;top:48px;right:12px;background:rgba(138,154,168,0.9);color:#fff;font-size:10px;padding:3px 8px;border-radius:3px;z-index:2}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端效果 · 滚动 / 列表</div>
+        <h1 class="detail-title">虚拟列表</h1>
+        <div class="detail-en">virtual list</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-vl"><div class="vl-head"><span>订单列表（共 5,000 条）</span><span id="vl-info">仅渲染可见区</span></div><div class="vl-vp" id="vl-vp"><div id="vl-inner" style="position:relative"></div></div><div class="vl-tag">⚡ 虚拟滚动</div></div>
+<script>(function(){
+  var vp=document.getElementById('vl-vp'),inner=document.getElementById('vl-inner'),info=document.getElementById('vl-info');
+  var TOTAL=5000,RH=44,names=['王小明','李静','张伟','陈芳','刘洋','赵敏','孙磊','周婷','吴峰','郑雪'];
+  inner.style.height=(TOTAL*RH)+'px';
+  var lastStart=-1;
+  function paint(){
+    var s=Math.floor(vp.scrollTop/RH)-3;if(s<0)s=0;
+    var e=Math.ceil((vp.scrollTop+vp.clientHeight)/RH)+3;if(e>TOTAL)e=TOTAL;
+    if(s===lastStart)return;lastStart=s;
+    var h='';for(var i=s;i<e;i++){var n=names[i%10];var amt=(i+1)*37;var st=i%3===0?'wait':'ok';
+      h+='<div class="vl-row" style="position:absolute;top:'+(i*RH)+'px;width:100%"><span class="vl-id">#'+String(i+1).padStart(4,'0')+'</span><span class="vl-name">'+n+'</span><span class="vl-amt">¥'+amt+'</span><span class="vl-st '+st+'">'+(st==='ok'?'已付':'待付')+'</span></div>';}
+    // 清掉旧行重画（简易实现）
+    inner.innerHTML=h;
+    info.textContent='渲染 '+(e-s)+' 条 / 共 '+TOTAL;
+  }
+  vp.addEventListener('scroll',paint);paint();
+})();
+</script>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>当列表有成千上万条数据时，不把全部都渲染出来，只渲染"当前屏幕能看见的那几行"，滚到哪儿画到哪儿。看起来像超长列表，实际 DOM 里永远只有十来个元素，不卡。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>几万条数据的超长表格/列表，普通写法会卡死，用它才流畅。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>无限滚动（infinite scroll）</b>：解决的是"数据要分批加载"。虚拟列表解决的是"数据已经全在内存、但渲染太多会卡"。一个管数据从哪来，一个管屏幕画什么。</li>
+          <li><b>懒加载（lazy load）</b>：通常指图片滚到视野才加载。虚拟列表是连 DOM 都不创建，比图片懒加载更彻底。</li>
+          <li><b>分页（pagination）</b>：一页页翻，每次只显示一页。虚拟列表是连续滚动、视觉上是一整条，只是底层只渲染可见的。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-virtual-list">复制</button>
+          <div id="prompt-virtual-list">给这个超长列表（上万条数据）做虚拟列表渲染</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 虚拟列表 / virtual list。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

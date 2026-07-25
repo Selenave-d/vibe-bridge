@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>请求 / 响应 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-rr{background:#f7faf6;padding:36px 24px;border-radius:4px;width:100%;text-align:center}
+.demo-rr .r-row{display:flex;align-items:center;justify-content:center;gap:0;margin-bottom:18px}
+.demo-rr .r-box{padding:20px 16px;border-radius:10px;flex:0 1 130px;min-width:0}
+.demo-rr .r-fe{background:#fff;border:2px solid #7d8b6e;color:#3a3631}
+.demo-rr .r-be{background:#7d8b6e;color:#fff}
+.demo-rr .r-arrow{flex:0 0 70px;display:flex;flex-direction:column;align-items:center;padding:0 4px}
+.demo-rr .r-line{font-size:18px;font-weight:700}
+.demo-rr .r-fwd{color:#7d8b6e}.demo-rr .r-back{color:#b08968}
+.demo-rr .r-lbl{font-size:11px;color:#9a9389;margin-top:3px;white-space:nowrap}
+.demo-rr .r-h{font-size:15px;font-weight:600;margin-bottom:4px}
+.demo-rr .r-s{font-size:11px;opacity:0.8}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">后端术语 · 接口 / 通信</div>
+        <h1 class="detail-title">请求 / 响应</h1>
+        <div class="detail-en">request / response</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-rr">
+<div class="r-row"><div class="r-box r-fe"><div class="r-h">前端</div><div class="r-s">我要数据</div></div><div class="r-arrow"><div class="r-line r-fwd">———▶</div><div class="r-lbl">①请求</div></div><div class="r-box r-be"><div class="r-h">后端</div><div class="r-s">收到</div></div></div>
+<div class="r-row"><div class="r-box r-be"><div class="r-h">后端</div><div class="r-s">准备好数据</div></div><div class="r-arrow"><div class="r-line r-back">◀———</div><div class="r-lbl">②响应</div></div><div class="r-box r-fe"><div class="r-h">前端</div><div class="r-s">拿到显示</div></div></div>
+</div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p><b>请求（request）</b>是你（前端）发给后端的一条消息，里面带着"我要啥"。<b>响应（response）</b>是后端回给你的那条消息，带着"结果和数据"。点按钮没反应，很多时候是请求没发出去、或响应没回来。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>点按钮没反应时——要查'请求发出去了没'、'响应回来了没'。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul><li><b>请求 vs 响应</b>：一去一回，成对出现。请求是"问"，响应是"答"。</li><li><b>响应慢 ≠ 没响应</b>：转圈 loading 时请求其实发出去了，只是响应还没回来。</li></ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-request-response">复制</button>
+          <div id="prompt-request-response">我点 [XX 按钮] 没反应，帮我看看是请求没发出去，还是响应报错了，怎么在浏览器里查。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 请求 / 响应 / request / response。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

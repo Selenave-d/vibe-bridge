@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>吸顶 / 粘性 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-st{height:280px;background:#fff;border-radius:4px;overflow-y:auto}
+.demo-st .st-head{position:sticky;top:0;background:#7d8b6e;color:#fff;padding:12px 16px;font-size:14px;font-weight:600;z-index:2}
+.demo-st .st-row{padding:11px 16px;border-bottom:1px solid #f0ede5;font-size:13px;color:#6b645b}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端效果 · 滚动 / 列表</div>
+        <h1 class="detail-title">吸顶 / 粘性</h1>
+        <div class="detail-en">sticky</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-st"><div class="st-head">我是吸顶表头（往下滚我不动）</div><div class="st-row">第 1 行 · 商品名</div><div class="st-row">第 2 行 · 商品名</div><div class="st-row">第 3 行 · 商品名</div><div class="st-row">第 4 行 · 商品名</div><div class="st-row">第 5 行 · 商品名</div><div class="st-row">第 6 行 · 商品名</div><div class="st-row">第 7 行 · 商品名</div><div class="st-row">第 8 行 · 商品名</div><div class="st-row">第 9 行 · 商品名</div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>页面里有根横条（导航、分类、标题），本来在内容流里正常位置，但当它滚到屏幕顶边时就"贴住"不再上移，始终看得见。常见的有吸顶导航、吸顶分类、表格吸顶表头。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>网页往下滚，顶部导航栏/表头却一直钉在最上面不消失。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>固定定位（fixed）</b>：元素从头到尾都钉死在屏幕某处，不管滚到哪。吸顶是"滚到临界点才贴住"，之前是正常跟着滚的。</li>
+          <li><b>顶部固定栏（fixed header）</b>：整条顶栏永远占着顶部。吸顶是页面里某个元素滚到顶才贴，更灵活。</li>
+          <li><b>悬浮按钮（FAB）</b>：浮在屏幕角上的按钮（如返回顶部）。吸顶是一整条横向贴边，且通常是导航/分类用途。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-sticky">复制</button>
+          <div id="prompt-sticky">让这个导航条/表头吸顶</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 吸顶 / sticky。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>骨架屏 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-sk2{background:#fff;padding:16px;border-radius:4px;min-height:200px}
+.demo-sk2 .sk-card{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f0ede5}
+.demo-sk2 .sk-card:last-child{border-bottom:none}
+.demo-sk2 .sk-av{width:42px;height:42px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;font-weight:600}
+.demo-sk2 .sk-body{flex:1}
+.demo-sk2 .sk-name{font-size:14px;color:#3a3631;font-weight:600;margin-bottom:4px}
+.demo-sk2 .sk-msg{font-size:13px;color:#6b645b;line-height:1.5}
+.demo-sk2 .sk-glow{background:linear-gradient(90deg,#eee 25%,#f5f5f5 50%,#eee 75%);background-size:200% 100%;animation:sk-shimmer 1.4s infinite;border-radius:4px}
+@keyframes sk-shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端效果 · 滚动 / 列表</div>
+        <h1 class="detail-title">骨架屏</h1>
+        <div class="detail-en">skeleton</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-sk2" id="sk2">
+  <div class="sk-card"><div class="sk-av sk-glow"></div><div class="sk-body"><div class="sk-glow" style="height:13px;width:40%;margin-bottom:7px"></div><div class="sk-glow" style="height:10px;width:80%"></div></div></div>
+  <div class="sk-card"><div class="sk-av sk-glow"></div><div class="sk-body"><div class="sk-glow" style="height:13px;width:55%;margin-bottom:7px"></div><div class="sk-glow" style="height:10px;width:65%"></div></div></div>
+  <div class="sk-card"><div class="sk-av sk-glow"></div><div class="sk-body"><div class="sk-glow" style="height:13px;width:35%;margin-bottom:7px"></div><div class="sk-glow" style="height:10px;width:75%"></div></div></div>
+</div>
+<script>setTimeout(function(){
+  document.getElementById('sk2').innerHTML=
+  '<div class="sk-card"><div class="sk-av" style="background:#c9a89b">王</div><div class="sk-body"><div class="sk-name">王小明</div><div class="sk-msg">刚提交了订单，请尽快处理</div></div></div>'+
+  '<div class="sk-card"><div class="sk-av" style="background:#8a9aa8">李</div><div class="sk-body"><div class="sk-name">李设计师</div><div class="sk-msg">新设计稿已上传，麻烦看一下</div></div></div>'+
+  '<div class="sk-card"><div class="sk-av" style="background:#7d8b6e">张</div><div class="sk-body"><div class="sk-name">张产品</div><div class="sk-msg">下周评审改到周三上午</div></div></div>';
+},2800);
+</script>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>内容还在加载时，先显示灰色的、跟内容长得一样的占位块，等数据来了再替换成真内容。给人"已经在加载、马上就好"的感觉，而不是一片空白或一个孤零零的转圈。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>网慢时，内容还没出来先显示灰色占位框，告诉用户'正在加载'。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>加载转圈（loading spinner）</b>：中间一个圈在转，只表达"等一下"。骨架屏是画出未来内容的形状，告诉用户"等的就是这个，长这样"。空白少、信息更具体。</li>
+          <li><b>加载进度条（progress bar）</b>：一条横线往前走，告诉你"走了多少"。骨架屏不给具体进度，只给"先看着这个占位"。</li>
+          <li><b>占位图（placeholder image）</b>：只占一张图的位置。骨架屏是整个页面的布局结构都先画出来。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-skeleton">复制</button>
+          <div id="prompt-skeleton">给这个页面/卡片加骨架屏</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 骨架屏 / skeleton screen。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

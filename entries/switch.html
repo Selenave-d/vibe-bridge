@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>开关 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-sw{background:#fff;padding:30px;border-radius:4px;max-width:320px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.demo-sw .s-row{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:#3a3631;cursor:pointer}
+.demo-sw .s-track{width:46px;height:26px;border-radius:13px;position:relative;transition:background .2s;flex-shrink:0}
+.demo-sw .s-track.on{background:#7d8b6e}.demo-sw .s-track.off{background:#d4cdbf}
+.demo-sw .s-knob{position:absolute;top:3px;width:20px;height:20px;background:#fff;border-radius:50%;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,0.2)}.demo-sw .s-track.on .s-knob{left:23px}.demo-sw .s-track.off .s-knob{left:3px}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端效果 · 表单 / 输入</div>
+        <h1 class="detail-title">开关</h1>
+        <div class="detail-en">switch / toggle</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div class="demo-sw" id="sw"></div>
+<script>(function(){var items=[['开启通知',true],['夜间模式',false],['自动播放',true],['节省流量',false]];var c=document.getElementById('sw');items.forEach(function(it,i){var row=document.createElement('div');row.className='s-row';row.innerHTML='<span>'+it[0]+'</span><div class="s-track '+(it[1]?'on':'off')+'" data-i="'+i+'"><div class="s-knob"></div></div>';c.appendChild(row);});c.addEventListener('click',function(e){var t=e.target.closest('.s-track');if(!t)return;t.className='s-track '+(t.classList.contains('on')?'off':'on');});})();</script></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>一个能左右拨的滑块，表示某项功能"开"还是"关"。像实体开关一样，拨一下就切换状态，没有中间态。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>设置里'开启通知'那种拨一下开/关的开关。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>多选框（checkbox）</b>：方框打勾，表示"要/不要"。开关是滑动的、表示"开/关一个即时生效的功能"（比如夜间模式），感觉更像物理开关。</li>
+          <li><b>单选按钮（radio）</b>：几个里选一个，互相排斥。开关只管自己一个项的开合，不和别人联动。</li>
+          <li><b>按钮（button）</b>：点一下触发一次动作。开关是切换"持续的状态"，拨到开就一直开着，再拨才关。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-switch">复制</button>
+          <div id="prompt-switch">做一个开关（switch）</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 开关 / switch。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

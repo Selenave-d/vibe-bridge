@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>输入校验 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-iv{background:#fff;padding:30px;border-radius:4px;max-width:340px;margin:0 auto}
+.demo-iv label{font-size:12px;color:#6b645b;display:block;margin-bottom:6px}
+.demo-iv .iv-inp{width:100%;padding:11px 14px;border:1.5px solid #ebe7dd;border-radius:6px;font-size:14px;outline:none;box-sizing:border-box;transition:all .2s}
+.demo-iv .iv-inp.err{border-color:#b85c4a;background:#fef7f5}.demo-iv .iv-inp.ok{border-color:#7d8b6e;background:#f7faf6}
+.demo-iv .iv-msg{font-size:12px;margin-top:5px;min-height:16px}.demo-iv .iv-msg.err{color:#b85c4a}.demo-iv .iv-msg.ok{color:#7d8b6e}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端效果 · 表单 / 输入</div>
+        <h1 class="detail-title">输入校验</h1>
+        <div class="detail-en">input validation</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div class="demo-iv"><label>邮箱（实时校验，试试输入 abc 或 abc@x.com）</label><input class="iv-inp" id="iv-inp" placeholder="请输入邮箱"><div class="iv-msg" id="iv-msg"></div></div>
+<script>(function(){var inp=document.getElementById('iv-inp'),msg=document.getElementById('iv-msg');inp.addEventListener('input',function(){var v=inp.value.trim();if(!v){inp.className='iv-inp';msg.className='iv-msg';msg.textContent='';return;}if(/^[^@]+@[^@]+.[^@]+$/.test(v)){inp.className='iv-inp ok';msg.className='iv-msg ok';msg.textContent='✓ 格式正确';}else{inp.className='iv-inp err';msg.className='iv-msg err';msg.textContent=v.indexOf('@')<0?'✕ 邮箱需要包含 @':'✕ @ 后面需要有域名';}});})();</script></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>用户在输入框里填了不符合要求的内容（邮箱格式错、密码太短、必填没填），当场用红字告诉他哪里错了、怎么改。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>填邮箱格式错了，输入框变红+提示'格式不对'。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>表单提交后的报错</b>：点"提交"才校验，错了弹一条总提示。输入校验是边填边查，光标离开框（或正在打字）就反馈，不用等到提交。</li>
+          <li><b>必填星号（*）</b>：只是提前标出来"这里必填"，不判断对错。输入校验是真正检查内容合不合规。</li>
+          <li><b>占位提示（placeholder）</b>：输入框里灰字"请输入邮箱"，是示范格式，不是错误反馈。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-input-validation">复制</button>
+          <div id="prompt-input-validation">给这个表单加输入校验</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 输入校验 / input validation。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

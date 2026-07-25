@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>Y2K 千禧风 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-y2k{background:linear-gradient(135deg,#ffd6e8 0%,#c0f0e0 100%);padding:30px;border-radius:4px;text-align:center;position:relative;overflow:hidden}
+.demo-y2k .y-star{position:absolute;color:#ff6bb5;font-size:18px}.demo-y2k .st1{top:16px;left:24px}.demo-y2k .st2{top:30px;right:30px;font-size:14px;color:#6bb5ff}.demo-y2k .st3{bottom:20px;left:40px;font-size:12px;color:#b5ff6b}.demo-y2k .st4{bottom:30px;right:20px;font-size:16px;color:#ff6bb5}
+.demo-y2k .y-title{font-size:30px;font-weight:900;background:linear-gradient(135deg,#ff6bb5,#c0a0ff,#6bb5ff);-webkit-background-clip:text;background-clip:text;color:transparent;margin:0 0 6px;letter-spacing:1px}
+.demo-y2k .y-sub{font-size:12px;color:#8a6a9a;margin:0 0 18px}
+.demo-y2k .y-btn{display:inline-block;padding:12px 28px;border-radius:25px;font-size:14px;font-weight:600;color:#fff;background:linear-gradient(180deg,#ff8ec5,#ff6bb5);box-shadow:inset 0 2px 4px rgba(255,255,255,0.6),inset 0 -3px 6px rgba(0,0,0,0.15),0 4px 12px rgba(255,107,181,0.4);border:1px solid rgba(255,255,255,0.5)}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">设计风格 · 整体风格</div>
+        <h1 class="detail-title">Y2K 千禧风</h1>
+        <div class="detail-en">Y2K</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div class="demo-y2k"><span class="y-star st1">✦</span><span class="y-star st2">★</span><span class="y-star st3">✧</span><span class="y-star st4">✦</span><h4 class="y-title">Y2K ♥</h4><p class="y-sub">千禧未来感 · 2000</p><span class="y-btn">✨ ENTER ✨</span></div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>Y2K 千禧风是<b>1990s 末-2000s 初的设计美学</b>——亮粉、薄荷绿、银色金属、气泡圆角、塑料质感、未来感字体，充满对"未来"的乐观想象。近两年强势回潮，时尚品牌、音乐封面、年轻向产品常用。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>时尚品牌、音乐封面、年轻向产品——亮粉气泡金属的千禧复古未来风。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul><li><b>vs 复古 80s</b>：80s 是霓虹网格赛博，Y2K 是亮粉气泡金属，年代和气质不同。</li><li><b>关键元素</b>：气泡字、金属反光、塑料质感、薄荷绿+亮粉、星形/心形装饰。</li></ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-y2k">复制</button>
+          <div id="prompt-y2k">做 Y2K 千禧风：亮粉和薄荷绿配色、气泡圆角、金属质感按钮、星形装饰。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 Y2K 千禧风 / Y2K。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

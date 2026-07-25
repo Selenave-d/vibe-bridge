@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>数据库 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.be-card{background:#f7faf6;padding:40px;border-radius:4px;width:100%;text-align:center}
+.demo-db{display:inline-block}
+.demo-db .d-cyl{position:relative;width:120px;margin:0 auto}
+.demo-db .d-top{width:120px;height:30px;background:#a8b6c4;border-radius:50%;position:relative;z-index:2}
+.demo-db .d-body{width:120px;height:90px;background:#8a9aa8;margin-top:-15px;position:relative}
+.demo-db .d-body::before{content:'';position:absolute;top:0;left:0;right:0;height:30px;background:#a8b6c4;border-radius:50%}
+.demo-db .d-label{color:#fff;font-size:14px;font-weight:600;margin-top:30px;position:relative;z-index:3}
+.demo-db .d-tables{display:flex;gap:10px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+.demo-db .d-tab{background:#fff;border:1px solid #d4cdbf;border-radius:6px;padding:10px 16px;font-family:monospace;font-size:13px;color:#3a3631}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">后端术语 · 数据存储</div>
+        <h1 class="detail-title">数据库</h1>
+        <div class="detail-en">database</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="be-card"><div class="demo-db"><div class="d-cyl"><div class="d-top"></div><div class="d-body"><div class="d-label" style="margin-top:0;padding-top:30px">数据库</div></div></div><div class="d-tables"><div class="d-tab">📋 用户表</div><div class="d-tab">📦 订单表</div><div class="d-tab">💬 消息表</div></div></div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>数据库是<b>存数据的地方</b>，所有用户、内容、记录都在这儿。刷新页面数据还在、换设备也在，是因为存在数据库里，不是浏览器里。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>刷新页面数据还在、换设备也在——因为存在数据库而非浏览器。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul><li><b>数据库 ≠ Excel 文件</b>：Excel 是单机文件，数据库是支持多人同时读写、快速查询的系统。</li><li><b>数据库 ≠ 服务器</b>：服务器是跑程序的电脑，数据库是服务器上"专门存数据"的部分，常配合使用。</li></ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-database">复制</button>
+          <div id="prompt-database">把这些数据用数据库存起来，帮我选个合适的数据库方案。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 数据库 / database。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

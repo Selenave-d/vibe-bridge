@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>CORS（跨域） · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.be-card{width:100%;background:#f7faf6;padding:36px;border-radius:4px}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">后端术语 · 接口 / 通信</div>
+        <h1 class="detail-title">CORS（跨域）</h1>
+        <div class="detail-en">CORS</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="be-card"><div style="display:flex;align-items:center;justify-content:center;gap:12px"><div style="background:#fff;border:1.5px solid #8a9aa8;border-radius:8px;padding:12px;width:90px;text-align:center"><div style="font-size:12px;color:#9a9389">前端</div><div style="font-family:monospace;font-size:11px;color:#3a3631">a.com</div></div><div style="position:relative;width:100px;height:60px"><div style="position:absolute;top:24px;left:0;right:0;height:2px;background:#d4cdbf;border-top:1px dashed #b85c4a"></div><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:40px;height:40px;border-radius:50%;background:#fff;border:2px solid #b85c4a;display:flex;align-items:center;justify-content:center;font-size:18px;color:#b85c4a">✕</div></div><div style="background:#8a9aa8;color:#fff;border-radius:8px;padding:12px;width:90px;text-align:center"><div style="font-size:12px;opacity:0.8">后端</div><div style="font-family:monospace;font-size:11px">b.com</div></div></div><div style="text-align:center;margin-top:10px;font-size:12px;color:#b85c4a">不同域名，后端没放行 → 被拦</div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>CORS（跨域）是浏览器的<b>安全规则</b>——前端去访问"另一个地址"的后端时，后端得点头同意。报 <code>CORS</code> 错，不是你前端代码错了，是<b>后端没放行</b>你的前端地址。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>前端调别家后端时报 CORS 错——不是你代码错，是对方没放行。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul><li><b>CORS 错 ≠ 你的代码 bug</b>：是后端的安全策略拦了你，找后端放开，别死改前端。</li><li><b>本地开发常遇到</b>：前端 localhost:3000 调后端 localhost:8080 就可能触发，让后端配一下即可。</li></ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-cors">复制</button>
+          <div id="prompt-cors">报了 CORS 错，帮我后端开一下跨域，允许我的前端地址 [填地址] 访问。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 CORS（跨域） / CORS。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

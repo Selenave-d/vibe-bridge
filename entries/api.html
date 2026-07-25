@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>API（接口） · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-api{background:#f7faf6;padding:36px 24px;border-radius:4px;width:100%;text-align:center}
+.demo-api .a-row{display:flex;align-items:center;justify-content:center;gap:0;margin-bottom:18px}
+.demo-api .a-box{padding:20px 16px;border-radius:10px;flex:0 1 140px;min-width:0}
+.demo-api .a-fe{background:#fff;border:2px solid #7d8b6e;color:#3a3631}
+.demo-api .a-be{background:#7d8b6e;color:#fff}
+.demo-api .a-arrow{flex:0 0 70px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 4px}
+.demo-api .a-line{display:flex;align-items:center;gap:4px;font-size:18px;font-weight:700}
+.demo-api .a-fwd{color:#7d8b6e}.demo-api .a-back{color:#b08968}
+.demo-api .a-lbl{font-size:11px;color:#9a9389;margin-top:3px;white-space:nowrap}
+.demo-api .a-h{font-size:15px;font-weight:600;margin-bottom:4px}
+.demo-api .a-s{font-size:11px;opacity:0.8}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">后端术语 · 接口 / 通信</div>
+        <h1 class="detail-title">API（接口）</h1>
+        <div class="detail-en">API</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-api">
+<div class="a-row"><div class="a-box a-fe"><div class="a-h">前端</div><div class="a-s">页面要数据</div></div><div class="a-arrow"><div class="a-line a-fwd">———▶</div><div class="a-lbl">①请求</div></div><div class="a-box a-be"><div class="a-h">API 接口</div><div class="a-s">后端处理</div></div></div>
+<div class="a-row"><div class="a-box a-be"><div class="a-h">API 接口</div><div class="a-s">返回数据</div></div><div class="a-arrow"><div class="a-line a-back">◀———</div><div class="a-lbl">②响应 JSON</div></div><div class="a-box a-fe"><div class="a-h">前端显示</div><div class="a-s">渲染出来</div></div></div>
+</div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>API 就是程序之间对话的<b>"窗口"</b>。你手机上看到的列表、详情、价格，大多不是写死在页面里的，而是页面通过 API 向后端"要"来的。可以把它想成餐厅的<b>点菜窗口</b>：你（前端）在窗口报菜名，后厨（后端）做好了从窗口递出来——你不用进后厨，也不用知道菜怎么做的。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>前端要显示的任何数据（商品/用户/文章），几乎都从 API 拿。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>API ≠ 数据库</b>：数据库是"存东西的仓库"，API 是"取东西的窗口"。页面不直接翻仓库，而是通过窗口（API）去要。</li>
+          <li><b>API ≠ 接口（按钮那种）</b>：日常说的"接口"常指按钮、插口；这里的 API 是<b>程序对程序</b>的对话窗口，用户看不见。</li>
+          <li><b>API ≠ SDK / 库</b>：SDK / 库是你直接拿来用的代码包；API 是你"发请求过去、它回数据过来"的远程窗口。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-api">复制</button>
+          <div id="prompt-api">给我做一个 [商品列表] 的 API，前端从后端拿数据，返回 JSON。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 API（接口）。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

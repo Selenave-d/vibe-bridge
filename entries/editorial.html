@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>杂志风 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-edit{background:#faf8f3;padding:24px;font-family:Georgia,serif}
+.demo-edit .e-rule{height:3px;background:#222;margin-bottom:14px}
+.demo-edit .e-kicker{font-size:10px;letter-spacing:3px;color:#b08968;text-transform:uppercase;margin-bottom:6px;font-family:-apple-system,sans-serif}
+.demo-edit h4{font-size:30px;line-height:1.1;margin:0 0 12px;color:#1a1a1a;font-weight:700}
+.demo-edit .e-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
+.demo-edit .e-col{font-size:12px;color:#555;line-height:1.6;column-count:1}
+.demo-edit .e-col:first-child::first-letter{font-size:32px;float:left;line-height:0.9;margin:4px 4px 0 0;color:#b08968;font-weight:700}
+.demo-edit .e-img{background:linear-gradient(135deg,#c9a89b,#8a9aa8);border-radius:2px;min-height:90px}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">设计风格 · 整体风格</div>
+        <h1 class="detail-title">杂志风</h1>
+        <div class="detail-en">editorial</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div class="demo-edit">
+  <div class="e-rule"></div>
+  <div class="e-kicker">2026 · 第 7 期</div>
+  <h4>设计的呼吸感，<br/>藏在留白里。</h4>
+  <div class="e-cols">
+    <div class="e-col">本期专题讨论排版与节奏的关系，好的版式如同乐曲，有轻重缓急。文字需要呼吸的空间，正如读者需要停顿的时刻。</div>
+    <div><div class="e-img"></div></div>
+  </div>
+</div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>把网页当纸质杂志来排：超大标题、分栏（多列）、图文混排、首字母放大、清晰的栏目层级。读起来像在翻一本印刷品，强调"内容为王"的阅读体验。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>杂志/新闻网站那种大标题+分栏+图文混排的阅读节奏。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>卡片式布局（card layout）</b>：卡片式把内容切成一个个独立方块网格排列。杂志风更强调"长文阅读流"和分栏，是一整版排布，不是方块堆叠。两者可混用。</li>
+          <li><b>博客模板</b>：博客是按时间倒序的文章列表，结构固定。杂志风是单页/单文的版式设计，追求印刷品般的排版美感。</li>
+          <li><b>报纸版式</b>：亲戚关系。报纸更密、栏更多、黑白为主；杂志风更精致、留白多、用色大胆、配大图。都是"印刷品逻辑搬到屏幕"。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-editorial">复制</button>
+          <div id="prompt-editorial">用杂志风（editorial）排版这篇文章/页面</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 杂志风 / editorial。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

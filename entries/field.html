@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>字段 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.be-card{width:100%;background:#f7faf6;padding:36px;border-radius:4px}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">后端术语 · 数据存储</div>
+        <h1 class="detail-title">字段</h1>
+        <div class="detail-en">field / column</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="be-card"><div style="max-width:640px;margin:0 auto"><div style="font-size:15px;font-weight:600;color:#3a3631;margin-bottom:12px">📋 用户表（users）</div><div style="background:#fff;border:1px solid #d4cdbf;border-radius:8px;overflow:hidden"><div style="display:grid;grid-template-columns:1fr 2fr 2fr;background:#8a9aa8;color:#fff;font-size:14px;font-weight:600"><div style="padding:12px 14px">id</div><div style="padding:12px 14px;background:#c9a89b;color:#3a3631">name ★</div><div style="padding:12px 14px">email</div></div><div style="display:grid;grid-template-columns:1fr 2fr 2fr;font-size:14px;color:#3a3631;border-bottom:1px solid #f0ede5"><div style="padding:12px 14px;font-family:monospace">1</div><div style="padding:12px 14px;background:#fef0ea">王小明</div><div style="padding:12px 14px">wang@x.com</div></div><div style="display:grid;grid-template-columns:1fr 2fr 2fr;font-size:14px;color:#3a3631;border-bottom:1px solid #f0ede5"><div style="padding:12px 14px;font-family:monospace">2</div><div style="padding:12px 14px;background:#fef0ea">李静</div><div style="padding:12px 14px">li@x.com</div></div><div style="display:grid;grid-template-columns:1fr 2fr 2fr;font-size:14px;color:#3a3631;border-bottom:1px solid #f0ede5"><div style="padding:12px 14px;font-family:monospace">3</div><div style="padding:12px 14px;background:#fef0ea">张伟</div><div style="padding:12px 14px">zhang@x.com</div></div><div style="display:grid;grid-template-columns:1fr 2fr 2fr;font-size:14px;color:#3a3631"><div style="padding:12px 14px;font-family:monospace">4</div><div style="padding:12px 14px;background:#fef0ea">陈晨</div><div style="padding:12px 14px">chen@x.com</div></div></div><div style="text-align:center;margin-top:14px;font-size:13px;color:#c9a89b">★ 高亮的 name 这一列，就是一个「字段」</div></div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>字段（field）是表里的<b>一列</b>，比如"用户表"里的"名字""邮箱"。少存了某个信息，多半是这张表少了一个字段。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>少存了某信息，多半是表里少了一个字段（一列）。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul><li><b>字段 ≠ 输入框</b>：输入框是界面，字段是数据库表里存的那一列数据。</li><li><b>字段类型很重要</b>：邮箱存成文字、年龄存成数字、注册时间存成日期，类型错了查询会出问题。</li></ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-field">复制</button>
+          <div id="prompt-field">给 [用户] 表加一个 [手机号] 字段，类型是文字，要唯一不能重复。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 字段 / field / column。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>标签输入 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-ti{background:#fff;padding:30px;border-radius:4px;max-width:380px;margin:0 auto}
+.demo-ti label{font-size:12px;color:#6b645b;display:block;margin-bottom:6px}
+.demo-ti .t-wrap{display:flex;flex-wrap:wrap;gap:6px;padding:8px;border:1.5px solid #ebe7dd;border-radius:6px;min-height:44px;align-items:center;transition:border-color .2s}.demo-ti .t-wrap.focus{border-color:#7d8b6e}
+.demo-ti .t-tag{background:#7d8b6e;color:#fff;padding:4px 8px 4px 10px;border-radius:11px;font-size:12px;display:flex;align-items:center;gap:4px;animation:ti-in .2s}@keyframes ti-in{from{transform:scale(0.8);opacity:0}to{transform:scale(1);opacity:1}}
+.demo-ti .t-x{cursor:pointer;opacity:0.7;font-size:14px}.demo-ti .t-x:hover{opacity:1}
+.demo-ti .t-inp{border:none;outline:none;flex:1;min-width:80px;font-size:13px;padding:4px;background:transparent}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端效果 · 表单 / 输入</div>
+        <h1 class="detail-title">标签输入</h1>
+        <div class="detail-en">tag input</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div class="demo-ti"><label>文章标签（输入回车添加，点 × 删除）</label><div class="t-wrap" id="ti-wrap"><input class="t-inp" id="ti-inp" placeholder="输入标签后回车"></div></div>
+<script>(function(){var wrap=document.getElementById('ti-wrap'),inp=document.getElementById('ti-inp');var tags=['JavaScript','前端'];function render(){var ins=wrap.querySelector('.t-inp');wrap.querySelectorAll('.t-tag').forEach(function(t){t.remove();});tags.forEach(function(tg,i){var el=document.createElement('span');el.className='t-tag';el.innerHTML=tg+'<span class="t-x" data-i="'+i+'">×</span>';wrap.insertBefore(el,ins);});}inp.addEventListener('keydown',function(e){if(e.key==='Enter'&&inp.value.trim()){tags.push(inp.value.trim());inp.value='';render();}});wrap.addEventListener('click',function(e){if(e.target.classList.contains('t-x')){tags.splice(+e.target.dataset.i,1);render();}else if(e.target===wrap){inp.focus();}});inp.addEventListener('focus',function(){wrap.classList.add('focus');});inp.addEventListener('blur',function(){wrap.classList.remove('focus');});render();})();</script></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>在一个框里打字，敲回车（或逗号）就把刚打的字变成一个小标签贴进框里，能贴好几个。常用在"添加标签/关键词"的场景。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>给文章加标签、给商品加关键词，输入回车变成一个个标签块。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>普通输入框</b>：打一段文字就是一段，没有"分块"概念。标签输入是把每个词变成独立的小块（标签），可单独删除。</li>
+          <li><b>下拉选择器</b>：从固定列表里挑。标签输入是自己打字生成，内容是开放的不是预设的。</li>
+          <li><b>多选框</b>：勾选给定的几个。标签输入是用户自由输入任意文本成标签。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-tag-input">复制</button>
+          <div id="prompt-tag-input">做一个标签输入框</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 标签输入 / tag input。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

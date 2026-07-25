@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>步骤条 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-steps{background:#fff;padding:36px 24px;border-radius:4px}
+.demo-steps .s-row{display:flex;align-items:center}
+.demo-steps .s-dot{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;flex-shrink:0;font-weight:600}
+.demo-steps .s-dot.done{background:#7d8b6e}.demo-steps .s-dot.cur{background:#b08968}.demo-steps .s-dot.todo{background:#ebe7dd;color:#9a9389}
+.demo-steps .s-line{flex:1;height:2px;background:#ebe7dd;margin:0 4px}.demo-steps .s-line.done{background:#7d8b6e}
+.demo-steps .s-labels{display:flex;margin-top:10px}.demo-steps .s-label{width:30px;flex:1;text-align:center;font-size:11px;color:#9a9389}.demo-steps .s-label.act{color:#3a3631;font-weight:600}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端效果 · 反馈 / 提示</div>
+        <h1 class="detail-title">步骤条</h1>
+        <div class="detail-en">steps</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div class="demo-steps"><div class="s-row"><div class="s-dot done">✓</div><div class="s-line done"></div><div class="s-dot cur">2</div><div class="s-line"></div><div class="s-dot todo">3</div><div class="s-line"></div><div class="s-dot todo">4</div></div><div class="s-labels"><div class="s-label act">账号</div><div class="s-label" style="flex:0">　</div><div class="s-label act">资料</div><div class="s-label" style="flex:0">　</div><div class="s-label">支付</div><div class="s-label" style="flex:0">　</div><div class="s-label">完成</div></div></div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>把一个多步流程（注册、下单、填表）拆成"第 1 步、第 2 步、第 3 步"，横向排开用圆点和连线串起来。已完成的打勾变绿，当前进行的高亮，还没到的灰着。让用户一眼看到"我在哪、还剩几步、快完了"，降低中途放弃的焦虑。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>注册/结账流程顶部'①账号 → ②资料 → ③完成'的进度导航。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>进度条（progress bar）</b>：一条连续的条 + 百分比，表示连续进度（如下载 60%）。步骤条是分段的、离散的，每步是个节点，强调"有几步"而非"百分之几"。</li>
+          <li><b>面包屑（breadcrumb）</b>：表示"你在哪个层级路径"（首页 &gt; 分类），用来导航回上层。步骤条表示"你在流程第几步"，只能往前走，不能跳回任意层。</li>
+          <li><b>标签页（tabs）</b>：并列的几个平级内容区，可任意切换，无先后。步骤条有顺序，必须一步步来，常不能跳过。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-steps">复制</button>
+          <div id="prompt-steps">给这个多步流程加步骤条</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 步骤条 / steps。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

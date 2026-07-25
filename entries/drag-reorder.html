@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>拖拽排序 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-drag{background:#fff;padding:18px;border-radius:4px;position:relative}
+.demo-drag .d-item{padding:12px 14px;background:#fafaf6;border:1px solid #f0ede5;border-radius:6px;margin-bottom:8px;display:flex;align-items:center;gap:10px;font-size:13px;color:#6b645b;cursor:grab;touch-action:none;user-select:none}
+.demo-drag .d-item:hover{border-color:#7d8b6e;background:#f9fbf8}
+.demo-drag .d-handle{color:#c9a89b}
+.demo-drag .d-item.dragging{opacity:.92;position:relative;z-index:2;background:#fff;border-color:#7d8b6e;box-shadow:0 6px 16px rgba(90,80,60,.18);cursor:grabbing}
+.demo-drag .d-item.drop-before{box-shadow:0 -2px 0 #7d8b6e}
+.demo-drag .d-item.drop-after{box-shadow:0 2px 0 #7d8b6e}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端效果 · 交互 / 操作</div>
+        <h1 class="detail-title">拖拽排序</h1>
+        <div class="detail-en">drag-to-reorder</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-drag"><div class="d-item"><span class="d-handle">⋮⋮</span>买菜</div><div class="d-item"><span class="d-handle">⋮⋮</span>写代码</div><div class="d-item"><span class="d-handle">⋮⋮</span>健身</div><div class="d-item"><span class="d-handle">⋮⋮</span>读书</div></div>
+<script>(function(){
+  var list=document.querySelector('.demo-drag');
+  var drag=null;
+  function clearMarks(){list.querySelectorAll('.d-item').forEach(function(n){n.classList.remove('drop-before','drop-after');});}
+  function dropTarget(center){
+    var kids=[].slice.call(list.children);
+    for(var i=0;i<kids.length;i++){
+      if(kids[i]===drag.el)continue;
+      if(center<kids[i].offsetTop+kids[i].offsetHeight/2)return kids[i];
+    }
+    return null;
+  }
+  list.querySelectorAll('.d-item').forEach(function(it){
+    it.addEventListener('pointerdown',function(ev){
+      drag={el:it,startY:ev.clientY,base:it.offsetTop,h:it.offsetHeight};
+      it.setPointerCapture(ev.pointerId);
+      it.classList.add('dragging');
+      ev.preventDefault();
+    });
+    it.addEventListener('pointermove',function(ev){
+      if(!drag||drag.el!==it)return;
+      var top=drag.base+(ev.clientY-drag.startY);
+      it.style.transform='translateY('+(top-it.offsetTop)+'px)';
+      clearMarks();
+      var target=dropTarget(top+drag.h/2);
+      if(target)target.classList.add('drop-before');
+      else if(list.lastElementChild!==it)list.lastElementChild.classList.add('drop-after');
+    });
+    it.addEventListener('pointerup',function(ev){
+      if(!drag||drag.el!==it)return;
+      var top=drag.base+(ev.clientY-drag.startY);
+      var target=dropTarget(top+drag.h/2);
+      if(target)list.insertBefore(it,target);else list.appendChild(it);
+      it.style.transform='';
+      it.classList.remove('dragging');
+      clearMarks();
+      drag=null;
+    });
+    it.addEventListener('pointercancel',function(){
+      if(!drag||drag.el!==it)return;
+      it.style.transform='';
+      it.classList.remove('dragging');
+      clearMarks();
+      drag=null;
+    });
+  });
+})();</script>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>按住列表里的一项，拖到别的位置松手，顺序就改了。常见于待办清单、歌单、看板拖卡片。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>拖拽列表项调整顺序，比如拖动调整待办事项优先级。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>上移/下移按钮</b>：点箭头一项项挪。拖拽排序是直接拽着过去，更快但需要手稳。</li>
+          <li><b>拖拽上传</b>：把电脑里的文件拖到网页上传。同样是"拖"，但拖的是外部文件进页面，不是页面内排序。</li>
+          <li><b>滑动删除（swipe）</b>：手指横向滑一项出来删除。拖拽排序是纵向挪动改顺序，不删东西。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-drag-reorder">复制</button>
+          <div id="prompt-drag-reorder">给这个列表加拖拽排序</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 拖拽排序 / drag-to-reorder。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

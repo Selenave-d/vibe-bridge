@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>分页 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-pg{background:#fff;padding:40px;border-radius:4px;text-align:center}
+.demo-pg .pg-row{display:flex;justify-content:center;align-items:center;gap:6px;margin-bottom:16px}
+.demo-pg .p-btn{min-width:36px;height:36px;border:1px solid #ebe7dd;background:#fff;border-radius:6px;font-size:14px;color:#6b645b;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s}.demo-pg .p-btn:hover:not(.act):not(:disabled){border-color:#7d8b6e;color:#7d8b6e}.demo-pg .p-btn.act{background:#7d8b6e;color:#fff;border-color:#7d8b6e}.demo-pg .p-btn:disabled{color:#d4cdbf;cursor:not-allowed}
+.demo-pg .p-dots{color:#bbb;padding:0 4px}.demo-pg .pg-info{font-size:13px;color:#9a9389}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端效果 · 滚动 / 列表</div>
+        <h1 class="detail-title">分页</h1>
+        <div class="detail-en">pagination</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div class="demo-pg"><div class="pg-row" id="pg-row"></div><div class="pg-info" id="pg-info"></div></div>
+<script>(function(){var total=12,cur=1,row=document.getElementById('pg-row'),info=document.getElementById('pg-info');function render(){var h='';h+='<button class="p-btn" '+(cur===1?'disabled':'')+' onclick="go('+ (cur-1) +')">‹</button>';for(var i=1;i<=total;i++){if(i===1||i===total||(i>=cur-1&&i<=cur+1)){h+='<button class="p-btn '+(i===cur?'act':'')+'" onclick="go('+i+')">'+i+'</button>';}else if(i===cur-2||i===cur+2){h+='<span class="p-dots">…</span>';}}h+='<button class="p-btn" '+(cur===total?'disabled':'')+' onclick="go('+ (cur+1) +')">›</button>';row.innerHTML=h;info.textContent='第 '+cur+' / '+total+' 页';}window.go=function(p){cur=p;render();};render();})();</script></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>把一大堆数据切成一页一页，底部放一排"1 2 3 … 下一页"按钮，点一下翻一页、看下一批。用户自己掌控节奏，想看哪页点哪页，不像无限滚动那样被动地往下刷。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>搜索结果底部'1 2 3 下一页'，要点才翻页（和无限滚动相反）。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>无限滚动（infinite scroll）</b>：滑到底自动加载下一批，没有翻页按钮。分页要点按钮、有明确"第几页/共几页"，无限滚动是连续的。</li>
+          <li><b>加载更多（load more）</b>：底部一个"加载更多"按钮，点了把新内容接在后面，页码不往前走。分页是"换成下一页"，加载更多是"在后面堆"。</li>
+          <li><b>面包屑（breadcrumb）</b>：表示"你在哪个层级/路径"，像 首页 &gt; 分类 &gt; 详情。分页表示"你在第几页"，是平铺切分，不是层级。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-pagination">复制</button>
+          <div id="prompt-pagination">给这个列表加分页</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 分页 / pagination。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

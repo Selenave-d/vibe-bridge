@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>GSAP · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <script src="../vendor/gsap.min.js"></script>
+    <style>
+.demo-gsap{background:#fafaf6;padding:28px 28px 24px;border-radius:4px;box-sizing:border-box}
+.demo-gsap .g-stage{background:#fff;border:1px solid #f0ede5;border-radius:8px;height:220px;display:flex;align-items:center;justify-content:center;gap:56px;overflow:hidden}
+.demo-gsap #gsap-box{width:64px;height:64px;background:#7d8b6e;border-radius:10px}
+.demo-gsap #gsap-box2{width:52px;height:52px;background:#b08968;border-radius:50%}
+.demo-gsap #gsap-box3{width:76px;height:40px;background:#8a9aa8;border-radius:20px}
+.demo-gsap .g-ctrl{text-align:center;margin-top:18px}
+.demo-gsap #gsap-replay{padding:8px 22px;background:#7d8b6e;color:#fff;border:none;border-radius:4px;cursor:pointer;font-size:14px}
+.demo-gsap #gsap-replay:hover{background:#6d7b5e}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端技术栈 · 动画 / 动效</div>
+        <h1 class="detail-title">GSAP</h1>
+        <div class="detail-en">GSAP</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-gsap"><div class="g-stage"><div id="gsap-box"></div><div id="gsap-box2"></div><div id="gsap-box3"></div></div><div class="g-ctrl"><button id="gsap-replay">↻ 重播动画</button></div></div>
+<script>
+function playGsap(){
+  if(!window.gsap) return;
+  gsap.timeline()
+    .fromTo('#gsap-box',{x:-160,rotation:-180,opacity:0},{x:0,rotation:0,opacity:1,duration:1,ease:'back.out(1.4)'})
+    .fromTo('#gsap-box2',{y:120,opacity:0},{y:0,opacity:1,duration:0.7,ease:'bounce.out'},'<0.15')
+    .fromTo('#gsap-box3',{x:160,opacity:0},{x:0,opacity:1,duration:0.8,ease:'power3.out'},'<0.15')
+    .to(['#gsap-box','#gsap-box2','#gsap-box3'],{y:-24,duration:0.35,ease:'power2.out',yoyo:true,repeat:1,stagger:0.08});
+}
+document.getElementById('gsap-replay').addEventListener('click', playGsap);
+setTimeout(playGsap, 400);
+</script>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>GSAP 是网页动画的<b>"工业标准"</b>。能让任意元素按你想要的轨迹、节奏、顺序动起来——平滑过渡、连锁动画（A 动完 B 再动）、滚动触发、循环、物理弹跳。性能极好，几乎所有"丝滑"的网页动画背后都是它。简单说：<b>要复杂、有节奏感的动画，CSS 搞不定时，上 GSAP。</b></p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>首屏那种几个元素按顺序丝滑淡入、滚动触发的复杂动画。</p>
+      </section>
+
+      <section class="section">
+        <h2>什么时候选它 / 容易搞混的</h2>
+        <ul>
+          <li><b>简单一次性动效</b>（淡入、滑入、hover 变色）→ 用 <b>CSS transition/animation</b> 就行，不必上库。</li>
+          <li><b>复杂编排</b>（多元素按顺序动、滚动驱动、时间线）→ <b>GSAP</b>，最稳最强。</li>
+          <li><b>React 项目、想要声明式写动画</b> → <b>Framer Motion</b>，写法更贴 React，简单动效更顺手。</li>
+          <li><b>播放设计师做的动画</b>（AE 导出）→ <b>Lottie</b>，不是 GSAP 的场景。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-gsap">复制</button>
+          <div id="prompt-gsap">用 GSAP 让 [首屏几个元素] 按顺序淡入上移，滚动到再触发。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个库叫 GSAP。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

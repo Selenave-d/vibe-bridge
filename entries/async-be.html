@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>异步 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">后端术语 · 运行 / 部署</div>
+        <h1 class="detail-title">异步</h1>
+        <div class="detail-en">async</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div style="background:#f7faf6;padding:30px;border-radius:4px"><div style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px"><span style="background:#7d8b6e;color:#fff;padding:6px 12px;border-radius:6px">发请求</span><span style="color:#9a9389">→</span><span style="background:#fff;border:1px solid #d4cdbf;padding:6px 12px;border-radius:6px;color:#6b645b">先干别的</span><span style="color:#9a9389">→</span><span style="background:#b08968;color:#fff;padding:6px 12px;border-radius:6px">结果回来处理</span></div><div style="text-align:center;margin-top:10px;font-size:12px;color:#6b645b">不等它，先干别的，回来再说</div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>异步（async）是<b>一件事不卡着等结果，先干别的，结果回来再处理</b>。数据还在加载时页面先显示别的东西，靠的就是异步。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>数据加载时页面不卡住、先显示别的——靠的就是异步。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul><li><b>异步 ≠ 多线程</b>：多线程是"同时干多件事"，异步是"一件事不等它，先干别的"。</li><li><b>异步可能乱序</b>：先发的请求可能后回来，代码要考虑"谁先到"。</li></ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-async-be">复制</button>
+          <div id="prompt-async-be">这里加载数据要异步，别卡住页面，加载中先显示 loading。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 异步 / async。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>Framer Motion · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <script src="../vendor/motion.min.js"></script>
+    <style>
+.demo-fm{background:#fff;padding:30px;border-radius:4px;display:flex;flex-direction:column;align-items:center;gap:20px}
+.demo-fm .fm-grid{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.demo-fm .fm-card{width:100px;height:110px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:600;cursor:pointer}
+.demo-fm .fm-1{background:linear-gradient(135deg,#7d8b6e,#a8d8ea)}.demo-fm .fm-2{background:linear-gradient(135deg,#b08968,#c9a89b)}.demo-fm .fm-3{background:linear-gradient(135deg,#8a9aa8,#b0c4de)}
+.demo-fm .fm-btn{padding:10px 22px;background:#7d8b6e;color:#fff;border:none;border-radius:8px;font-size:13px;cursor:pointer}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端技术栈 · 动画 / 动效</div>
+        <h1 class="detail-title">Framer Motion</h1>
+        <div class="detail-en">Framer Motion</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-fm"><div class="fm-grid"><div class="fm-card fm-1" id="fm1">淡入上移</div><div class="fm-card fm-2" id="fm2">弹性缩放</div><div class="fm-card fm-3" id="fm3">旋转入场</div></div><button class="fm-btn" id="fm-replay">重播动画</button></div>
+<script>function playFm(){if(!window.Motion)return;var m=window.Motion;
+m.animate('#fm1',{opacity:[0,1],y:[30,0]},{duration:0.6,easing:'ease-out'});
+m.animate('#fm2',{opacity:[0,1],scale:[0.5,1]},{duration:0.7,easing:[0.34,1.56,0.64,1],delay:0.15});
+m.animate('#fm3',{opacity:[0,1],rotate:[-180,0],scale:[0.5,1]},{duration:0.7,easing:'ease-out',delay:0.3});}
+document.getElementById('fm-replay').addEventListener('click',function(){[1,2,3].forEach(function(i){var el=document.getElementById('fm'+i);el.style.opacity='0';});setTimeout(playFm,50);});
+setTimeout(playFm,400);
+</script>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>Framer Motion 是 <b>React 专用的动画库</b>，声明式写动效——你描述"从哪到哪、什么曲线"，它自动处理。上手最简单，是 React 项目做动画的首选。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>React 项目里要做 hover/进出场动画，写法最简单。</p>
+      </section>
+
+      <section class="section">
+        <h2>什么时候选它 / 容易搞混的</h2>
+        <ul><li><b>仅 React</b>：原生 JS / Vue 用不了，那些场景用 GSAP。</li><li><b>简单动效首选它</b>：hover、进出场、列表过渡，几行代码搞定。</li><li><b>复杂时间线 → GSAP</b>：多元素精密编排、物理动效，GSAP 更强。</li></ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-framer-motion">复制</button>
+          <div id="prompt-framer-motion">用 Framer Motion 给这个 React 组件加进出场动画和 hover 效果。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 Framer Motion。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

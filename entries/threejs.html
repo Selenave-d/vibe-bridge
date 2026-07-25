@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>Three.js（3D） · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <script src="../vendor/three.min.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端技术栈 · 3D / WebGL</div>
+        <h1 class="detail-title">Three.js（3D）</h1>
+        <div class="detail-en">Three.js</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div id="demo-threejs" style="width:100%;height:320px;cursor:grab"></div>
+<script>
+(function(){
+  if (!window.THREE) return;
+  var el = document.getElementById('demo-threejs');
+  // 检测 WebGL 支持，不支持则降级显示 CSS 3D 立方体
+  var testCanvas=document.createElement('canvas');
+  var gl=testCanvas.getContext('webgl')||testCanvas.getContext('experimental-webgl');
+  if(!gl||!window.THREE){
+    el.innerHTML='<div style="height:320px;display:flex;align-items:center;justify-content:center;perspective:600px"><div style="width:120px;height:120px;background:linear-gradient(135deg,#7d8b6e,#a8d8ea);transform:rotateX(45deg) rotateY(45deg);box-shadow:0 20px 40px rgba(0,0,0,0.2)"></div></div><p style="text-align:center;color:#9a9389;font-size:13px;margin-top:-30px">3D 立方体（WebGL 降级展示）<br><span style="font-size:11px">你的浏览器若支持 WebGL 可拖动旋转</span></p>';
+    return;
+  }
+  var scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xf4f1ea);
+  var camera = new THREE.PerspectiveCamera(45, el.clientWidth/el.clientHeight, 0.1, 100);
+  camera.position.set(2.8, 2.2, 3.2);
+  camera.lookAt(0,0,0);
+  var renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setSize(el.clientWidth, el.clientHeight);
+  renderer.setPixelRatio(window.devicePixelRatio);
+  el.appendChild(renderer.domElement);
+  // 立方体（莫兰迪绿）
+  var cube = new THREE.Mesh(
+    new THREE.BoxGeometry(1.6, 1.6, 1.6),
+    new THREE.MeshStandardMaterial({ color: 0x7d8b6e, roughness: 0.5, metalness: 0.1 })
+  );
+  scene.add(cube);
+  // 光照
+  scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+  var dl = new THREE.DirectionalLight(0xffffff, 0.8); dl.position.set(3,4,2); scene.add(dl);
+  // 鼠标拖动旋转
+  var rx=0.5, ry=0.6, dragging=false, lx=0, ly=0;
+  el.addEventListener('mousedown', function(e){ dragging=true; lx=e.clientX; ly=e.clientY; el.style.cursor='grabbing'; });
+  window.addEventListener('mouseup', function(){ dragging=false; el.style.cursor='grab'; });
+  window.addEventListener('mousemove', function(e){
+    if(!dragging) return;
+    ry += (e.clientX-lx)*0.01; rx += (e.clientY-ly)*0.01;
+    lx=e.clientX; ly=e.clientY;
+  });
+  function loop(){
+    requestAnimationFrame(loop);
+    if(!dragging){ ry += 0.004; }
+    cube.rotation.x = rx; cube.rotation.y = ry;
+    renderer.render(scene, camera);
+  }
+  loop();
+  window.addEventListener('resize', function(){
+    camera.aspect = el.clientWidth/el.clientHeight; camera.updateProjectionMatrix();
+    renderer.setSize(el.clientWidth, el.clientHeight);
+  });
+})();
+</script>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>Three.js 是网页上做 <b>3D</b> 最主流的库，底层调 WebGL。能在浏览器里渲染立体的场景、模型、光照、动画——你见过的网页版 3D 商品展示、3D 数据可视化、互动小游戏，大多用它。简单说：<b>想让网页里出现能转、能放大缩小的 3D 东西，就找它。</b></p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>网页里要展示可旋转的 3D 商品（鞋/家具/房型）时。</p>
+      </section>
+
+      <section class="section">
+        <h2>什么时候选它 / 容易搞混的</h2>
+        <ul>
+          <li><b>要 3D 物体展示 / 3D 场景</b> → 选 Three.js（或基于它的 React Three Fiber）。</li>
+          <li><b>只是要立体感的数据图表</b>（3D 柱图、地球）→ 先看 <b>ECharts / Plotly</b>，它们自带 3D 图表，比从零搭 Three.js 省事。</li>
+          <li><b>要 AR/VR</b> → 选 <b>A-Frame</b> 或 WebXR，Three.js 偏纯 3D 渲染。</li>
+          <li><b>性能警告</b>：3D 很吃手机性能，低端机会卡。移动端慎用，或降画质。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-threejs">复制</button>
+          <div id="prompt-threejs">用 Three.js 给我做个 [可旋转的 3D 商品展示]，能鼠标拖动转、滚轮缩放。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个库叫 Three.js。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

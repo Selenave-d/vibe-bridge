@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>模态框 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-modal-wrap { position:relative; height:300px; background:#f4f1ea; border-radius:4px; overflow:hidden; }
+.demo-modal-wrap .dm-page { position:absolute; inset:0; padding:24px; color:#9a9389; font-size:13px; }
+.demo-modal-wrap .dm-btn { position:absolute; top:24px; right:24px; padding:8px 16px; background:#b08968; color:#fff; border:none; border-radius:4px; font-size:13px; cursor:pointer; }
+.demo-overlay { position:absolute; inset:0; background:rgba(58,54,49,0.45); opacity:0; pointer-events:none; transition:opacity .25s; }
+.demo-overlay.show { opacity:1; pointer-events:auto; }
+.demo-modal { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) scale(0.9); background:#fff; border-radius:8px; padding:24px; width:280px; opacity:0; transition:all .25s cubic-bezier(.2,.8,.2,1); box-shadow:0 12px 40px rgba(0,0,0,0.2); }
+.demo-overlay.show .demo-modal { opacity:1; transform:translate(-50%,-50%) scale(1); }
+.demo-modal h4 { margin:0 0 8px; font-size:17px; color:#3a3631; }
+.demo-modal p { margin:0 0 18px; font-size:14px; color:#6b645b; line-height:1.5; }
+.demo-modal .dm-actions { display:flex; gap:10px; justify-content:flex-end; }
+.demo-modal .dm-c { padding:7px 16px; border:1px solid #d4cdbf; background:#fff; border-radius:4px; font-size:13px; cursor:pointer; color:#6b645b; }
+.demo-modal .dm-o { padding:7px 16px; background:#b85c4a; color:#fff; border:none; border-radius:4px; font-size:13px; cursor:pointer; }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端效果 · 反馈 / 提示</div>
+        <h1 class="detail-title">模态框</h1>
+        <div class="detail-en">modal / dialog</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-modal-wrap">
+  <div class="dm-page">这是底层页面内容，模态框弹出时会盖住它、并且必须先处理模态框才能继续操作。</div>
+  <button class="dm-btn" onclick="document.getElementById('dm1').classList.add('show')">删除项目</button>
+  <div class="demo-overlay" id="dm1" onclick="if(event.target===this)this.classList.remove('show')">
+    <div class="demo-modal">
+      <h4>确认删除？</h4>
+      <p>删除后无法恢复，确定要删掉这个项目吗？</p>
+      <div class="dm-actions">
+        <button class="dm-c" onclick="document.getElementById('dm1').classList.remove('show')">取消</button>
+        <button class="dm-o" onclick="document.getElementById('dm1').classList.remove('show')">确认删除</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>setTimeout(function(){document.getElementById('dm1').classList.add('show');},1000);</script>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>点某个按钮后，整个页面被一层半透明遮罩盖住变暗，中间浮出一张卡片，挡住背后的内容、逼用户先处理它（填表、确认、看详情）。不处理完关不掉，背后点不动。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>点删除弹出来挡住屏幕、必须先点确定的那个对话框。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>Toast 轻提示</b>：底部冒一下就消失，不挡操作。模态框是"必须先理我"的重交互，挡住一切。一轻一重。</li>
+          <li><b>确认框（confirm）</b>：是模态框的一种特例，专门用来问"确定要删除吗"。模态框是通用容器，里面可以是表单、详情、设置等任何东西。</li>
+          <li><b>抽屉（drawer / sheet）</b>：从侧边或底部滑出来的面板。模态框是从屏幕正中浮出、通常带遮罩。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-modal">复制</button>
+          <div id="prompt-modal">给这个页面加一个模态框</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 模态框 / modal。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

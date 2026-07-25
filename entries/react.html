@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>React · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-react{background:#fff;padding:28px 32px;border-radius:6px;border:1px solid #ebe7dd;width:72%;max-width:620px;box-sizing:border-box;box-shadow:0 6px 20px rgba(58,54,49,0.08);font-family:monospace;font-size:15px;color:#3a3631;line-height:1.9}.demo-react .t{color:#8a9aa8}.demo-react .a{color:#b08968}.demo-react .s{color:#7d8b6e}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端技术栈 · 框架基础</div>
+        <h1 class="detail-title">React</h1>
+        <div class="detail-en">React</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div class="demo-react"><span class="t">function</span> <span class="a">Card</span>() {<br/>&nbsp;&nbsp;<span class="t">return</span> &lt;<span class="s">div</span> className="card"&gt;<br/>&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="s">h3</span>&gt;标题&lt;/<span class="s">h3</span>&gt;<br/>&nbsp;&nbsp;&lt;/<span class="s">div</span>&gt;;<br/>}</div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>React 是现在<b>最流行的前端框架</b>——你把页面拆成一个个"组件"，数据一变界面自动更新，不用手动改 DOM。AI 写前端默认大多用 React。配 Next.js / Vite 用。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>AI 写前端默认大多用 React——组件化、数据变了界面自动更新。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul><li><b>React ≠ 语言</b>：它是用 JavaScript 写的框架，你还得会一点 JS。</li><li><b>React vs Vue</b>：都做同样的事（组件化、数据驱动），React 生态更大、工作机会更多，Vue 更简单。</li><li><b>React ≠ React Native</b>：React 做网页，React Native 做手机 App。</li></ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-react">复制</button>
+          <div id="prompt-react">用 React 帮我搭这个页面，拆成可复用组件，数据用 state 管理。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 React。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

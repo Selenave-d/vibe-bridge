@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>空状态 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-es{background:#fff;padding:48px 24px;border-radius:4px;text-align:center}
+.demo-es .e-ill{width:80px;height:80px;margin:0 auto 16px;opacity:0.5}
+.demo-es h4{margin:0 0 6px;color:#6b645b;font-size:15px}.demo-es p{margin:0 0 16px;color:#b0aaa0;font-size:13px}
+.demo-es .e-btn{padding:8px 20px;background:#7d8b6e;color:#fff;border:none;border-radius:5px;font-size:13px;cursor:pointer}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端效果 · 滚动 / 列表</div>
+        <h1 class="detail-title">空状态</h1>
+        <div class="detail-en">empty state</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div class="demo-es"><svg class="e-ill" viewBox="0 0 80 80"><rect x="10" y="14" width="60" height="52" rx="6" fill="none" stroke="#c9a89b" stroke-width="2" stroke-dasharray="4 3"/><path d="M28 40 h24 M28 48 h16" stroke="#c9a89b" stroke-width="2" stroke-linecap="round"/></svg><h4>暂无内容</h4><p>这里还什么都没有，去添加点什么吧</p><button class="e-btn">+ 新建</button></div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>列表、搜索、收件箱里一条数据都没有时，别只留个白屏或干巴巴的"无数据"。空状态是放一张插画、一句解释、一个引导动作（"去添加""去搜索"），告诉用户"为什么空"和"下一步该干嘛"，把空白变成机会。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>搜索没结果、收件箱为空时，那个插画+一句话的'暂无内容'提示。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>错误状态（error state）</b>：请求失败、数据没拿到，是"出错了"。空状态是"请求成功了但就是没数据"，一切正常，只是没有内容。</li>
+          <li><b>加载状态（loading）</b>：数据还在转圈路上，别急着显示空状态，否则用户以为加载完了什么都没有。loading 和 empty 要分清楚先后。</li>
+          <li><b>404 页面</b>：整页找不到。空状态通常是一个列表/区块内部没数据，页面本身是存在的。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-empty-state">复制</button>
+          <div id="prompt-empty-state">给这个列表加空状态</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 空状态 / empty state。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

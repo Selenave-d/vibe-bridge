@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>Day.js · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-day{background:#fff;border:1px solid #ebe7dd;padding:28px 32px;border-radius:8px;font-family:monospace;font-size:14px;color:#3a3631;line-height:2.05;width:640px;max-width:78%;box-sizing:border-box;box-shadow:0 6px 18px rgba(58,54,49,0.08)}.demo-day .c{color:#b0aaa0}.demo-day .s{color:#7d8b6e}.demo-day .o{color:#b08968}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端技术栈 · 工具库</div>
+        <h1 class="detail-title">Day.js</h1>
+        <div class="detail-en">Day.js</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div class="demo-day"><span class="c">// 原始</span><br/><span class="o">"2026-07-24T18:30:00Z"</span><br/><span class="c">// 格式化后</span><br/><span class="s">dayjs</span>(time).<span class="s">format</span>(<span class="o">"YYYY-MM-DD HH:mm"</span>)<br/>→ <span class="o">"2026-07-25 02:30"</span></div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>Day.js 是<b>轻量日期处理库</b>——格式化日期（2026-07-24）、计算（加减天数）、比较早晚、相对时间（"3 小时前"）。API 和老牌 moment.js 几乎一样，但只有 2KB。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>格式化日期、算'几天前'、比较时间——处理日期大家都上 Day.js。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul><li><b>vs moment.js</b>：moment 已过时（体积大、不可变性问题），Day.js 是它的现代替代，API 兼容。</li><li><b>原生 Date 也能用</b>：但原生 API 难用易错，处理日期大家都上库。</li><li><b>仅处理显示/计算</b>：要日期选择器界面用别的库（如 react-datepicker），Day.js 只管数据处理。</li></ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-dayjs">复制</button>
+          <div id="prompt-dayjs">用 Day.js 把这些时间戳格式化成'YYYY-MM-DD HH:mm'，并算出距今天几天。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 Day.js。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

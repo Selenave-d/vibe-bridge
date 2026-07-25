@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>极简 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-min{background:#fff;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 40px}
+.demo-min .m-tag{font-size:10px;letter-spacing:4px;color:#9a9389;text-transform:uppercase;margin-bottom:24px}
+.demo-min .m-h{font-family:Georgia,serif;font-size:48px;font-weight:300;color:#1a1a1a;margin:0 0 8px;letter-spacing:6px}
+.demo-min .m-sub{font-family:Georgia,serif;font-size:16px;font-weight:300;color:#9a9389;margin:0 0 48px;letter-spacing:2px;font-style:italic}
+.demo-min .m-line{width:1px;height:32px;background:#e8e8e8;margin:0 0 32px}
+.demo-min .m-btn{border:none;border-top:1px solid #1a1a1a;border-bottom:1px solid #1a1a1a;background:none;padding:14px 40px;font-size:12px;letter-spacing:5px;color:#1a1a1a;cursor:pointer;text-transform:uppercase;transition:all .3s}
+.demo-min .m-btn:hover{background:#1a1a1a;color:#fff}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">设计风格 · 整体风格</div>
+        <h1 class="detail-title">极简</h1>
+        <div class="detail-en">minimalism</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div class="demo-min"><div class="m-tag">est. 2026</div><h4 class="m-h">LESS</h4><p class="m-sub">少即是多</p><div class="m-line"></div><button class="m-btn">enter</button></div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>只用最少的元素——大量留白、一两种字体、极少颜色、只保留核心信息。不是"做得很简陋"，而是"每个留下的东西都有理由，多余的统统砍掉"。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>苹果官网那种大量留白、只留最核心元素的高级简约感。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>扁平化（flat design）</b>：扁平化是"没有质感"的视觉手法。极简是"元素少、留白多"的整体哲学。极简可以带质感，扁平也可以花里胡哨塞满屏——两者正交。</li>
+          <li><b>简陋 / 没做完</b>：极简是"精心做减法"，每个留白、每个字距都反复推敲。简陋是"懒得做"。极简看起来"空"，但空得有讲究。</li>
+          <li><b>性冷淡风 / 北欧风</b>：这是极简的一种生活化/家居化变体，配色更冷更中性。本质都属极简范畴。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-minimalism">复制</button>
+          <div id="prompt-minimalism">用极简（minimalism）风格做这个页面</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 极简 / minimalism。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

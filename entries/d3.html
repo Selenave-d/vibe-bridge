@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>D3.js · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <script src="../vendor/d3.min.js"></script>
+    <style>
+.demo-d3{background:#fff;border-radius:4px}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端技术栈 · 数据可视化</div>
+        <h1 class="detail-title">D3.js</h1>
+        <div class="detail-en">D3.js</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-d3" id="d3demo"></div>
+<script>(function(){
+  var d3=window.d3||globalThis.d3;
+  if(!d3)return;
+  var el=document.getElementById('d3demo');
+  var w=Math.max(el.clientWidth,360),h=340;
+  var svg=d3.select(el).append('svg').attr('width',w).attr('height',h);
+  // 节点固定坐标（手工布局，居中）
+  var cx=w/2,cy=h/2;
+  var nodes=[
+    {id:'前端',x:cx,y:cy-110,c:'#7d8b6e'},
+    {id:'UI',x:cx-130,y:cy-50,c:'#b0c4de'},
+    {id:'API',x:cx,y:cy-30,c:'#c9a89b'},
+    {id:'后端',x:cx,y:cy+70,c:'#b08968'},
+    {id:'数据库',x:cx-90,y:cy+130,c:'#8a9aa8'},
+    {id:'Auth',x:cx+90,y:cy+130,c:'#a89c8e'}
+  ];
+  var links=[
+    {s:'前端',t:'UI'},{s:'前端',t:'API'},{s:'API',t:'后端'},
+    {s:'后端',t:'数据库'},{s:'后端',t:'Auth'},{s:'API',t:'Auth'}
+  ];
+  var byId={};nodes.forEach(function(n){byId[n.id]=n});
+  // 画连线
+  var lines=svg.selectAll('line').data(links).enter().append('line')
+    .attr('x1',function(l){return byId[l.s].x}).attr('y1',function(l){return byId[l.s].y})
+    .attr('x2',function(l){return byId[l.t].x}).attr('y2',function(l){return byId[l.t].y})
+    .attr('stroke','#d4cdbf').attr('stroke-width',1.5);
+  function moveLines(){lines.attr('x1',function(l){return byId[l.s].x}).attr('y1',function(l){return byId[l.s].y}).attr('x2',function(l){return byId[l.t].x}).attr('y2',function(l){return byId[l.t].y});}
+  // 画节点（可拖动，连线跟随）
+  var g=svg.selectAll('g').data(nodes).enter().append('g')
+    .attr('transform',function(n){return 'translate('+n.x+','+n.y+')'})
+    .style('cursor','grab');
+  g.append('circle').attr('r',20).attr('fill',function(n){return n.c});
+  g.append('text').text(function(n){return n.id}).attr('text-anchor','middle').attr('dy',5).attr('fill','#fff').attr('font-size','12px').attr('font-weight','600').style('pointer-events','none');
+  g.call(d3.drag()
+    .on('start',function(){d3.select(this).style('cursor','grabbing').select('circle').attr('r',23)})
+    .on('drag',function(ev,n){n.x=Math.max(24,Math.min(w-24,ev.x));n.y=Math.max(24,Math.min(h-24,ev.y));d3.select(this).attr('transform','translate('+n.x+','+n.y+')');moveLines();})
+    .on('end',function(){d3.select(this).style('cursor','grab').select('circle').attr('r',20)}));
+})();
+</script>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>D3.js 是最灵活的<b>数据可视化库</b>，能做任意定制图表（关系网、力导向图、树图、地图）。灵活度最高，但学习曲线陡，要写较多代码。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>要做高度定制、奇形怪状的数据可视化（关系网/力导向图）。</p>
+      </section>
+
+      <section class="section">
+        <h2>什么时候选它 / 容易搞混的</h2>
+        <ul><li><b>要常规图表</b>（柱/折/饼）→ 用 ECharts，配置即出，省事。</li><li><b>要高度定制、奇形怪状</b>（自定义节点、力导向、复杂关系）→ 用 D3。</li><li><b>D3 学习成本高</b>：它不给你现成图表，给你"画图的原语"，要自己组装。</li></ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-d3">复制</button>
+          <div id="prompt-d3">用 D3 帮我画一个 [节点关系图/力导向图]，节点能拖动，连线跟随。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 D3.js。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>
