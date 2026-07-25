@@ -1,0 +1,35 @@
+{
+  "name": "vibe-bridge",
+  "version": "0.4.0",
+  "private": true,
+  "description": "小白 ↔ 技术 的沟通桥。不教编程，只翻译——文字走不通时，用图指认。",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node gallery-web/build.mjs",
+    "watch": "node gallery-web/build.mjs --watch",
+    "serve": "python -m http.server 8765 --directory gallery-web",
+    "validate": "node scripts/validate.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Selenave-d/vibe-bridge.git"
+  },
+  "homepage": "https://selenave-d.github.io/vibe-bridge/",
+  "bugs": {
+    "url": "https://github.com/Selenave-d/vibe-bridge/issues"
+  },
+  "keywords": [
+    "vibe-coding",
+    "ai-skill",
+    "non-programmer",
+    "translation",
+    "chinese",
+    "gallery",
+    "frontend",
+    "backend"
+  ]
+}

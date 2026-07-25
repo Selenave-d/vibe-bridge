@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: 校验图鉴数据
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: 校验 entries.json 可解析 + 字段完整
+        run: |
+          node --input-type=module -e '
+            import { readFileSync } from "node:fs";
+            const data = JSON.parse(readFileSync("gallery-web/data/entries.json", "utf8"));
+            const cats = new Map(data.categories.map(c => [c.id, c]));
+            const doms = new Set(data.domains.map(d => d.id));
+            let bad = 0;
+            for (const e of data.entries) {
+              if (!e.slug || !e.zh || !e.desc) { console.error("✗ 条目缺字段:", e.slug); bad++; continue; }
+              if (!doms.has(e.domain)) { console.error("✗ 未知 domain:", e.slug, e.domain); bad++; }
+              if (e.cat && !cats.has(e.cat)) { console.error("✗ 未知 cat:", e.slug, e.cat); bad++; }
+            }
+            console.log(`✓ 共 ${data.entries.length} 条，domains=${data.domains.length}，categories=${data.categories.length}`);
+            if (bad > 0) { console.error(`✗ ${bad} 条有问题`); process.exit(1); }
+          '
+
+      - name: 校验 build.mjs 能跑通（重新生成，不应报错）
+        run: |
+          cd gallery-web
+          node build.mjs

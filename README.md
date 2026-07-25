@@ -2,13 +2,29 @@
 
 > 小白 ↔ 技术 的沟通桥。**不教编程，只翻译**——文字走不通时，用图指认。
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+[![CI](https://github.com/Selenave-d/vibe-bridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Selenave-d/vibe-bridge/actions/workflows/ci.yml)
+[![条目数](https://img.shields.io/badge/图鉴-126%20条-success.svg)](#)
+[![中文](https://img.shields.io/badge/语言-中文-red.svg)](#)
+
+**🌐 在线预览**：👉 **https://selenave-d.github.io/vibe-bridge/**
+
+![vibe-bridge 图鉴首屏](./docs-assets/screenshot-home.png)
+
 ---
 
-## 这是什么
+## 一句话定位
 
-一个面向**编程小白 / 非技术人员**的 AI Skill。它抹平小白和技术人员在 vibe coding（用 AI 写代码）时的沟通差距。
+一个面向**编程小白 / 非技术人员**的 AI Skill + 可视图鉴。它抹平小白和技术人员在 vibe coding（用 AI 写代码）时的沟通差距。
 
-### 核心信念
+| | |
+|---|---|
+| 🎨 **图鉴网站**（`gallery-web/`） | 126 条可视化图鉴，[在线看](https://selenave-d.github.io/vibe-bridge/) 或本地双击 `index.html`。**给人看，不需要 AI。** |
+| 🤖 **Skill 本体**（`vibe-bridge/`） | 加载到 ZCode / Claude 等编程 Agent，实时翻译你的报错、术语、模糊需求。 |
+
+---
+
+## 核心信念
 
 小白和技术人员的差距，**不在想法，不在想象力**，只在两件事：
 
@@ -149,3 +165,19 @@ AI 说给我加了 debounce，这啥意思？                                   
 ## 一句话
 
 **不教编程，只翻译。文字走不通时，用图指认。学习永远在场，但永远不抢戏。**
+
+---
+
+## 🤝 贡献
+
+欢迎加新条目、打磨文案、修 bug。这是个内容驱动项目，你的每条建议都在帮下一个小白。
+
+- 📋 想加新条目（不会代码也行）→ 开 [条目建议 Issue](https://github.com/Selenave-d/vibe-bridge/issues/new/choose)
+- 🛠️ 想直接写代码 → 看 [贡献指南](./CONTRIBUTING.md)
+- 💬 不确定算 bug 还是建议 → 来 [讨论区](https://github.com/Selenave-d/vibe-bridge/discussions)
+
+所有参与者请遵守 [行为准则](./CODE_OF_CONDUCT.md)。
+
+## 📄 License
+
+[MIT](./LICENSE) © Selenave
