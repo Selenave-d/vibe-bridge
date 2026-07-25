@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>分屏面板 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-sp{display:flex;height:300px;background:#fff;border-radius:4px;overflow:hidden;border:1px solid #ebe7dd}
+.demo-sp .sp-l{padding:18px;font-size:13px;color:#6b645b;overflow-y:auto}
+.demo-sp .sp-l .sp-h{font-size:13px;font-weight:600;color:#3a3631;margin:0 0 8px}.demo-sp .sp-l .sp-f{padding:6px 0;cursor:pointer;border-radius:4px}.demo-sp .sp-l .sp-f:hover{background:#f7faf5}.demo-sp .sp-l .sp-f.act{background:#f0ede5;color:#7d8b6e;font-weight:600;padding:6px 8px}
+.demo-sp .sp-handle{width:5px;background:#7d8b6e;cursor:col-resize;flex-shrink:0;position:relative}.demo-sp .sp-handle::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:3px;height:30px;background:rgba(255,255,255,0.6);border-radius:2px}
+.demo-sp .sp-r{flex:1;padding:18px;font-size:13px;color:#6b645b;overflow-y:auto}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端效果 · 导航 / 结构</div>
+        <h1 class="detail-title">分屏面板</h1>
+        <div class="detail-en">split pane</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-sp" id="sp"><div class="sp-l" style="width:40%" id="sp-l"><div class="sp-h">文件列表</div><div class="sp-f act" data-n="readme.md">readme.md</div><div class="sp-f" data-n="app.js">app.js</div><div class="sp-f" data-n="style.css">style.css</div><div class="sp-f" data-n="index.html">index.html</div></div><div class="sp-handle" id="sp-h"></div><div class="sp-r" id="sp-r"><b style="color:#3a3631">readme.md</b><br/><br/># 项目说明<br/>这是项目的主文档，介绍功能、安装和使用方法。<br/><br/>分隔条可以左右拖动调整两栏宽度。</div></div>
+<script>(function(){var l=document.getElementById('sp-l'),r=document.getElementById('sp-r'),h=document.getElementById('sp-h'),wrap=document.getElementById('sp'),dragging=false;l.addEventListener('click',function(e){var t=e.target.closest('.sp-f');if(!t)return;l.querySelectorAll('.sp-f').forEach(function(x){x.classList.remove('act');});t.classList.add('act');r.innerHTML='<b style="color:#3a3631">'+t.dataset.n+'</b><br/><br/>'+t.dataset.n+' 的内容预览……';});h.addEventListener('mousedown',function(e){dragging=true;document.body.style.cursor='col-resize';e.preventDefault();});document.addEventListener('mousemove',function(e){if(!dragging)return;var rect=wrap.getBoundingClientRect();var pct=Math.max(20,Math.min(70,((e.clientX-rect.left)/rect.width)*100));l.style.width=pct+'%';});document.addEventListener('mouseup',function(){dragging=false;document.body.style.cursor='';});})();</script>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>把一块区域左右（或上下）分成两块面板，中间一条可拖动的分隔条，拖动它就能改变两边各自的宽度。让用户按需要平衡两块内容的显示空间，两边内容各自独立。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>邮箱/代码编辑器那种左右两块、中间可拖动调宽度的布局。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>固定布局（fixed columns）</b>：两块宽度写死、不能调。分屏面板的核心就是中间那条分隔条能拖、宽度可变。</li>
+          <li><b>抽屉 / 侧栏</b>：一边是辅助面板，能整个展开/收起（开/关两态）。分屏是两边都在、只是比例在连续变化。</li>
+          <li><b>网格（grid）</b>：多块内容静态平铺，块之间一般不能拖动重排。分屏就两块、靠中间把手拖。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-split-pane">复制</button>
+          <div id="prompt-split-pane">做一个分屏面板</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 分屏面板 / split pane。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

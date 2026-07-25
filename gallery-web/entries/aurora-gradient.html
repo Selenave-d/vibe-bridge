@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>极光渐变 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-aurora{position:relative;height:280px;border-radius:4px;overflow:hidden;background:#1a1a3a}
+.demo-aurora .a-spot{position:absolute;border-radius:50%;filter:blur(40px);opacity:0.7}
+.demo-aurora .s1{width:200px;height:200px;background:#ff6b9d;top:-40px;left:-20px}.demo-aurora .s2{width:240px;height:240px;background:#4ecdc4;top:40px;right:-40px}.demo-aurora .s3{width:180px;height:180px;background:#a8e063;bottom:-50px;left:80px}.demo-aurora .s4{width:160px;height:160px;background:#8e6ce0;bottom:0;right:80px}
+.demo-aurora .a-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,0.3)}
+.demo-aurora .a-text h4{margin:0;font-size:24px;font-weight:300;letter-spacing:2px}.demo-aurora .a-text p{margin:6px 0 0;font-size:12px;opacity:0.8;letter-spacing:1px}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">设计风格 · 整体风格</div>
+        <h1 class="detail-title">极光渐变</h1>
+        <div class="detail-en">Aurora / Mesh Gradient</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-aurora"><div class="a-spot s1"></div><div class="a-spot s2"></div><div class="a-spot s3"></div><div class="a-spot s4"></div><div class="a-text"><h4>Aurora</h4><p>极光流动</p></div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>极光渐变（Mesh Gradient / Aurora）是<b>多色柔和流动的渐变</b>——几个色块像极光一样自然交融，没有明显边界。比传统线性渐变更梦幻流动，苹果、Stripe 官网背景常用，显得高级有质感。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>苹果/Stripe 官网背景——多色柔和流动的高级渐变。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul><li><b>vs 普通渐变</b>：普通渐变是两个色直线过渡，极光是多个色点柔和散开，更自然梦幻。</li><li><b>通常做背景</b>：极光本身是背景氛围，上面叠白色或深色文字。</li><li><b>实现方式</b>：用 radial-gradient 叠多个，或用 SVG 模糊滤镜。</li></ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-aurora-gradient">复制</button>
+          <div id="prompt-aurora-gradient">做一个极光渐变背景，多个柔和色块自然交融，像极光流动。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 极光渐变 / Aurora / Mesh Gradient。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

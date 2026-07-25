@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>Ant Design · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-antd{background:#fff;padding:0;border-radius:6px;overflow:hidden;border:1px solid #ebe7dd;width:72%;max-width:620px;box-shadow:0 6px 20px rgba(58,54,49,0.08)}.demo-antd .a-head{background:#7d8b6e;color:#fff;padding:14px 20px;font-size:15px;font-weight:600}.demo-antd .a-row{display:flex;align-items:center;padding:14px 20px;border-bottom:1px solid #f5f2ea;font-size:14px;color:#3a3631}.demo-antd .a-row:last-child{border:none}.demo-antd .a-tag{background:#eaf0e6;color:#7d8b6e;padding:3px 10px;border-radius:4px;font-size:12px;margin-left:auto}.demo-antd .a-tag.w{background:#f5ecd9;color:#b89a6b}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端技术栈 · UI 组件库</div>
+        <h1 class="detail-title">Ant Design</h1>
+        <div class="detail-en">Ant Design</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div class="demo-antd"><div class="a-head">📦 订单管理</div><div class="a-row"><span>#2841</span><span style="margin-left:12px">王小明</span><span class="a-tag">已付</span></div><div class="a-row"><span>#2842</span><span style="margin-left:12px">李静</span><span class="a-tag w">待付</span></div><div class="a-row"><span>#2843</span><span style="margin-left:12px">张伟</span><span class="a-tag">已付</span></div><div class="a-row"><span>#2844</span><span style="margin-left:12px">陈晨</span><span class="a-tag w">待付</span></div></div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>Ant Design（antd）是<b>企业级 UI 组件库</b>——表格、表单、日期选择器、导航、弹窗等几十个现成组件，拿来即用，风格统一。中后台管理系统最爱用它。配 React 用。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>中后台管理系统最爱用——表格/表单/导航等现成组件开箱即用。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul><li><b>antd ≠ Tailwind</b>：antd 给你现成组件（含样式），Tailwind 给你拼样式的积木。要快用 antd，要自由用 Tailwind。</li><li><b>vs Element Plus / Naive UI</b>：同类组件库，antd 配 React，Element Plus 配 Vue。</li><li><b>体积较大</b>：全量引入会让包变大，要按需加载。</li></ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-ant-design">复制</button>
+          <div id="prompt-ant-design">用 Ant Design 给这个后台管理界面搭表格、表单和导航，按需引入别全量加载。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 Ant Design。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

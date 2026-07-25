@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>按钮加载 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-bl{background:#fff;padding:36px;border-radius:4px;display:flex;gap:16px;align-items:center;justify-content:center}
+.demo-bl button{padding:11px 26px;border:none;border-radius:6px;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:8px;color:#fff}
+.demo-bl .b-spin{width:14px;height:14px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:bl-spin .8s linear infinite}
+.demo-bl .b1{background:#7d8b6e}.demo-bl .b2{background:#b08968}
+@keyframes bl-spin{to{transform:rotate(360deg)}}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端效果 · 反馈 / 提示</div>
+        <h1 class="detail-title">按钮加载</h1>
+        <div class="detail-en">button loading</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div class="demo-bl"><button class="b1" onclick="this.innerHTML='<span class=\'b-spin\'></span>提交中…';this.disabled=true">提交</button><button class="b2"><span class="b-spin"></span>加载中</button></div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>点了一个按钮（提交、登录、保存）后，按钮立刻进入"加载中"：文字换成"处理中…"+一个转圈图标，同时变灰禁用不能再点。告诉用户"我收到了，正在处理，别急也别重复点"，处理完再恢复或跳转。是防重复提交、给操作反馈的标准做法。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>点提交后按钮变转圈+变灰，防止你重复点击。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>按钮禁用态（disabled）</b>：表单没填完时按钮就是灰的、点不动，是"前置条件不满足"。加载态是"点了之后正在处理"，是结果等待，两者都禁用但含义不同。</li>
+          <li><b>全局 loading 遮罩</b>：蒙住整页 + 中间大转圈，挡住所有操作。按钮加载只锁自己这一个按钮，页面其他地方还能动，更轻。</li>
+          <li><b>Toast 提示</b>：操作完成后弹出的结果反馈（"保存成功"）。按钮加载是"进行中"的过渡态，在结果出来之前。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-btn-loading">复制</button>
+          <div id="prompt-btn-loading">给这些按钮加加载状态</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 按钮加载 / button loading。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

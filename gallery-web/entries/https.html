@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>HTTPS · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">后端术语 · 鉴权 / 安全</div>
+        <h1 class="detail-title">HTTPS</h1>
+        <div class="detail-en">HTTPS</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div style="background:#f7faf6;padding:36px;border-radius:4px"><div style="width:78%;max-width:720px;margin:0 auto;background:#fff;border:1px solid #ebe7dd;border-radius:10px;overflow:hidden;box-shadow:0 8px 24px rgba(58,54,49,0.12)"><div style="background:#e8e2d6;padding:10px 14px;display:flex;gap:7px;align-items:center"><div style="width:11px;height:11px;border-radius:50%;background:#c9a89b"></div><div style="width:11px;height:11px;border-radius:50%;background:#d9c9a3"></div><div style="width:11px;height:11px;border-radius:50%;background:#a8b89a"></div></div><div style="padding:16px 18px;background:#fafaf6;display:flex;align-items:center;gap:14px"><span style="color:#9a9389;font-size:16px">‹</span><span style="color:#9a9389;font-size:16px">›</span><span style="color:#9a9389;font-size:15px">⟳</span><div style="flex:1;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e0dbd0;border-radius:999px;padding:11px 20px;font-family:monospace;font-size:15px"><span style="font-size:16px">🔒</span><span style="color:#7d8b6e;font-weight:700">https://</span><span style="color:#3a3631">vibe-bridge.com</span></div></div></div><div style="margin-top:16px;text-align:center;font-size:13px;color:#6b645b">传输全程加密，地址栏显示这把锁 🔒</div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>HTTPS 是<b>加了密的网页传输</b>，就是地址栏那把"锁"。没上 HTTPS，很多功能（定位、推送、登录凭证）会被浏览器拦截。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>没上 HTTPS，定位/推送/登录凭证会被浏览器拦。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul><li><b>HTTPS ≠ HTTP 加个网站</b>：HTTPS 是传输过程加密，防止数据中途被偷看篡改。</li><li><b>本地开发不用 HTTPS</b>：localhost 通常豁免，上线才必须配。</li></ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-https">复制</button>
+          <div id="prompt-https">上线要配 HTTPS，告诉我用什么平台能一键开启证书。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 HTTPS。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

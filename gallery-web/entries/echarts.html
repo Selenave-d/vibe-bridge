@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>ECharts（图表） · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <script src="../vendor/echarts.min.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端技术栈 · 数据可视化</div>
+        <h1 class="detail-title">ECharts（图表）</h1>
+        <div class="detail-en">ECharts</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div id="demo-echarts" style="width:100%;height:320px"></div>
+<script>
+(function(){
+  var el = document.getElementById('demo-echarts');
+  if (!window.echarts) return;
+  var chart = echarts.init(el);
+  chart.setOption({
+    color: ['#7d8b6e','#b08968','#8a9aa8','#c9a89b'],
+    grid: { left: 40, right: 20, top: 30, bottom: 30 },
+    tooltip: { trigger: 'axis' },
+    legend: { data: ['本月','上月'], top: 0, textStyle: { color: '#6b645b' } },
+    xAxis: { type: 'category', data: ['周一','周二','周三','周四','周五','周六','周日'], axisLine: { lineStyle: { color: '#d4cdbf' } }, axisLabel: { color: '#9a9389' } },
+    yAxis: { type: 'value', splitLine: { lineStyle: { color: '#ebe7dd' } }, axisLabel: { color: '#9a9389' } },
+    series: [
+      { name: '本月', type: 'bar', data: [120, 200, 150, 80, 70, 110, 130], itemStyle: { borderRadius: [3,3,0,0] } },
+      { name: '上月', type: 'line', smooth: true, data: [90, 170, 120, 60, 90, 130, 100], lineStyle: { width: 2 } }
+    ]
+  });
+  window.addEventListener('resize', function(){ chart.resize(); });
+})();
+</script>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>Apache ECharts 是百度开源、现在最主流的<b>图表库</b>。柱图、折线、饼图、地图、关系图、热力图、3D 图……几乎你能想到的数据图表它都内置了，配几行配置就能出图，还自带动画和交互（悬浮提示、缩放）。简单说：<b>要把一堆数字画成图给人看，第一个想到它。</b></p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>后台数据看板、销售报表——要把一堆数字画成柱图/饼图/折线。</p>
+      </section>
+
+      <section class="section">
+        <h2>什么时候选它 / 容易搞混的</h2>
+        <ul>
+          <li><b>常规数据图表</b>（柱/折/饼/地图）→ ECharts，配置最省事，中文文档全。</li>
+          <li><b>要高度定制、奇形怪状的可视化</b>（自定义节点、力导向图）→ <b>D3.js</b>，灵活但要写更多代码。</li>
+          <li><b>React 项目</b> → 用 <b>visx / Recharts</b>，比 ECharts 更贴 React 写法。</li>
+          <li><b>只是一个小图</b>（一个数字 + 一个小折线）→ 别上 ECharts，CSS 画或轻量库更合适。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-echarts">复制</button>
+          <div id="prompt-echarts">用 ECharts 画一个 [本月销售柱图]，X 轴日期，Y 轴金额，悬浮显示具体数。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个库叫 ECharts。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

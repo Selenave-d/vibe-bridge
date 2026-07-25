@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>抽屉菜单 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-drawer{position:relative;height:340px;background:#f4f1ea;border-radius:4px;overflow:hidden}
+.demo-drawer .d-content{padding:24px;color:#9a9389;font-size:13px}.demo-drawer .d-content button{margin-top:16px;padding:9px 18px;background:#7d8b6e;color:#fff;border:none;border-radius:5px;font-size:13px;cursor:pointer}
+.demo-drawer .d-overlay{position:absolute;inset:0;background:rgba(58,54,49,0.4);opacity:0;pointer-events:none;transition:opacity .3s}.demo-drawer.open .d-overlay{opacity:1;pointer-events:auto}
+.demo-drawer .d-panel{position:absolute;left:0;top:0;bottom:0;width:200px;background:#fff;padding:18px;transform:translateX(-100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:3px 0 12px rgba(0,0,0,0.15);z-index:2}.demo-drawer.open .d-panel{transform:translateX(0)}
+.demo-drawer .d-h{font-size:15px;font-weight:600;color:#3a3631;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #f0ede5}
+.demo-drawer .d-item{padding:10px 12px;font-size:14px;color:#6b645b;border-radius:6px;cursor:pointer;margin-bottom:2px}.demo-drawer .d-item:hover{background:#f7faf5;color:#7d8b6e}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端效果 · 导航 / 结构</div>
+        <h1 class="detail-title">抽屉菜单</h1>
+        <div class="detail-en">drawer / sidebar</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-drawer" id="dr"><div class="d-content">这是主页内容。<br/>点下面的按钮打开侧边抽屉菜单。<br/><button onclick="document.getElementById('dr').classList.add('open')">☰ 打开菜单</button></div><div class="d-overlay" onclick="document.getElementById('dr').classList.remove('open')"></div><div class="d-panel"><h4 class="d-h">菜单</h4><div class="d-item">🏠 首页</div><div class="d-item">⭐ 收藏</div><div class="d-item">📦 订单</div><div class="d-item">⚙️ 设置</div></div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>点一个按钮（通常是左上角的汉堡 ☰），一块菜单面板从屏幕侧边滑出来盖在内容上，背后内容被半透明遮罩盖住。再点遮罩或关闭键就滑回去。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>手机点左上角☰从侧面滑出来的菜单（盖在主页上）。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>模态弹窗（modal）</b>：从中间弹出，通常居中、带明确"确定/取消"按钮，强制你处理。抽屉是从侧边滑出、偏导航用途，更轻。</li>
+          <li><b>顶部下拉菜单</b>：从顶部某按钮下方展开一列选项，通常较短。抽屉是整块侧边面板，能放更多内容。</li>
+          <li><b>手风琴（accordion）</b>：内容区里垂直展开折叠。抽屉是覆盖在页面上的浮层，有遮罩、会挡住原内容。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-drawer">复制</button>
+          <div id="prompt-drawer">做一个侧边抽屉菜单</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 抽屉菜单 / drawer。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>底部导航 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-bn{position:relative;height:340px;background:#fff;border-radius:4px;overflow:hidden}
+.demo-bn .bn-content{padding:24px;height:calc(100% - 56px);overflow-y:auto}.demo-bn .bn-title{font-size:16px;font-weight:600;color:#3a3631;margin:0 0 10px}.demo-bn .bn-text{font-size:13px;color:#6b645b;line-height:1.7}
+.demo-bn .bn-bar{position:absolute;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid #ebe7dd;padding:8px 0}
+.demo-bn .bn-item{flex:1;text-align:center;color:#9a9389;font-size:11px;cursor:pointer;transition:color .15s}.demo-bn .bn-item.act{color:#7d8b6e}.demo-bn .bn-ico{font-size:22px;margin-bottom:3px}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端效果 · 导航 / 结构</div>
+        <h1 class="detail-title">底部导航</h1>
+        <div class="detail-en">bottom nav</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-bn"><div class="bn-content" id="bn-c"></div><div class="bn-bar" id="bn-bar"><div class="bn-item act" data-p="0"><div class="bn-ico">🏠</div>首页</div><div class="bn-item" data-p="1"><div class="bn-ico">🔍</div>发现</div><div class="bn-item" data-p="2"><div class="bn-ico">💬</div>消息</div><div class="bn-item" data-p="3"><div class="bn-ico">👤</div>我的</div></div></div>
+<script>(function(){var contents=[['首页','欢迎回来！这里展示你的动态和推荐内容。'],['发现','探索热门话题、新内容和有趣的创作者。'],['消息','你与他人的对话和通知都集中在这里。'],['我的','管理你的资料、收藏和账户设置。']];var c=document.getElementById('bn-c'),bar=document.getElementById('bn-bar');function show(i){c.innerHTML='<h4 class="bn-title">'+contents[i][0]+'</h4><p class="bn-text">'+contents[i][1]+'</p>';bar.querySelectorAll('.bn-item').forEach(function(x,j){x.classList.toggle('act',i===j);});}bar.addEventListener('click',function(e){var t=e.target.closest('.bn-item');if(t)show(+t.dataset.p);});show(0);})();</script>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>手机 App 屏幕最底部一排图标按钮（通常 3-5 个），切到不同主页面。是移动端最常见的主导航方式，因为大拇指够得着。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>App 底部那几个图标'首页/发现/消息/我的'。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>顶部标签页 tabs</b>：在内容上方，切同一页内的内容区块。底部导航切的是整个主页面/路由，是 App 级导航。</li>
+          <li><b>抽屉菜单 drawer</b>：藏起来的侧边菜单，要点才出来。底部导航是一直显示在底部的，随时可点。</li>
+          <li><b>汉堡菜单</b>：把导航收进 ☰ 里，藏得深。底部导航是把主要入口摊开摆底栏，扁平直接。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-bottom-nav">复制</button>
+          <div id="prompt-bottom-nav">做一个移动端底部导航</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 底部导航 / bottom nav。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

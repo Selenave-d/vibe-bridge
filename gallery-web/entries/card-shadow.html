@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>卡片阴影 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-csh{background:#f4f1ea;padding:32px;border-radius:4px;display:flex;gap:24px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+.demo-csh .c-item{text-align:center}.demo-csh .c-label{font-size:11px;color:#9a9389;margin-top:10px}
+.demo-csh .c-card{width:80px;height:56px;background:#fff;border-radius:6px}
+.demo-csh .c1{box-shadow:0 1px 3px rgba(0,0,0,0.1)}.demo-csh .c2{box-shadow:0 4px 12px rgba(0,0,0,0.12)}.demo-csh .c3{box-shadow:0 12px 30px rgba(125,139,110,0.25)}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端效果 · 视觉 / 细节</div>
+        <h1 class="detail-title">卡片阴影</h1>
+        <div class="detail-en">card shadow</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div class="demo-csh"><div class="c-item"><div class="c-card c1"></div><div class="c-label">浅阴影</div></div><div class="c-item"><div class="c-card c2"></div><div class="c-label">中阴影</div></div><div class="c-item"><div class="c-card c3"></div><div class="c-label">深阴影·悬浮感</div></div></div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>给方框（卡片）加一层投影，让它看起来"浮"在页面上，从而和背景拉开层次。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>给方块加投影，让它有'浮在纸面上'的层次感。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>描边（border）</b>：沿卡片边缘画一圈线，是平的。阴影是卡片"下方"的模糊投影，营造浮起感，两者常一起用。</li>
+          <li><b>内阴影（inset shadow）</b>：投影朝里画，让元素像凹进去。普通卡片阴影是朝外的。</li>
+          <li><b>光晕（glow）</b>：四周均匀发光，像 LED。阴影只朝一个方向偏（模拟光从斜上方打下来）。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-card-shadow">复制</button>
+          <div id="prompt-card-shadow">给这些卡片加阴影，要有层次感</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 卡片阴影 / card shadow。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

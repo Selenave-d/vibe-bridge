@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>Session（会话） · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">后端术语 · 鉴权 / 安全</div>
+        <h1 class="detail-title">Session（会话）</h1>
+        <div class="detail-en">session</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div style="background:#f7faf6;padding:36px;border-radius:4px"><div style="display:flex;align-items:stretch;justify-content:center;gap:32px;flex-wrap:wrap"><div style="background:#fff;border:1.5px solid #8a9aa8;border-radius:10px;padding:22px 26px;width:250px;box-sizing:border-box;text-align:center"><div style="font-size:14px;color:#9a9389">🌐 浏览器</div><div style="font-size:16px;color:#3a3631;font-weight:600;margin-top:10px">🍪 cookie</div><div style="font-family:monospace;font-size:13px;color:#b08968;background:#f6ede4;border-radius:6px;padding:6px 10px;margin-top:10px">sid=abc123</div><div style="font-size:13px;color:#9a9389;margin-top:10px">只存一个编号</div></div><div style="display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px"><div style="color:#7d8b6e;font-size:26px;line-height:1">⇄</div><div style="font-size:13px;color:#7d8b6e;background:#eef2e8;padding:5px 14px;border-radius:12px;white-space:nowrap">编号对上 = 同一个人</div></div><div style="background:#8a9aa8;border-radius:10px;padding:22px 26px;width:250px;box-sizing:border-box;text-align:center;color:#fff"><div style="font-size:14px;opacity:0.9">🖥 服务器</div><div style="font-size:16px;font-weight:600;margin-top:10px">📂 session</div><div style="font-family:monospace;font-size:13px;background:rgba(255,255,255,0.15);border-radius:6px;padding:6px 10px;margin-top:10px">abc123 → 小明已登录</div><div style="font-size:13px;opacity:0.85;margin-top:10px">真正的登录信息存这里</div></div></div><div style="text-align:center;margin-top:20px;font-size:14px;color:#6b645b">cookie 只带编号，服务器靠编号查出你是谁</div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>Session（会话）是<b>服务器记着的"你这一个会话"</b>，配合 cookie 用。和 cookie 一对，关浏览器/过期就失效，所以登录会掉。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>和 cookie 配对，关浏览器/过期登录就掉了。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul><li><b>session ≠ cookie</b>：cookie 在你浏览器这边，session 在服务器那边，两者靠一个 id 对上号。</li><li><b>session 老过期</b>：可调长有效期，或换 token 方案（更现代）。</li></ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-session">复制</button>
+          <div id="prompt-session">登录老过期，帮我把 session 有效期调长一点，或换成 token 方案。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 Session（会话） / session。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

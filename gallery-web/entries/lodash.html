@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>Lodash · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-lo{background:#fff;padding:20px;border-radius:4px;font-family:monospace;font-size:12px;color:#3a3631;line-height:2}.demo-lo .k{color:#7d8b6e}.demo-lo .m{color:#8a9aa8}.demo-lo .c{color:#b0aaa0}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端技术栈 · 工具库</div>
+        <h1 class="detail-title">Lodash</h1>
+        <div class="detail-en">Lodash</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div class="demo-lo"><span class="k">_</span>.<span class="m">debounce</span>(fn, 300) <span class="c">// 防抖</span><br/><span class="k">_</span>.<span class="m">cloneDeep</span>(obj) <span class="c">// 深拷贝</span><br/><span class="k">_</span>.<span class="m">groupBy</span>(arr, 'type') <span class="c">// 分组</span><br/><span class="k">_</span>.<span class="m">uniq</span>(arr) <span class="c">// 去重</span></div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>Lodash 是<b>实用工具函数库</b>——深拷贝对象、防抖节流、数组去重/分组/排序、对象合并等几百个常用操作，都给你写好了，不用自己造轮子。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>深拷贝、防抖节流、数组分组——这些原生没有的工具函数。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul><li><b>很多功能原生已支持</b>：数组 map/filter/find 原生就有，别为这些引 Lodash。深拷贝、防抖等原生没有的才用。</li><li><b>按需引入</b>：别全量 <code>import _ from 'lodash'</code>，按需 <code>import debounce from 'lodash/debounce'</code> 减体积。</li><li><b>现代项目用得少了</b>：原生 API 越来越强，Lodash 必要性下降，但深拷贝/防抖仍好用。</li></ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-lodash">复制</button>
+          <div id="prompt-lodash">这个搜索框加防抖（lodash debounce），输入停 300ms 才触发搜索。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 Lodash。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

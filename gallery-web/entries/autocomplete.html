@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>自动补全 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-ac{background:#fff;padding:30px;border-radius:4px;max-width:340px;margin:0 auto;position:relative}
+.demo-ac label{font-size:12px;color:#6b645b;display:block;margin-bottom:6px}
+.demo-ac .a-inp{width:100%;padding:11px 14px;border:1.5px solid #ebe7dd;border-radius:6px;font-size:14px;outline:none;box-sizing:border-box;transition:border-color .2s}.demo-ac .a-inp:focus{border-color:#7d8b6e}
+.demo-ac .a-list{position:absolute;top:100%;left:30px;right:30px;background:#fff;border:1px solid #ebe7dd;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,0.12);overflow:hidden;z-index:5;display:none;margin-top:4px}
+.demo-ac .a-opt{padding:9px 14px;font-size:14px;cursor:pointer}.demo-ac .a-opt:hover{background:#f7faf5}.demo-ac .a-opt b{color:#7d8b6e}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端效果 · 表单 / 输入</div>
+        <h1 class="detail-title">自动补全</h1>
+        <div class="detail-en">autocomplete</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div class="demo-ac" id="ac"><label>城市搜索（输入"北"或"上"试试）</label><input class="a-inp" id="ac-inp" placeholder="输入城市名"><div class="a-list" id="ac-list"></div></div>
+<script>(function(){var cities=['北京市','北海市','北戴河','上海市','上饶','深圳','广州','杭州','南京','成都','武汉','西安'];var inp=document.getElementById('ac-inp'),list=document.getElementById('ac-list');inp.addEventListener('input',function(){var v=inp.value.trim();if(!v){list.style.display='none';return;}var m=cities.filter(function(c){return c.indexOf(v)===0;});if(!m.length){list.style.display='none';return;}list.style.display='block';list.innerHTML=m.map(function(c){return '<div class="a-opt">'+c.replace(v,'<b>'+v+'</b>')+'</div>';}).join('');});list.addEventListener('click',function(e){var t=e.target.closest('.a-opt');if(!t)return;inp.value=t.textContent;list.style.display='none';});document.addEventListener('click',function(e){if(!document.getElementById('ac').contains(e.target))list.style.display='none';});})();</script></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>在一个输入框里打字，随着你敲的字符，下方实时列出可能的候选项，点一下就自动填进去。像搜索引擎的搜索框联想。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>搜索框输入'北'就弹出'北京/北方...'联想词。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>下拉选择器（select）</b>：只能从固定列表里挑，不能自己打字。自动补全是边打字边筛，列表跟着输入变。</li>
+          <li><b>占位提示（placeholder）</b>：输入框里灰字"请输入"，静态的示范。自动补全是动态的，根据你输入的内容联想。</li>
+          <li><b>自动填充（autofill）</b>：浏览器记住的表单（地址、密码）一键填入。自动补全是根据当前输入实时给候选，对象不同。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-autocomplete">复制</button>
+          <div id="prompt-autocomplete">做一个自动补全输入框</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 自动补全 / autocomplete。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

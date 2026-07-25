@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>确认框 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-cd{position:relative;height:260px;background:#f4f1ea;border-radius:4px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.demo-cd .cd-page{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9a9389;font-size:13px}
+.demo-cd .cd-overlay{position:absolute;inset:0;background:rgba(58,54,49,0.4);opacity:0;transition:opacity .25s}
+.demo-cd .cd-box{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(0.85);background:#fff;border-radius:10px;padding:22px;width:260px;opacity:0;transition:all .25s cubic-bezier(.2,.8,.2,1);box-shadow:0 12px 32px rgba(0,0,0,0.15)}
+.demo-cd.show .cd-overlay,.demo-cd.show .cd-box{opacity:1}.demo-cd.show .cd-box{transform:translate(-50%,-50%) scale(1)}
+.demo-cd .cd-warn{width:36px;height:36px;border-radius:50%;background:#fef0e6;display:flex;align-items:center;justify-content:center;color:#b85c4a;font-size:20px;margin:0 auto 12px}
+.demo-cd h4{margin:0 0 6px;text-align:center;font-size:16px;color:#3a3631}.demo-cd p{margin:0 0 16px;text-align:center;font-size:13px;color:#9a9389}
+.demo-cd .cd-act{display:flex;gap:8px}.demo-cd .cd-c{flex:1;padding:8px;border:1px solid #ebe7dd;background:#fff;border-radius:6px;font-size:13px;cursor:pointer;color:#6b645b}
+.demo-cd .cd-d{flex:1;padding:8px;background:#b85c4a;color:#fff;border:none;border-radius:6px;font-size:13px;cursor:pointer}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端效果 · 反馈 / 提示</div>
+        <h1 class="detail-title">确认框</h1>
+        <div class="detail-en">confirm dialog</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-cd" id="cd1"><div class="cd-page">底层页面</div><div class="cd-overlay"></div><div class="cd-box"><div class="cd-warn">!</div><h4>确认删除？</h4><p>删除后无法恢复</p><div class="cd-act"><button class="cd-c" onclick="document.getElementById('cd1').classList.remove('show')">取消</button><button class="cd-d" onclick="document.getElementById('cd1').classList.remove('show')">删除</button></div></div></div>
+<script>setTimeout(function(){document.getElementById('cd1').classList.add('show');},800);</script>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>用户要做某个不可逆或重要的操作（删除、退出、提交）前，弹出来挡住，问他一句"确定吗"，配"取消/确定"两个按钮。逼用户停一下、想清楚再决定，防止误操作。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>'确定要删除吗？'带确定/取消的拦截框，防误操作。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>模态框（modal）</b>：通用容器，里面可以是表单、详情、设置等任何东西。确认框是模态框的一个特例——专门问"要不要"，只有文字和两个按钮，结构固定。</li>
+          <li><b>Toast 轻提示</b>：只通知、不需要你做选择，自己会消失。确认框必须你点一下才能关、才能继续。一轻一重。</li>
+          <li><b>系统原生 confirm()</b>：浏览器自带的丑丑的弹窗（带"此网页显示"字样）。现在都用自定义的确认框替代它，长得跟页面风格统一。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-confirm-dialog">复制</button>
+          <div id="prompt-confirm-dialog">给这个删除/退出操作加一个确认框</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 确认框 / confirm dialog。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

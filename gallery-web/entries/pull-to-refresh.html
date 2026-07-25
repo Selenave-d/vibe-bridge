@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>下拉刷新 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-pr{position:relative;height:340px;background:#fff;border-radius:4px;overflow:hidden}
+.demo-pr .pr-indicator{position:absolute;top:-44px;left:0;right:0;height:44px;background:#7d8b6e;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;z-index:3;transition:top .3s}
+.demo-pr .pr-indicator.show{top:0}
+.demo-pr .pr-list{height:100%;overflow-y:auto}
+.demo-pr .pr-item{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid #f0ede5;align-items:flex-start}
+.demo-pr .pr-av{width:40px;height:40px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;font-weight:600}
+.demo-pr .pr-body{flex:1}
+.demo-pr .pr-name{font-size:14px;color:#3a3631;font-weight:600;margin-bottom:4px}
+.demo-pr .pr-msg{font-size:13px;color:#6b645b;line-height:1.5}
+.demo-pr .pr-time{font-size:11px;color:#b0aaa0;flex-shrink:0;margin-left:8px}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端效果 · 滚动 / 列表</div>
+        <h1 class="detail-title">下拉刷新</h1>
+        <div class="detail-en">pull-to-refresh</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-pr"><div class="pr-indicator" id="pr-ind">↓ 下拉刷新</div><div class="pr-list" id="pr-list"></div></div>
+<script>(function(){
+  var data1=[['#c9a89b','小','王小明','刚提交了订单 #2841，请尽快处理','2分钟前'],['#8a9aa8','李','李设计师','新设计稿已上传，麻烦你看一下','8分钟前'],['#7d8b6e','张','张产品','下周的需求评审改到周三上午','15分钟前'],['#b08968','陈','陈运营','活动数据出来了，转化比预期高 30%','32分钟前'],['#b0c4de','赵','赵客服','客户反馈页面打不开，已排查是缓存','1小时前']];
+  var data2=[['#7d8b6e','新','系统通知','您的会员已升级为高级版','刚刚'],['#b08968','刘','刘开发','bug 已修复，请验证','#c9a89b','孙','孙财务','本月报销已审批通过','5分钟前'],['#8a9aa8','周','周编辑','您的文章已通过审核并发布','20分钟前']];
+  var list=document.getElementById('pr-list'),ind=document.getElementById('pr-ind'),batch=0;
+  function render(arr){var h='';arr.forEach(function(r){h+='<div class="pr-item"><div class="pr-av" style="background:'+r[0]+'">'+r[1]+'</div><div class="pr-body"><div class="pr-name">'+r[2]+'</div><div class="pr-msg">'+r[3]+'</div></div><div class="pr-time">'+r[4]+'</div></div>';});list.innerHTML=h;}
+  render(data1);
+  var startY=0,pulling=false;
+  list.addEventListener('touchstart',function(e){if(list.scrollTop===0){startY=e.touches[0].clientY;pulling=true;}});
+  list.addEventListener('touchmove',function(e){if(!pulling)return;var dy=e.touches[0].clientY-startY;if(dy>0&&list.scrollTop===0){ind.style.top=Math.min(dy-44,0)+'px';ind.textContent=dy>60?'↻ 松开刷新':'↓ 下拉刷新';}});
+  list.addEventListener('touchend',function(){if(!pulling)return;pulling=false;ind.style.top='';});
+  // 桌面：滚动到顶点击模拟
+  list.addEventListener('scroll',function(){if(list.scrollTop<2){ind.classList.add('show');ind.textContent='↻ 正在刷新…';setTimeout(function(){batch++;render(batch%2===1?data2:data1);list.scrollTop=0;ind.classList.remove('show');},1000);}});
+})();
+</script>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>在页面（或列表）顶部用手指往下拽，拽过一定距离松手，就自动刷新当前内容。几乎只在手机/触屏上出现。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>手机 App 顶部往下拽刷新，几乎所有移动端列表都有。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>无限滚动</b>：滑到列表底部，加载更多旧内容。下拉刷新是在顶部往下拽，刷新当前内容。一个续命、一个刷新，方向相反。</li>
+          <li><b>刷新按钮</b>：页面上有个刷新图标，点一下刷新。下拉刷新是拽页面刷新，没有按钮，更符合手机操作习惯。</li>
+          <li><b>桌面端一般没有下拉刷新</b>：这是手机/触屏的交互，电脑网页上别硬塞。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-pull-to-refresh">复制</button>
+          <div id="prompt-pull-to-refresh">给这个页面/列表加下拉刷新（仅移动端）</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 下拉刷新 / pull-to-refresh。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

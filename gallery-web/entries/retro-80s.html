@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>复古 80s · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-80s{position:relative;height:300px;border-radius:4px;overflow:hidden;background:linear-gradient(180deg,#2a1a4a 0%,#7a2a6a 30%,#ff6b8a 50%,#ffa050 62%,#ffd680 70%,#1a0a3a 70%,#0a0520 100%)}
+.demo-80s .r-sun{position:absolute;top:60px;left:50%;transform:translateX(-50%);width:130px;height:130px;border-radius:50%;background:linear-gradient(180deg,#ffeb3b 0%,#ff9933 60%,#ff6b6b 100%);box-shadow:0 0 60px rgba(255,150,80,0.7),0 0 100px rgba(255,100,100,0.4)}
+.demo-80s .r-sun::before,.demo-80s .r-sun::after,.demo-80s .r-sun .r-line{content:'';position:absolute;left:8%;right:8%;background:#1a0a3a}.demo-80s .r-sun::before{top:45%;height:3px}.demo-80s .r-sun::after{top:58%;height:5px}.demo-80s .r-sun .r-line{top:72%;height:7px;left:5%;right:5%}
+.demo-80s .r-grid{position:absolute;bottom:0;left:0;right:0;height:38%}
+.demo-80s .r-grid svg{width:100%;height:100%}
+.demo-80s .r-title{position:absolute;top:28px;left:0;right:0;text-align:center;color:#fff;font-family:'Courier New',monospace;font-size:26px;font-weight:900;letter-spacing:8px;text-shadow:0 0 8px #ff00ff,0 0 16px #ff00ff,0 0 24px #ff00ff,3px 3px 0 #00ffff;z-index:3}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">设计风格 · 整体风格</div>
+        <h1 class="detail-title">复古 80s</h1>
+        <div class="detail-en">Retro 80s</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-80s"><h4 class="r-title">RETRO</h4><div class="r-sun"><div class="r-line"></div></div><div class="r-grid"><svg viewBox="0 0 400 115" preserveAspectRatio="none"><g stroke="#ff00ff" stroke-width="1" opacity="0.7" fill="none"><path d="M0 115 L200 30 M400 115 L200 30 M50 115 L200 30 M150 115 L200 30 M250 115 L200 30 M350 115 L200 30"/></g><g stroke="#00ffff" stroke-width="1" opacity="0.6" fill="none"><path d="M0 50 L400 50 M0 70 L400 70 M0 90 L400 90 M0 110 L400 110"/></g></svg></div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>复古 80s 是<b>1980 年代美学</b>——粉紫橙的日落渐变、霓虹网格地平线、镀铬金属字、迈阿密风云的配色。比 Y2K 更早一代的复古未来感，蒸汽波、合成器音乐、复古向潮牌常用。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>蒸汽波音乐、复古潮牌、合成器美学——80s 日落霓虹网格。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul><li><b>vs 霓虹赛博朋克</b>：赛博更暗更硬核，80s 复古更柔和有日落和沙滩感。</li><li><b>关键元素</b>：日落渐变、网格透视、霓虹粉紫、Chrome 字体。</li></ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-retro-80s">复制</button>
+          <div id="prompt-retro-80s">做 80 年代复古风：粉紫橙日落渐变、网格地平线透视、霓虹粉标题。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 复古 80s / Retro 80s。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>标签页 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-tabs2{background:#fff;border-radius:4px;overflow:hidden}
+.demo-tabs2 .t-bar{display:flex;border-bottom:1px solid #ebe7dd}
+.demo-tabs2 .t-tab{padding:13px 22px;font-size:14px;color:#9a9389;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s}
+.demo-tabs2 .t-tab:hover{color:#6b645b}
+.demo-tabs2 .t-tab.act{color:#7d8b6e;border-bottom-color:#7d8b6e;font-weight:600}
+.demo-tabs2 .t-panel{padding:20px;color:#6b645b;font-size:13px;line-height:1.7;min-height:100px;display:none}
+.demo-tabs2 .t-panel.act{display:block;animation:tp-fade .3s}
+@keyframes tp-fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端效果 · 导航 / 结构</div>
+        <h1 class="detail-title">标签页</h1>
+        <div class="detail-en">tabs</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-tabs2"><div class="t-bar"><div class="t-tab act" data-p="p1">商品详情</div><div class="t-tab" data-p="p2">规格参数</div><div class="t-tab" data-p="p3">用户评价(128)</div></div>
+<div class="t-panel act" id="p1">这款产品采用优质材料，手感细腻，做工精致。适合日常使用，也是送礼的好选择。</div>
+<div class="t-panel" id="p2">材质：不锈钢 304<br/>尺寸：22cm × 14cm × 5cm<br/>重量：380g<br/>产地：日本</div>
+<div class="t-panel" id="p3">⭐⭐⭐⭐⭐ 质量很好，做工精细！—— 用户A<br/>⭐⭐⭐⭐ 性价比不错，推荐购买。—— 用户B</div></div>
+<script>(function(){var tabs=document.querySelectorAll('.demo-tabs2 .t-tab');tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.classList.remove('act')});document.querySelectorAll('.demo-tabs2 .t-panel').forEach(function(p){p.classList.remove('act')});t.classList.add('act');document.getElementById(t.dataset.p).classList.add('act');});});})();</script>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>顶部并排几个标签头，点其中一个，下方内容区就换成它对应的内容。把好几屏内容塞在同一个位置，按需切换显示。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>网页顶部'首页/商品/评价'几个标签，点哪个显示哪块。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>手风琴（accordion）</b>：也是切换内容，但是垂直堆叠、点击展开/折叠，一次能展开多个。标签页是水平的，一次只显示一个标签的内容。</li>
+          <li><b>底部导航 / 顶部主导航</b>：切换的是整个页面/路由。标签页切的是同一页面内的内容区块，不跳页。</li>
+          <li><b>轮播（carousel）</b>：自动或左右滑动切换，标签页是用户主动点哪个看哪个，不自动滚。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-tabs">复制</button>
+          <div id="prompt-tabs">做一组标签页</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 标签页 / tabs。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>SQL · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.be-card{width:100%;background:#f7faf6;padding:36px;border-radius:4px}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">后端术语 · 数据存储</div>
+        <h1 class="detail-title">SQL</h1>
+        <div class="detail-en">SQL</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="be-card"><div style="background:#3a3631;border-radius:6px;padding:16px;text-align:left;font-family:monospace;font-size:13px;line-height:1.9"><span style="color:#7d8b6e">SELECT</span> name, email <span style="color:#7d8b6e">FROM</span> users<br/><span style="color:#7d8b6e">WHERE</span> age <span style="color:#b08968">&gt;</span> 18<br/><span style="color:#7d8b6e">ORDER BY</span> created_at <span style="color:#7d8b6e">DESC</span>;<br/><span style="color:#9a9389;font-size:11px">-- 查 18 岁以上的用户，按注册时间倒序</span></div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>SQL 是<b>跟数据库"说话"用的语言</b>，告诉它存什么、拿什么。AI 贴 SQL 给你看，是在告诉你"我是这样查数据的"。看不懂没关系，直接问它"这条查的是什么"。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>AI 贴 SQL 给你看，那是在说'我是这样查数据的'。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul><li><b>SQL ≠ 编程语言</b>：SQL 只用来操作数据库数据，写不了完整程序。</li><li><b>SQL ≠ 数据库</b>：SQL 是"语言"，数据库（如 MySQL）是"理解这门语言的系统"。</li></ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-sql">复制</button>
+          <div id="prompt-sql">这段 SQL 是什么意思？查的是哪张表的什么数据，要不要紧？</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 SQL。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

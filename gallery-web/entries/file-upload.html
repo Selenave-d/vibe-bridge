@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>文件上传 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-fu{background:#fff;padding:30px;border-radius:4px;max-width:360px;margin:0 auto}
+.demo-fu label{font-size:12px;color:#6b645b;display:block;margin-bottom:8px}
+.demo-fu .f-zone{border:2px dashed #c9a89b;border-radius:8px;padding:32px;text-align:center;color:#9a9389;cursor:pointer;transition:all .2s}.demo-fu .f-zone:hover{border-color:#7d8b6e;background:#f9fbf8;color:#7d8b6e}
+.demo-fu .f-icon{font-size:30px;margin-bottom:8px}.demo-fu .f-t{font-size:14px;margin-bottom:4px}.demo-fu .f-s{font-size:12px}
+.demo-fu .f-list{margin-top:12px}.demo-fu .f-item{display:flex;align-items:center;gap:10px;padding:10px;background:#fafaf6;border-radius:6px;margin-bottom:6px;font-size:13px}.demo-fu .f-name{flex:1;color:#3a3631}.demo-fu .f-bar{width:60px;height:4px;background:#ebe7dd;border-radius:2px;overflow:hidden}.demo-fu .f-bar div{height:100%;background:#7d8b6e;width:0;transition:width .3s}.demo-fu .f-ok{color:#7d8b6e}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端效果 · 表单 / 输入</div>
+        <h1 class="detail-title">文件上传</h1>
+        <div class="detail-en">file upload</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div class="demo-fu"><label>上传文件（点击模拟上传）</label><div class="f-zone" id="fz"><div class="f-icon">⬆</div><div class="f-t">点击或拖拽文件到这里</div><div class="f-s">支持 jpg/png/pdf，最大 10MB</div></div><div class="f-list" id="fl"></div></div>
+<script>(function(){var z=document.getElementById('fz'),list=document.getElementById('fl'),n=0;var files=['设计稿_v2.fig','产品文档.pdf','截图.png'];z.addEventListener('click',function(){var name=files[n%3];n++;var item=document.createElement('div');item.className='f-item';item.innerHTML='<span class="f-name">'+name+'</span><div class="f-bar"><div></div></div><span class="f-ok"></span>';list.appendChild(item);var bar=item.querySelector('.f-bar div'),ok=item.querySelector('.f-ok'),p=0;var t=setInterval(function(){p+=Math.random()*30;if(p>=100){p=100;clearInterval(t);ok.textContent='✓';}bar.style.width=p+'%';},200);});})();</script></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>一块用来提交文件的区域，通常是虚线框配一个上传箭头。可以点进去选文件，也可以直接把文件拖进来。常用于传头像、传文档、交材料。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>上传头像/附件那个'点击或拖拽文件到这里'的区域。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>普通按钮触发选文件</b>：就一个"上传"按钮，点开系统选文件窗口。拖拽上传区是个更大的目标区域，能直接把文件拖进去，体验更顺。</li>
+          <li><b>图片粘贴</b>：直接 Ctrl+V 把剪贴板的图粘进来，不用找文件。拖拽上传是拽本地文件进去，粘贴是粘剪贴板内容。</li>
+          <li><b>文件链接</b>：填一个网址让别人下载。文件上传是把本地文件真正传到服务器上保存，不是给个链接。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-file-upload">复制</button>
+          <div id="prompt-file-upload">做一个文件上传区域</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 文件上传 / file upload。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>状态码 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.be-card{background:#fff;padding:40px 30px;border-radius:4px;width:100%}
+.demo-sc .s-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:100%}
+.demo-sc .s-card{padding:32px 16px;border-radius:14px;text-align:center;cursor:pointer;transition:all .2s;border:2px solid transparent;background:#fafaf6}
+.demo-sc .s-card:hover{transform:translateY(-3px)}.demo-sc .s-card.sel{border-color:#3a3631}
+.demo-sc .s-light{width:64px;height:64px;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:32px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,0.1)}
+.demo-sc .s-2{background:#7d8b6e}.demo-sc .s-4{background:#b89a6b}.demo-sc .s-5{background:#b85c4a}
+.demo-sc .s-code{font-family:monospace;font-size:22px;color:#3a3631;font-weight:700;margin-bottom:4px}
+.demo-sc .s-say{font-size:14px;color:#9a9389}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">后端术语 · 接口 / 通信</div>
+        <h1 class="detail-title">状态码</h1>
+        <div class="detail-en">status code</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-sc" id="sc"><div class="s-grid"><div class="s-card sel" onclick="pick2(this,'2')"><div class="s-light s-2">✓</div><div class="s-code">2xx</div><div class="s-say">成了</div></div><div class="s-card" onclick="pick2(this,'4')"><div class="s-light s-4">?</div><div class="s-code">4xx</div><div class="s-say">你错了</div></div><div class="s-card" onclick="pick2(this,'5')"><div class="s-light s-5">!</div><div class="s-code">5xx</div><div class="s-say">后端炸</div></div></div></div>
+<script>function pick2(c,k){document.querySelectorAll('#sc .s-card').forEach(function(x){x.classList.remove('sel')});c.classList.add('sel');}</script>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>状态码是服务器<b>回你请求时带的"结果标签"</b>，一个三位数字，告诉你这次请求到底成了没、没成是谁的错。按开头数字分三类，记<b>三盏灯</b>：</p>
+        <ul>
+          <li><b>2xx（绿）= 成了</b>：最常见 <b>200</b>，请求成功，数据在响应里。</li>
+          <li><b>4xx（黄）= 你这边错了</b>：地址写错、参数不对、没权限。最常见 <b>404</b>（要的东西不存在）、<b>401</b>（没登录）、<b>403</b>（登录了但没权限）。</li>
+          <li><b>5xx（红）= 后端炸了</b>：服务器内部出错。最常见 <b>500</b>，是后端代码出 bug 或崩了，不是你的问题。</li>
+        </ul>
+        <p>看到一个码，你就能判断：问题出在你这边（前端 / 你的操作），还是后端那边。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>接口报错时那个三位数（404/500），告诉你问题出在哪边。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>404 ≠ 网断了</b>：404 是"找到了服务器，但服务器上没这个东西"。网断了是根本连不上，不会有状态码。</li>
+          <li><b>401 vs 403</b>：401 是<b>没登录</b>（不知道你是谁），403 是<b>登录了但没权限</b>（知道你是谁，但不让你碰这个）。前者重登，后者找管理员要权限。</li>
+          <li><b>500 ≠ 你的代码错了</b>：500 是后端崩了。前端再怎么改也救不了，得让后端（或 AI 看后端日志）修。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-status-code">复制</button>
+          <div id="prompt-status-code">请求 [XX 接口] 报了状态码 [404]，帮我看看问题出在前端还是后端。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫状态码（HTTP status code）。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

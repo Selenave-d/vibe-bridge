@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- CSP：纯本地，不联网，不外发数据 -->
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>vibe-bridge 图鉴 · 看一眼就知道"我要的是什么"</title>
+    <meta name="description" content="给编程小白的指认图鉴——前端效果、后端术语、通用概念，说不出来的看一眼就能指认，还能拿到给 AI 的现成话。" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="./index.html">
+          vibe-bridge<span class="brand-sub">图鉴</span>
+        </a>
+        <span style="font-size:12px;color:var(--ink-3)">看一眼，就知道"我要的是什么"</span>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <div class="hero-eyebrow">前端效果 · 后端术语 · 设计风格 · 技术栈 · 通用报错</div>
+        <h1>说不出来的，<br/>看一眼就能指认。</h1>
+        <p>
+          前端效果画样子，后端术语画机制，设计风格画气质，技术栈画能力——每一种都告诉你：它叫什么、你在哪儿见过、容易和哪个搞混，
+          还有一段能直接复制给 AI 的话。你不用懂代码，指着说"对，我要这个"就行。
+        </p>
+        <div class="search">
+          <span class="search-icon">⌕</span>
+          <input id="search-input" type="search" placeholder="搜条目，比如 刷新、API、报错…" autocomplete="off" />
+        </div>
+      </section>
+
+      <nav class="domains" id="domains" aria-label="大类"></nav>
+      <nav class="tabs" id="tabs" aria-label="分类"></nav>
+      <p class="cat-desc" id="cat-desc"></p>
+
+      <div class="grid" id="grid" aria-live="polite"></div>
+    </main>
+
+    <footer class="footer">
+      vibe-bridge · 不教编程，只翻译 · 学习永远在场，但永远不抢戏
+    </footer>
+
+    <script src="./gallery.js"></script>
+  </body>
+</html>

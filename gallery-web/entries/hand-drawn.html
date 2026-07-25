@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>手绘草图风 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-hand{background:#fdf6e3;padding:30px;border-radius:4px;font-family:"Comic Sans MS","Marker Felt",cursive;background-image:repeating-linear-gradient(transparent,transparent 27px,#e8d8a0 28px)}
+.demo-hand .h-box{border:2.5px solid #3a3631;border-radius:14px 8px 18px 6px;padding:18px;background:rgba(255,255,255,0.5);transform:rotate(-1deg);max-width:280px;margin:0 auto}
+.demo-hand .h-title{font-size:22px;color:#3a3631;margin:0 0 8px;font-weight:700}.demo-hand .h-p{font-size:13px;color:#6b645b;margin:0 0 12px;line-height:1.6}
+.demo-hand .h-btn{display:inline-block;padding:8px 18px;background:#ffd6a0;border:2.5px solid #3a3631;border-radius:14px 8px 10px 16px;font-size:13px;color:#3a3631;font-family:inherit;font-weight:600;transform:rotate(1deg)}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">设计风格 · 整体风格</div>
+        <h1 class="detail-title">手绘草图风</h1>
+        <div class="detail-en">Hand-drawn</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div class="demo-hand"><div class="h-box"><h4 class="h-title">手绘笔记 ✎</h4><p class="h-p">歪歪扭扭的线条，像在纸上画的。亲切有温度～</p><span class="h-btn">点这里 →</span></div></div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>手绘草图风是<b>模拟纸笔手画的质感</b>——线条歪歪扭扭不规整、字体像手写的、配图是涂鸦风，整体像在笔记本上画的草图。亲切、温暖、有人的痕迹，教育产品、笔记 App、个人作品集常用。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>笔记 App、教育产品、个人作品集——纸笔手画的亲切温暖感。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul><li><b>vs 像素风</b>：像素是马赛克方块，手绘是歪扭线条，两种"不规整"质感不同。</li><li><b>关键</b>：手写字体（如 Caveat）、歪扭边框、涂鸦图标、纸张纹理。</li><li><b>别过度</b>：全手绘会显乱，通常手绘元素 + 整洁排版结合。</li></ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-hand-drawn">复制</button>
+          <div id="prompt-hand-drawn">做手绘草图风：用手写字体、歪扭手绘边框和图标，像笔记本上画的。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 手绘草图风 / Hand-drawn。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

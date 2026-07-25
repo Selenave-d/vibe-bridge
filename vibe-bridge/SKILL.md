@@ -24,7 +24,12 @@ Read the user input, then route by this table. If unclear, default to the Transl
 |-----------|----------|---------------|
 | Error / term / "what does this mean" / unreadable feedback | **Translate · Read-clear** | `templates/translate-output.md` |
 | Fuzzy requirement / "I want that…" / "how do I say this so the AI gets it" | **Translate · Say-clear** | `templates/translate-output.md` |
-| "I want that feeling" / cannot name it / "is there a ready-made look" | **Gallery** | `gallery/` + `templates/gallery-entry.md` |
+| "I want that feeling" / cannot name an effect / "is there a ready-made look" | **Gallery · Appearance track** | `templates/gallery-entry.md` |
+| "what is this thing / how does it work" on a backend term or stack (API, JWT, CORS, Git…) | **Gallery · Mechanism track** | `templates/gallery-entry.md` |
+
+The Gallery runs on two tracks (see `references/layer-gallery.md`): **appearance** (front-end effects/styles — identify by *look*) and **mechanism** (backend terms/stack/errors — identify by *how it runs*). Both draw instead of lecture; both still forbid "how to implement".
+
+> **This skill ships rules, not content.** It contains no dictionary of terms and no canned entries. You already know what an API or a modal is — this skill's only job is to constrain *how* you translate or identify it (the format, the restraint, the next action). Generate every answer on the fly from the rules below plus the user's real context.
 
 ## Five Restraint Rules
 
@@ -50,13 +55,13 @@ Ask at most one focused question; do not interrogate. If the user clearly just w
 1. **Route** — read input, decide the layer by the table above.
 2. **Execute by layer**:
    - Translate layer → read `references/layer-translate.md`, follow the Read-clear or Say-clear branch, output strictly in the three-layer format of `templates/translate-output.md`.
-   - Gallery layer → read `references/layer-gallery.md`, first search `gallery/` for a match; if found use it, otherwise generate one entry on the fly by `templates/gallery-entry.md` (show only, do not write to file).
+   - Gallery layer → read `references/layer-gallery.md`, then generate a five-section entry **on the fly** by `templates/gallery-entry.md` from your own knowledge of the effect/term, tailored to the user's context. Show only; do not write to file. (A separate human-facing visual gallery exists in this repo at `gallery-web/`, but it is a website for people to browse — not a data source this skill reads at runtime.)
 3. **Restraint self-check** — before output, verify all five rules hold. Especially: did you sneak in a principle? did you use a generic answer instead of the user's context? did the next action carry a "why"? Any violation → delete and rewrite.
 
 ## Three Absolute Nevers
 
 - **Never teach proactively.** No principles, no background, no further reading—unless the user says "I want to learn".
-- **Never write "how to implement" in the gallery.** The gallery only identifies "what this is". "How to do it" is the AI's job.
+- **Never write "how to implement" in the gallery.** The gallery only identifies "what this is" (appearance track) or "how it runs" (mechanism track). "How to build it" is the AI's job. The mechanism track draws the flow but never lectures on principles or algorithms.
 - **Never leave the context.** If the user pasted an error, address that error; do not drift into a general theory.
 
 ## Files
@@ -64,9 +69,9 @@ Ask at most one focused question; do not interrogate. If the user clearly just w
 | File | Purpose | When to read |
 |------|---------|--------------|
 | `references/layer-translate.md` | Translate layer rules | Translate layer |
-| `references/layer-gallery.md` | Gallery layer rules + red lines | Gallery layer |
+| `references/layer-gallery.md` | Gallery layer rules + two-track red lines | Gallery layer |
 | `references/learning-door.md` | Learning door rules | User wants to learn |
-| `references/backend-glossary.md` | Backend term quick-reference (no visual form) | User hits backend term / error (API, DB, JWT, CORS…) |
 | `templates/translate-output.md` | Translate output format (mandatory) | Every Translate use |
-| `templates/gallery-entry.md` | Gallery entry format | Gallery + need to generate |
-| `gallery/` | Existing gallery entries | Gallery layer—search here first |
+| `templates/gallery-entry.md` | Gallery entry format | Gallery layer |
+
+This package contains **only rules + templates**. No term dictionary, no canned entries — those would violate the first principle (this skill constrains *how* you answer, it does not stockpile *what* to answer). A companion visual gallery lives outside this package at `../gallery-web/` for humans to browse; it is not read at runtime.

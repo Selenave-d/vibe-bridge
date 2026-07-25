@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>Lottie · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <script src="../vendor/lottie.min.js"></script>
+    <style>
+.demo-lottie{background:#f7faf6;border-radius:4px;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:26px 24px;box-sizing:border-box}
+.demo-lottie .l-row{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:12px}
+.demo-lottie .l-cap{color:#6b645b;font-size:13px;margin:0}
+.demo-lottie .l-ctrl{display:flex;gap:8px}
+.demo-lottie .l-btn{padding:6px 16px;background:#7d8b6e;color:#fff;border:none;border-radius:4px;cursor:pointer;font-size:13px}
+.demo-lottie .l-btn.ghost{background:#fff;color:#7d8b6e;border:1px solid #7d8b6e}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端技术栈 · 动画 / 动效</div>
+        <h1 class="detail-title">Lottie</h1>
+        <div class="detail-en">Lottie</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-lottie"><div id="lottie1" style="width:210px;height:210px"></div><div class="l-row"><p class="l-cap">Lottie 播放矢量动画（清晰、可循环、可控制）</p><div class="l-ctrl"><button id="l-play" class="l-btn">播放</button><button id="l-pause" class="l-btn ghost">暂停</button></div></div></div>
+<script>(function(){
+  if(!window.lottie)return;
+  // 内联 lottie 动画数据：核心圆脉动 + 圆环呼吸 + 小球环绕
+  var data={"v":"5.7.4","fr":30,"ip":0,"op":90,"w":240,"h":240,"nm":"demo","ddd":0,"assets":[],"layers":[{"ddd":0,"ind":1,"ty":4,"nm":"dot","sr":1,"ks":{"o":{"a":0,"k":100},"r":{"a":0,"k":0},"p":{"a":1,"k":[{"t":0,"s":[120,52,0],"i":{"x":[0.45],"y":[1]},"o":{"x":[0.55],"y":[0]}},{"t":22,"s":[188,120,0],"i":{"x":[0.45],"y":[1]},"o":{"x":[0.55],"y":[0]}},{"t":45,"s":[120,188,0],"i":{"x":[0.45],"y":[1]},"o":{"x":[0.55],"y":[0]}},{"t":67,"s":[52,120,0],"i":{"x":[0.45],"y":[1]},"o":{"x":[0.55],"y":[0]}},{"t":90,"s":[120,52,0]}]},"a":{"a":0,"k":[0,0,0]},"s":{"a":0,"k":[100,100,100]}},"ao":0,"shapes":[{"ty":"gr","it":[{"ty":"el","d":1,"s":{"a":0,"k":[26,26]},"p":{"a":0,"k":[0,0]}},{"ty":"fl","c":{"a":0,"k":[0.69,0.537,0.408,1]},"o":{"a":0,"k":100}},{"ty":"tr","p":{"a":0,"k":[0,0]},"a":{"a":0,"k":[0,0]},"s":{"a":0,"k":[100,100]},"r":{"a":0,"k":0},"o":{"a":0,"k":100}}]}],"ip":0,"op":90,"st":0,"bm":0},{"ddd":0,"ind":2,"ty":4,"nm":"ring","sr":1,"ks":{"o":{"a":0,"k":100},"r":{"a":0,"k":0},"p":{"a":0,"k":[120,120,0]},"a":{"a":0,"k":[0,0,0]},"s":{"a":1,"k":[{"t":0,"s":[100,100,100],"i":{"x":[0.45,0.45,0.45],"y":[1,1,1]},"o":{"x":[0.55,0.55,0.55],"y":[0,0,0]}},{"t":45,"s":[90,90,100],"i":{"x":[0.45,0.45,0.45],"y":[1,1,1]},"o":{"x":[0.55,0.55,0.55],"y":[0,0,0]}},{"t":90,"s":[100,100,100]}]}},"ao":0,"shapes":[{"ty":"gr","it":[{"ty":"el","d":1,"s":{"a":0,"k":[150,150]},"p":{"a":0,"k":[0,0]}},{"ty":"st","c":{"a":0,"k":[0.541,0.604,0.658,1]},"o":{"a":0,"k":100},"w":{"a":0,"k":5},"lc":2,"lj":2},{"ty":"tr","p":{"a":0,"k":[0,0]},"a":{"a":0,"k":[0,0]},"s":{"a":0,"k":[100,100]},"r":{"a":0,"k":0},"o":{"a":0,"k":100}}]}],"ip":0,"op":90,"st":0,"bm":0},{"ddd":0,"ind":3,"ty":4,"nm":"core","sr":1,"ks":{"o":{"a":0,"k":100},"r":{"a":0,"k":0},"p":{"a":0,"k":[120,120,0]},"a":{"a":0,"k":[0,0,0]},"s":{"a":1,"k":[{"t":0,"s":[100,100,100],"i":{"x":[0.45,0.45,0.45],"y":[1,1,1]},"o":{"x":[0.55,0.55,0.55],"y":[0,0,0]}},{"t":45,"s":[118,118,100],"i":{"x":[0.45,0.45,0.45],"y":[1,1,1]},"o":{"x":[0.55,0.55,0.55],"y":[0,0,0]}},{"t":90,"s":[100,100,100]}]}},"ao":0,"shapes":[{"ty":"gr","it":[{"ty":"el","d":1,"s":{"a":0,"k":[96,96]},"p":{"a":0,"k":[0,0]}},{"ty":"fl","c":{"a":0,"k":[0.49,0.545,0.431,1]},"o":{"a":0,"k":100}},{"ty":"tr","p":{"a":0,"k":[0,0]},"a":{"a":0,"k":[0,0]},"s":{"a":0,"k":[100,100]},"r":{"a":0,"k":0},"o":{"a":0,"k":100}}]}],"ip":0,"op":90,"st":0,"bm":0}]};
+  var anim=lottie.loadAnimation({container:document.getElementById('lottie1'),renderer:'svg',loop:true,autoplay:true,animationData:data});
+  document.getElementById('l-play').addEventListener('click',function(){anim.play()});
+  document.getElementById('l-pause').addEventListener('click',function(){anim.pause()});
+})();
+</script>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>Lottie 把设计师在 AE（After Effects）里做的动画<b>导成 JSON 文件</b>，网页直接播放，像放矢量视频——清晰、体积小、能循环。App 启动动画、loading 动画、点赞特效常用它。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>设计师在 AE 里做的动效，导成文件网页直接播放（像矢量视频）。</p>
+      </section>
+
+      <section class="section">
+        <h2>什么时候选它 / 容易搞混的</h2>
+        <ul><li><b>Lottie ≠ GIF</b>：GIF 是位图会糊、体积大；Lottie 是矢量，任意尺寸都清晰，文件还小。</li><li><b>Lottie ≠ GSAP</b>：GSAP 是你写代码做动画，Lottie 是播放设计师做好的动画文件。</li><li><b>需要 .json 动画文件</b>：得有设计师用 AE + Bodymovin 插件导出，或从 LottieFiles 网站下。</li></ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-lottie">复制</button>
+          <div id="prompt-lottie">用 Lottie 播放这个动画文件 [.json]，要能循环、速度可调。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 Lottie。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

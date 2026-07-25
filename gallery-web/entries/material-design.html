@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>Material Design · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-mat{background:#fafafa;padding:24px;border-radius:4px}
+.demo-mat .m-card{background:#fff;border-radius:12px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,0.12),0 1px 2px rgba(0,0,0,0.08);margin-bottom:14px}
+.demo-mat .m-h{font-size:16px;font-weight:500;color:#3a3631;margin:0 0 4px}.demo-mat .m-p{font-size:13px;color:#6b645b;margin:0 0 12px;line-height:1.5}
+.demo-mat .m-btn{padding:9px 20px;border:none;border-radius:6px;font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:0.5px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,0.12)}
+.demo-mat .m-fill{background:#7d8b6e;color:#fff}.demo-mat .m-text{background:transparent;color:#7d8b6e;box-shadow:none}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">设计风格 · 整体风格</div>
+        <h1 class="detail-title">Material Design</h1>
+        <div class="detail-en">Material Design</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div class="demo-mat"><div class="m-card"><h4 class="m-h">卡片标题</h4><p class="m-p">这是 Material 风格的卡片，有克制的阴影表示层次（像纸张叠放）。</p><button class="m-btn m-fill">操作</button> <button class="m-btn m-text">取消</button></div></div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>Material Design 是<b>谷歌的设计语言</b>——模拟"纸张 + 墨水"的物理层次：元素像一张张纸有海拔（elevation）高低，阴影表示层级，色彩克制，有明确的动效规范。安卓系统、谷歌全系产品都用它。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>安卓系统、谷歌全系产品——模拟纸张墨水的层次设计语言。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul><li><b>vs 扁平化</b>：扁平化完全去掉阴影，Material 保留克制的阴影表示层次（像纸叠纸）。</li><li><b>有规范</b>：谷歌出了一套完整设计规范（颜色、字号、动效），跟着做就行。</li><li><b>Material 3</b>：最新版叫 Material You，更个性化、颜色跟随用户。</li></ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-material-design">复制</button>
+          <div id="prompt-material-design">按 Material Design 规范做：卡片有海拔阴影、配色克制、按钮有涟漪动效。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 Material Design。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

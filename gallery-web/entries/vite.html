@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>Vite · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-vite{background:#fff;padding:20px;border-radius:4px}.demo-vite .v-cmd{background:#3a3631;color:#e8e3d8;border-radius:6px;padding:10px 14px;font-family:monospace;font-size:12px;margin-bottom:8px}.demo-vite .v-cmd .p{color:#7d8b6e}.demo-vite .v-note{font-size:11px;color:#9a9389}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端技术栈 · 框架基础</div>
+        <h1 class="detail-title">Vite</h1>
+        <div class="detail-en">Vite</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div class="demo-vite"><div class="v-cmd"><span class="p">$</span> npm create vite@latest</div><div class="v-cmd"><span class="p">$</span> npm run dev &nbsp;<span style="color:#b0aaa0"># 秒启动 ⚡</span></div><div class="v-cmd"><span class="p">$</span> npm run build <span style="color:#b0aaa0"># 打包上线</span></div><div class="v-note">改代码浏览器自动刷新</div></div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>Vite 是<b>新一代前端构建工具</b>——开发时不用打包（秒启动、改代码浏览器即刷新），打包上线也快。现在 React/Vue 新项目默认都用 Vite，取代了老的 Webpack。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>现在 React/Vue 新项目默认都用 Vite 启动和打包——快、配置少。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul><li><b>Vite ≠ 框架</b>：Vite 是构建工具（启动项目、打包），React/Vue 才是框架。你用 React + Vite。</li><li><b>vs Webpack</b>：Webpack 老牌但慢，Vite 快且配置少，是趋势。</li><li><b>vs Next.js</b>：Vite 做纯前端项目，Next.js 是带后端能力的 React 框架（用 Vite 或 Webpack 都行）。</li></ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-vite">复制</button>
+          <div id="prompt-vite">用 Vite 帮我建一个 React 项目，配好开发命令和打包命令。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 Vite。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

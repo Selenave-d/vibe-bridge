@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>拟物 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-skeu{background:radial-gradient(ellipse at top,#4a3828,#2a1d12);padding:32px;border-radius:8px;display:flex;flex-direction:column;gap:22px;align-items:center}
+.demo-skeu .sk-leather{position:relative;background:linear-gradient(145deg,#9a7a52,#6b4a2c);border-radius:8px;padding:16px 36px;color:#f0dcb8;font-family:Georgia,serif;font-size:17px;font-weight:600;letter-spacing:1px;box-shadow:inset 0 1px 1px rgba(255,220,180,0.4),inset 0 -2px 4px rgba(0,0,0,0.5),0 4px 8px rgba(0,0,0,0.6),0 8px 16px rgba(0,0,0,0.3);text-shadow:0 -1px 1px rgba(0,0,0,0.7),0 1px 0 rgba(255,220,180,0.2);cursor:pointer;border:1px solid #4a3018}
+.demo-skeu .sk-leather::before{content:'';position:absolute;inset:4px;border:1px dashed rgba(240,220,184,0.25);border-radius:5px;pointer-events:none}
+.demo-skeu .sk-leather:active{box-shadow:inset 0 2px 4px rgba(0,0,0,0.6);transform:translateY(1px)}
+.demo-skeu .sk-row{display:flex;gap:18px;align-items:center}
+.demo-skeu .sk-toggle{width:84px;height:44px;border-radius:22px;background:linear-gradient(to bottom,#5a4030,#3a2818);box-shadow:inset 0 2px 4px rgba(0,0,0,0.6),0 1px 0 rgba(255,220,180,0.1);position:relative;border:1px solid #2a1810}
+.demo-skeu .sk-knob{position:absolute;left:24px;top:3px;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#f0dcb8,#a8845c);box-shadow:0 2px 5px rgba(0,0,0,0.5),inset 0 1px 2px rgba(255,240,210,0.6),inset 0 -1px 2px rgba(0,0,0,0.3);border:1px solid #6a4828}
+.demo-skeu .sk-led{width:7px;height:7px;border-radius:50%;background:#8aff60;box-shadow:0 0 6px #8aff60,0 0 12px rgba(138,255,96,0.5);position:absolute;right:10px;top:18px}
+.demo-skeu .sk-dial{width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#d8c098,#8a6840);box-shadow:inset 0 -2px 4px rgba(0,0,0,0.4),inset 0 2px 3px rgba(255,240,210,0.4),0 3px 6px rgba(0,0,0,0.5);position:relative;border:1px solid #4a3018}
+.demo-skeu .sk-dial::after{content:'';position:absolute;top:6px;left:50%;width:2px;height:12px;background:#3a2010;transform:translateX(-50%);border-radius:1px}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">设计风格 · 整体风格</div>
+        <h1 class="detail-title">拟物</h1>
+        <div class="detail-en">skeuomorphism</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div class="demo-skeu"><button class="sk-leather">确认提交</button><div class="sk-row"><div class="sk-toggle"><div class="sk-knob"></div><div class="sk-led"></div></div><div class="sk-dial"></div></div></div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>界面元素模仿现实物体的样子——按钮像能按下去的实体按键，开关像物理拨动开关，记事本长得像真皮笔记本。靠高光、阴影、纹理、渐变把"假东西"做成"真东西"的质感。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>早期 iOS 拟真风，按钮像真皮革/真拨杆，有材质细节。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>新拟态（neumorphism）</b>：拟物的"现代化简版"。新拟态用柔和双向阴影做出凸起感，但不模仿具体现实物体（不会画成皮革、金属）。拟物是"装得像真的东西"，新拟态只是"看起来软软的凸出来"。</li>
+          <li><b>扁平化（flat design）</b>：拟物的完全对立面，零质感零立体。</li>
+          <li><b>3D / 等距视角</b>：那是真的三维建模或轴测图。拟物是在二维平面上"画出"立体错觉，本质还是 2D。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-skeuomorphism">复制</button>
+          <div id="prompt-skeuomorphism">用拟物（skeuomorphism）风格做这个按钮/控件</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 拟物 / skeuomorphism。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

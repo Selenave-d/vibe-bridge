@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>搜索框 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-sb{background:#fff;padding:30px;border-radius:4px;max-width:380px;margin:0 auto;position:relative}
+.demo-sb label{font-size:12px;color:#6b645b;display:block;margin-bottom:8px}
+.demo-sb .s-wrap{position:relative}.demo-sb .s-inp{width:100%;padding:11px 14px 11px 38px;border:1.5px solid #ebe7dd;border-radius:18px;font-size:14px;outline:none;box-sizing:border-box;transition:border-color .2s}.demo-sb .s-inp:focus{border-color:#7d8b6e}
+.demo-sb .s-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#9a9389}
+.demo-sb .s-panel{position:absolute;top:calc(100% + 6px);left:0;right:0;background:#fff;border:1px solid #ebe7dd;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,0.12);padding:6px;z-index:5;display:none}
+.demo-sb .s-h{font-size:11px;color:#b0aaa0;padding:6px 10px}.demo-sb .s-item{padding:8px 10px;font-size:13px;color:#6b645b;border-radius:4px;cursor:pointer;display:flex;justify-content:space-between}.demo-sb .s-item:hover{background:#f7faf5}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端效果 · 表单 / 输入</div>
+        <h1 class="detail-title">搜索框</h1>
+        <div class="detail-en">search box</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div class="demo-sb"><label>搜索（点击输入框看搜索历史）</label><div class="s-wrap"><span class="s-icon">⌕</span><input class="s-inp" id="sb-inp" placeholder="搜索文章、用户…"><div class="s-panel" id="sb-panel"><div class="s-h">搜索历史</div><div class="s-item">无限滚动怎么实现 <span style="color:#b0aaa0">删除</span></div><div class="s-item">React 性能优化 <span style="color:#b0aaa0">删除</span></div><div class="s-item">CSS 居中 <span style="color:#b0aaa0">删除</span></div></div></div></div>
+<script>(function(){var inp=document.getElementById('sb-inp'),panel=document.getElementById('sb-panel');inp.addEventListener('focus',function(){panel.style.display='block';});document.addEventListener('click',function(e){if(!e.target.closest('.demo-sb'))panel.style.display='none';});})();</script></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>一个带放大镜图标的输入框，用来查找内容。敲关键字后回车或点放大镜就开始搜，常配下拉的搜索建议、历史记录，帮你更快找到结果。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>网站顶部那个带放大镜图标的搜索输入框。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>普通输入框（text input）</b>：就是填资料用的空框。搜索框是专门为"查找"设计的，带放大镜图标、能回车触发、常常带联想建议。</li>
+          <li><b>过滤器（filter）</b>：用一组条件（价格区间、分类）筛掉不要的，结果是"满足条件的"。搜索框是用关键词匹配，找的是"提到这个词的"。</li>
+          <li><b>下拉选择（select）</b>：只能从固定选项里挑一个。搜索框是自由输入任意关键词去匹配。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-search-box">复制</button>
+          <div id="prompt-search-box">做一个搜索框</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 搜索框 / search box。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

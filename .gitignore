@@ -1,26 +1,22 @@
-# 编辑器 / IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
+# —— 调试 / 过程产物（构建时不依赖，可随时清）——
+# Chrome 自动化用户数据目录（_temp 里的 cdp 截图脚本会生成）
+_temp/
 
-# 系统
+# 调试用 PNG 截图（命名带 test/shot/v2/v3/v4/dump 等版本/快照标记）
+# 注意：不影响 entries/ 里正式的 SVG 缩略图（那些是内联在 json/js 里的）
+/*-test.png
+/*-shot.png
+/*-v2.png
+/*-v3.png
+/*-v4.png
+/*-now.png
+/*-final.png
+/dump/
+
+# —— 系统 / 编辑器 / 工具 ——
 .DS_Store
 Thumbs.db
-desktop.ini
-
-# 本地工具产物（ZCode 等 agent 运行时）
+.vscode/
+.idea/
 .zcode/
-.agents/
-dist/
-*.skill
-
-# 依赖（预留，当前无）
 node_modules/
-__pycache__/
-*.pyc
-
-# 打包产物
-build/
-*.log

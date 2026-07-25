@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>鉴权（auth） · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.be-card{}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">后端术语 · 鉴权 / 安全</div>
+        <h1 class="detail-title">鉴权（auth）</h1>
+        <div class="detail-en">auth</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div style="background:#f7faf6;padding:30px;border-radius:4px;text-align:center"><div style="display:inline-flex;align-items:center;gap:12px"><div style="width:50px;height:50px;border-radius:50%;background:#fff;border:2px solid #8a9aa8;display:flex;align-items:center;justify-content:center;font-size:22px;color:#8a9aa8">👤</div><div style="color:#b08968;font-size:18px">→</div><div style="background:#b08968;color:#fff;padding:10px 18px;border-radius:8px;font-size:13px;font-weight:600">你是谁？</div><div style="color:#b08968;font-size:18px">→</div><div style="background:#7d8b6e;color:#fff;padding:10px 18px;border-radius:8px;font-size:13px;font-weight:600">能访问 ✓</div></div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>鉴权（auth）是确认<b>"你是谁、你能干嘛"</b>的一整套机制，登录就是入口。AI 说"加 auth"，就是要给某些功能加"得登录才能用"。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>AI 说'加 auth'——给某些功能加'得登录才能用'。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul><li><b>鉴权（auth）≠ 登录页</b>：登录页是入口，auth 是背后那套"验证身份、记着状态、拦截没登录的人"的机制。</li><li><b>登录态会过期</b>：长时间不操作被踢回登录页，是 auth 的正常保护，不是 bug。</li></ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-auth">复制</button>
+          <div id="prompt-auth">给这些页面加登录保护，没登录的自动跳到登录页。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 鉴权（auth） / auth。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

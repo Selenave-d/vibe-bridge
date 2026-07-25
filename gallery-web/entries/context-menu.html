@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>右键菜单 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-cm{position:relative;height:300px;background:#fff;border-radius:4px;overflow:hidden}
+.demo-cm .cm-area{height:100%;display:flex;align-items:center;justify-content:center;color:#9a9389;font-size:14px;border:2px dashed #d4cdbf;margin:12px;cursor:context-menu;border-radius:8px}.demo-cm .cm-area:hover{background:#fafaf6}
+.demo-cm .cm-menu{position:absolute;background:#fff;border:1px solid #ebe7dd;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,0.15);min-width:150px;padding:6px;z-index:5;display:none;animation:cm-in .15s}@keyframes cm-in{from{opacity:0;transform:scale(0.95)}to{opacity:1;transform:scale(1)}}
+.demo-cm .cm-menu.show{display:block}.demo-cm .cm-item{padding:8px 12px;font-size:13px;color:#6b645b;border-radius:5px;cursor:pointer;display:flex;gap:8px;align-items:center}.demo-cm .cm-item:hover{background:#f7faf5;color:#7d8b6e}.demo-cm .cm-sep{height:1px;background:#f0ede5;margin:4px 0}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端效果 · 交互 / 操作</div>
+        <h1 class="detail-title">右键菜单</h1>
+        <div class="detail-en">context menu</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div class="demo-cm"><div class="cm-area" id="cm-area">👆 在这块区域点鼠标右键（或点击模拟）</div><div class="cm-menu" id="cm-menu"><div class="cm-item">⎘ 复制</div><div class="cm-item">📋 粘贴</div><div class="cm-item">✎ 编辑</div><div class="cm-item">↗ 分享</div><div class="cm-sep"></div><div class="cm-item" style="color:#b85c4a">🗑 删除</div></div></div>
+<script>(function(){var area=document.getElementById('cm-area'),menu=document.getElementById('cm-menu');function show(x,y){menu.style.left=x+'px';menu.style.top=y+'px';menu.classList.add('show');}area.addEventListener('contextmenu',function(e){e.preventDefault();show(e.offsetX+12,e.offsetY+12);});area.addEventListener('click',function(e){show(60,60);});document.addEventListener('click',function(e){if(!area.contains(e.target))menu.classList.remove('show');});})();</script></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>在某个元素上点鼠标右键（或长按），弹出一组针对"这个东西"的操作菜单，比如复制、删除、重命名。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>右键点一下弹出的'复制/粘贴/删除'菜单。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>下拉菜单（dropdown）</b>：点页面上的某个按钮/标签弹出的菜单。右键菜单是不点按钮、直接右键弹出的，跟鼠标位置走。</li>
+          <li><b>工具栏/操作栏</b>：常驻显示的一排按钮。右键菜单是"按需弹出"，平时看不见，右键才出现。</li>
+          <li><b>系统右键菜单</b>：浏览器自带的"刷新/检查/另存为"。网页右键菜单是替换掉它的自定义菜单，要主动拦截默认菜单。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-context-menu">复制</button>
+          <div id="prompt-context-menu">给这个元素加自定义右键菜单</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 右键菜单 / context menu。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

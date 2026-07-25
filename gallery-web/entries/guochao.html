@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>国潮中国风 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-gc{background:#f5e6c8;padding:30px 24px;border-radius:4px;position:relative;overflow:hidden;font-family:"Songti SC","SimSun",serif}
+.demo-gc .g-border{position:absolute;top:12px;left:12px;right:12px;bottom:12px;border:1.5px solid #c8302a;border-radius:2px;pointer-events:none}.demo-gc .g-border::before,.demo-gc .g-border::after{content:'';position:absolute;width:14px;height:14px;border:2px solid #c8302a}.demo-gc .g-border::before{top:-8px;left:-8px;border-right:none;border-bottom:none}.demo-gc .g-border::after{bottom:-8px;right:-8px;border-left:none;border-top:none}
+.demo-gc .g-inner{text-align:center;position:relative}
+.demo-gc .g-seal{display:inline-block;width:32px;height:32px;background:#c8302a;color:#f5e6c8;line-height:32px;font-size:16px;font-weight:900;margin-bottom:10px;border-radius:2px}
+.demo-gc .g-h{font-size:24px;color:#c8302a;margin:0 0 6px;letter-spacing:4px;font-weight:700}.demo-gc .g-sub{font-size:12px;color:#8a5a3a;margin:0 0 16px;letter-spacing:2px}.demo-gc .g-p{font-size:12px;color:#6b4530;line-height:1.8;margin:0;letter-spacing:1px}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">设计风格 · 整体风格</div>
+        <h1 class="detail-title">国潮中国风</h1>
+        <div class="detail-en">Chinese Style</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-gc"><div class="g-border"></div><div class="g-inner"><div class="g-seal">印</div><h4 class="g-h">国 风 雅 韵</h4><p class="g-sub">— 东方美学 —</p><p class="g-p">朱红墨黑 · 祥云回纹 · 留白意境</p></div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>国潮中国风是<b>用传统中国元素做现代设计</b>——朱红、墨黑、明黄的主色，配祥云、回纹、水墨、书法字体，把古典纹样融进现代排版。花西子、故宫文创、国货美妆品牌常用，近年中国设计崛起的标志。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>花西子、故宫文创、国货美妆——传统纹样+现代排版。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul><li><b>不是复古老气</b>：国潮是"传统元素 + 现代设计"，不是把网页做成古书。</li><li><b>关键元素</b>：朱红/墨黑/明黄配色、祥云回纹、书法字、留白意境。</li><li><b>字体重要</b>：标题常用宋体/楷体等有中国味的字体。</li></ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-guochao">复制</button>
+          <div id="prompt-guochao">做国潮中国风：朱红墨黑配色、祥云纹样、宋体标题、留白意境。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 国潮中国风 / Chinese Style。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>
