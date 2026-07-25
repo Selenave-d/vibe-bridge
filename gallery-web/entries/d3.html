@@ -7,7 +7,12 @@
       content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
     <title>D3.js · vibe-bridge 图鉴</title>
     <link rel="stylesheet" href="../style.css" />
-    <script src="../vendor/d3.min.js"></script>
+    <script src="../vendor/d3.min.js" defer></script>
+    <style>
+      .illustration-real{position:relative;min-height:200px}
+      .illustration-real::before{content:"正在加载演示…";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--ink-3, #9a9389);font-size:14px;background:var(--paper, #f4f1ea);z-index:0}
+      .illustration-real > *{position:relative;z-index:1}
+    </style>
     <style>
 .demo-d3{background:#fff;border-radius:4px}
     </style>

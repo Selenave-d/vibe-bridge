@@ -50,9 +50,15 @@ function renderDetail(e, domainName, catName) {
     illustrationBlock = `<div class="illustration illustration-real">\n        ${e.illustration}\n      </div>`;
   }
 
-  // —— 依赖库注入 head ——
+  // —— 依赖库注入 head（defer：不阻塞页面渲染，库后台加载）——
   // lib 存本地相对路径（如 ../vendor/echarts.min.js），属于 'self'，CSP 不需放开 CDN
-  const libTags = (e.lib || []).map(url => `    <script src="${url}"></script>`).join("\n");
+  // 加 defer：浏览器先渲染文字内容（这是什么/在哪见过），重型库（d3/echarts/ag-grid）后台下载，体感快一倍
+  const hasLib = (e.lib || []).length > 0;
+  const libTags = (e.lib || []).map(url => `    <script src="${url}" defer></script>`).join("\n");
+  // —— demo 区 loading 占位：库没加载完时先显示加载提示，避免空白 ——
+  const loadingStyle = hasLib
+    ? `    <style>\n      .illustration-real{position:relative;min-height:200px}\n      .illustration-real::before{content:"正在加载演示…";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--ink-3, #9a9389);font-size:14px;background:var(--paper, #f4f1ea);z-index:0}\n      .illustration-real > *{position:relative;z-index:1}\n    </style>\n`
+    : "";
   // —— 该条专属 CSS ——
   const styleTag = e.style ? `    <style>\n${e.style}\n    </style>` : "";
   // —— CSP：统一保持纯本地，不放开 CDN（库已下载到 vendor/）——
@@ -67,7 +73,7 @@ function renderDetail(e, domainName, catName) {
       content="${csp}" />
     <title>${e.zh} · vibe-bridge 图鉴</title>
     <link rel="stylesheet" href="../style.css" />
-${libTags ? libTags + "\n" : ""}${styleTag ? styleTag + "\n" : ""}  </head>
+${libTags ? libTags + "\n" : ""}${loadingStyle}${styleTag ? styleTag + "\n" : ""}  </head>
   <body>
     <header class="topbar">
       <div class="topbar-inner">
