@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>Toast 提示 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-toast-wrap { position:relative; height:280px; background:#f4f1ea; border-radius:4px; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+.demo-toast-wrap .dt-btn { padding:10px 22px; background:#7d8b6e; color:#fff; border:none; border-radius:4px; font-size:14px; cursor:pointer; }
+.demo-toast { position:absolute; bottom:24px; left:50%; transform:translateX(-50%) translateY(80px); background:#3a3631; color:#e8e3d8; padding:11px 18px; border-radius:6px; font-size:13px; display:flex; align-items:center; gap:8px; opacity:0; transition:all .35s cubic-bezier(.2,.8,.2,1); box-shadow:0 4px 12px rgba(0,0,0,0.2); white-space:nowrap; }
+.demo-toast.show { transform:translateX(-50%) translateY(0); opacity:1; }
+.demo-toast .dt-check { width:16px;height:16px;border-radius:50%;background:#7d8b6e;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px; }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端效果 · 反馈 / 提示</div>
+        <h1 class="detail-title">Toast 提示</h1>
+        <div class="detail-en">toast</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-toast-wrap">
+  <button class="dt-btn" onclick="(function(){var t=document.getElementById('dt1');t.classList.add('show');clearTimeout(window._dtt);window._dtt=setTimeout(function(){t.classList.remove('show');},2600);})()">点我触发 Toast</button>
+  <div class="demo-toast" id="dt1"><span class="dt-check">✓</span>已保存成功</div>
+</div>
+<script>setTimeout(function(){document.getElementById('dt1').classList.add('show');setTimeout(function(){document.getElementById('dt1').classList.remove('show');},2600);},800);</script>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>屏幕底部（或顶部）冒出一条小提示，告诉你"操作完成了""已保存""网络断了"，过几秒自己消失，不打断用户、不需要点。像烤面包机"叮"地弹出来一下，所以叫 toast。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>操作成功/失败的轻提示，比如'已保存''已点赞'，几秒自动消失。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>模态框（modal / dialog）</b>：弹出来挡住整个屏幕，必须点确认/取消才能继续。Toast 是轻提示，不挡操作、自己会消失，两者一重一轻。</li>
+          <li><b>确认框（confirm dialog）</b>：要用户做选择（确定/取消）。Toast 只通知、不提问，没有按钮（最多一个"关闭"或"撤销"）。</li>
+          <li><b>页面内文案/表单错误</b>：错误就显示在出错的输入框旁边，长期存在。Toast 是临时浮层，不固定在某处。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-toast">复制</button>
+          <div id="prompt-toast">给这个页面加一个 Toast 轻提示组件</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 Toast / toast。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

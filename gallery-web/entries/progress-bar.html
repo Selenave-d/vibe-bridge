@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>进度条 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-pb{background:#fff;padding:28px;border-radius:4px;display:flex;flex-direction:column;gap:18px}
+.demo-pb .pb-track{height:8px;background:#ebe7dd;border-radius:4px;overflow:hidden}
+.demo-pb .pb-fill{height:100%;background:#7d8b6e;border-radius:4px;width:0;transition:width 1.5s ease}
+.demo-pb .pb-fill.clay{background:#b08968}
+.demo-pb label{font-size:12px;color:#9a9389;display:block;margin-bottom:5px}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端效果 · 反馈 / 提示</div>
+        <h1 class="detail-title">进度条</h1>
+        <div class="detail-en">progress bar</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-pb">
+  <div><label>下载进度 67%</label><div class="pb-track"><div class="pb-fill" id="pb1"></div></div></div>
+  <div><label>上传中 35%</label><div class="pb-track"><div class="pb-fill clay" id="pb2"></div></div></div>
+</div>
+<script>setTimeout(function(){document.getElementById('pb1').style.width='67%';document.getElementById('pb2').style.width='35%';},200);</script>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>用一条横向的槽，里面填色表示"完成了多少"，常带百分比数字。用在下载、上传、安装、表单填写这种能算出具体进度的场景，让人知道还要等多久、走到哪了。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>下载/上传文件时那条从 0 走到 100% 的进度条。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>加载转圈（spinner）</b>：只能转，不知道要等多久。进度条能给出"走了多少/还剩多少"，信息量大得多，但凡能算进度都该用进度条。</li>
+          <li><b>骨架屏（skeleton）</b>：用占位块表示"内容快来了"，不报具体百分比。进度条报数字、骨架屏画形状，目的不同。</li>
+          <li><b>滚动条（scrollbar）</b>：表示"页面滚到哪了"，不是任务进度。进度条对应的是一个会推进的任务（如下载）。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-progress-bar">复制</button>
+          <div id="prompt-progress-bar">给这个上传/下载/处理任务加一个进度条</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 进度条 / progress bar。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

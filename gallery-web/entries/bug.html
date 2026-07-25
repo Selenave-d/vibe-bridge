@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>Bug · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">通用报错 · 通用 / 报错</div>
+        <h1 class="detail-title">Bug</h1>
+        <div class="detail-en">bug</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div style="display:flex;align-items:stretch;gap:28px;width:100%;max-width:860px"><div style="background:#fff;border:1px solid #f0ede5;border-radius:8px;padding:28px 24px;width:250px;box-sizing:border-box;text-align:center;display:flex;flex-direction:column;justify-content:center"><div style="width:96px;height:96px;margin:0 auto 16px;background:#8a9aa8;border-radius:50%;position:relative"><div style="position:absolute;top:26px;left:24px;width:11px;height:11px;background:#fff;border-radius:50%"></div><div style="position:absolute;top:26px;right:24px;width:11px;height:11px;background:#fff;border-radius:50%"></div><div style="position:absolute;top:12px;left:28px;width:7px;height:20px;background:#3a3631;transform:rotate(-20deg)"></div><div style="position:absolute;top:12px;right:28px;width:7px;height:20px;background:#3a3631;transform:rotate(20deg)"></div></div><div style="font-size:15px;color:#3a3631;font-weight:600">能跑，但结果不对</div><div style="font-size:13px;color:#9a9389;margin-top:6px">不报错，悄悄算错</div></div><div style="flex:1;background:#3a3631;border-radius:8px;padding:22px 26px;font-family:monospace;font-size:14px;line-height:2;color:#e8e2d5;display:flex;flex-direction:column;justify-content:center"><div style="color:#8a9aa8">// 想算总价：单价 × 数量</div><div>function total(price, count) {</div><div>&nbsp;&nbsp;return price <span style="background:#b85c4a;color:#fff;padding:1px 8px;border-radius:4px">-</span> count; <span style="color:#c9a89b">← bug：这里应该是 *</span></div><div>}</div><div style="color:#9a9389">total(10, 3) <span style="color:#c9a89b">// 期望 30，实际得到 7</span></div></div></div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>Bug 是程序里<b>导致行为不对的毛病</b>——不是崩溃报错，是"能跑但结果不对"。比如点删除删错了东西、数字算错了、按钮偶尔失灵。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>不是崩溃，是'结果不对'——能跑但有毛病。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul><li><b>bug ≠ 报错</b>：报错是程序喊"我炸了"，bug 是程序默默"做错了"——前者有提示，后者要你自己发现。</li><li><b>bug ≠ feature</b>：feature 是设计好的功能，bug 是没按设计来的意外行为。</li></ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-bug">复制</button>
+          <div id="prompt-bug">这里有个 bug：[描述错误现象，什么时候出现]，帮我重现并修复。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 Bug / bug。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

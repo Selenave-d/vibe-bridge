@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>轮播 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-carousel{position:relative;height:240px;border-radius:4px;overflow:hidden}
+.demo-carousel .c-slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-weight:600;opacity:0;transition:opacity .5s}
+.demo-carousel .c-slide.act{opacity:1}
+.demo-carousel .c1{background:linear-gradient(135deg,#c9a89b,#b08968)}.demo-carousel .c2{background:linear-gradient(135deg,#8a9aa8,#7d8b6e)}.demo-carousel .c3{background:linear-gradient(135deg,#b0c4de,#c9a89b)}
+.demo-carousel .c-arrow{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;background:rgba(0,0,0,0.3);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}
+.demo-carousel .c-arrow.l{left:10px}.demo-carousel .c-arrow.r{right:10px}
+.demo-carousel .c-dots{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:2}
+.demo-carousel .c-dots div{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.5);cursor:pointer}.demo-carousel .c-dots div.act{background:#fff}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端效果 · 导航 / 结构</div>
+        <h1 class="detail-title">轮播</h1>
+        <div class="detail-en">carousel</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-carousel"><div class="c-slide c1 act">春季新品</div><div class="c-slide c2">限时优惠</div><div class="c-slide c3">会员专享</div><div class="c-arrow l">‹</div><div class="c-arrow r">›</div><div class="c-dots"><div class="act"></div><div></div><div></div></div></div>
+<script>(function(){var s=document.querySelectorAll('.demo-carousel .c-slide'),ds=document.querySelectorAll('.demo-carousel .c-dots div'),i=0;setInterval(function(){s[i].classList.remove('act');ds[i].classList.remove('act');i=(i+1)%s.length;s[i].classList.add('act');ds[i].classList.add('act');},2500);})();</script>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>一组卡片或图片排成横排，同一时间只完整显示一张，通过左右箭头、底部圆点或自动播放来切换到下一张。用来在有限空间里轮换展示多条内容。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>电商首页那个自动左右切换的大 banner 图。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>标签页（tabs）</b>：靠点标签头主动切换，不自动滚，内容是文字区块为主。轮播常自动播放、以图片/卡片为主。</li>
+          <li><b>画廊 / 网格</b>：所有图一次性平铺出来，用户自己挑。轮播是把内容藏起来一次只露一张。</li>
+          <li><b>走马灯（marquee）</b>：内容持续横向滚动不停。轮播是一张一张切换、有停顿。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-carousel">复制</button>
+          <div id="prompt-carousel">做一个轮播</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 轮播 / carousel。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>Cookie · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">后端术语 · 鉴权 / 安全</div>
+        <h1 class="detail-title">Cookie</h1>
+        <div class="detail-en">cookie</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div style="background:#f7faf6;padding:40px;border-radius:4px"><div style="max-width:660px;margin:0 auto;background:#fff;border:1px solid #ebe7dd;border-radius:10px;overflow:hidden;box-shadow:0 6px 18px rgba(58,54,49,0.06)"><div style="display:flex;align-items:center;gap:8px;background:#fafaf6;border-bottom:1px solid #f0ede5;padding:12px 16px"><span style="width:11px;height:11px;border-radius:50%;background:#e3ddd0"></span><span style="width:11px;height:11px;border-radius:50%;background:#e3ddd0"></span><span style="width:11px;height:11px;border-radius:50%;background:#e3ddd0"></span><div style="flex:1;background:#fff;border:1px solid #ebe7dd;border-radius:12px;padding:6px 14px;font-family:monospace;font-size:13px;color:#6b645b;margin-left:6px">🔒 vibe.com</div></div><div style="display:flex;align-items:center;gap:24px;padding:28px"><div style="font-size:54px;line-height:1">🍪</div><div style="flex:1"><div style="font-size:15px;color:#3a3631;font-weight:600;margin-bottom:12px">浏览器帮你存的小纸条（cookie）</div><div style="display:flex;gap:10px;flex-wrap:wrap"><span style="font-family:monospace;font-size:13px;background:#f6ede4;color:#b08968;padding:6px 14px;border-radius:6px">name=小明</span><span style="font-family:monospace;font-size:13px;background:#eef2e8;color:#7d8b6e;padding:6px 14px;border-radius:6px">theme=dark</span><span style="font-family:monospace;font-size:13px;background:#e9eef3;color:#8a9aa8;padding:6px 14px;border-radius:6px">sid=abc123（登录凭证）</span></div><div style="font-size:13px;color:#9a9389;margin-top:12px">下次访问这个网站，浏览器自动把它们带上</div></div></div></div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>Cookie 是<b>浏览器帮你存的一小撮数据</b>，每次访问网站会自动带上。"登录状态""记住我"常常就是靠 cookie 记着的。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>'记住我''登录状态'常常就是靠 cookie 记着的。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul><li><b>cookie ≠ 缓存</b>：缓存存的是"页面/图片"加速加载，cookie 存的是"你的身份/偏好"等小数据。</li><li><b>清了 cookie 会掉登录</b>：因为登录凭证就在 cookie 里。</li></ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-cookie">复制</button>
+          <div id="prompt-cookie">登录总掉、记不住，帮我检查 cookie 有没有正确写入和带上。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 Cookie / cookie。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

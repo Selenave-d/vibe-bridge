@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>霓虹赛博朋克 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-neon{background:#0a0a1a;padding:30px 20px;border-radius:4px;text-align:center;font-family:'Courier New',monospace}
+.demo-neon .n-title{font-size:28px;font-weight:900;color:#fff;letter-spacing:4px;text-shadow:0 0 5px #0ff,0 0 10px #0ff,0 0 20px #0ff,0 0 40px #08f;margin:0 0 8px}
+.demo-neon .n-sub{font-size:13px;color:#f0f;text-shadow:0 0 5px #f0f,0 0 10px #f0f;letter-spacing:2px;margin:0 0 20px}
+.demo-neon .n-box{display:inline-block;padding:14px 24px;border:1.5px solid #0ff;border-radius:4px;color:#0ff;text-shadow:0 0 8px #0ff;box-shadow:0 0 15px rgba(0,255,255,0.4),inset 0 0 15px rgba(0,255,255,0.2);font-size:14px;letter-spacing:2px}
+.demo-neon .n-grid{position:relative;height:80px;margin-top:20px;background:linear-gradient(transparent 49%,rgba(0,255,255,0.15) 50%,transparent 51%),linear-gradient(90deg,transparent 49%,rgba(255,0,255,0.1) 50%,transparent 51%);background-size:20px 20px;perspective:100px}
+.demo-neon .n-grid::after{content:'';position:absolute;left:0;right:0;bottom:0;height:40px;background:linear-gradient(0deg,#0a0a1a,transparent);transform:rotateX(60deg);transform-origin:bottom}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">设计风格 · 整体风格</div>
+        <h1 class="detail-title">霓虹赛博朋克</h1>
+        <div class="detail-en">Neon / Cyberpunk</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-neon"><h4 class="n-title">CYBERPUNK</h4><p class="n-sub">// 2077 FUTURE</p><div class="n-box">ENTER SYSTEM</div><div class="n-grid"></div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>霓虹赛博朋克是<b>深色背景 + 荧光霓虹发光</b>的风格——黑紫底色上，青、品红、亮绿的线条和文字自带发光效果，像赛博朋克电影里的未来城市。游戏官网、科技产品发布会、夜店风 App 常用。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>游戏官网、科技产品发布会、夜店风——深色背景+荧光发光。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul><li><b>vs 暗色模式</b>：暗色模式只是"深色背景"，霓虹是"深色+发光荧光色"，更酷炫夸张。</li><li><b>可读性差</b>：荧光字看久了刺眼，正文别用，只用于标题/装饰。</li><li><b>依赖 box-shadow 发光</b>：用多层 text-shadow/box-shadow 模拟霓虹管发光。</li></ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-neon-cyberpunk">复制</button>
+          <div id="prompt-neon-cyberpunk">做赛博朋克风：深紫黑背景 + 青色和品红的霓虹发光标题，要荧光感。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 霓虹赛博朋克 / Neon / Cyberpunk。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

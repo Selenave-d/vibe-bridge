@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>扁平化 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-flat { background:#fafafa; padding:24px; border-radius:6px; font-family:-apple-system,sans-serif; }
+.demo-flat .ft-card { background:#fff; border:none; border-radius:8px; padding:20px; margin-bottom:14px; box-shadow:0 1px 3px rgba(0,0,0,0.08); }
+.demo-flat .ft-icon { width:44px;height:44px;border-radius:10px;background:#5b8def;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;float:left;margin-right:14px; }
+.demo-flat .ft-btn { display:inline-block;padding:9px 20px;border-radius:6px;background:#5b8def;color:#fff;border:none;font-size:14px;font-weight:500; }
+.demo-flat .ft-btn.ghost { background:#fff;color:#5b8def;box-shadow:inset 0 0 0 1.5px #5b8def; }
+.demo-flat h4 { margin:0;color:#1a1a1a;font-size:16px;font-weight:600; }
+.demo-flat p { margin:4px 0 0;color:#888;font-size:13px; }
+.demo-flat::after{content:"";display:block;clear:both;}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">设计风格 · 整体风格</div>
+        <h1 class="detail-title">扁平化</h1>
+        <div class="detail-en">flat design</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div class="demo-flat">
+  <div class="ft-card">
+    <div class="ft-icon">✓</div>
+    <h4>项目已完成</h4>
+    <p>所有任务都已处理完毕</p>
+    <div style="clear:both"></div>
+  </div>
+  <div style="display:flex;gap:10px">
+    <button class="ft-btn">主操作</button>
+    <button class="ft-btn ghost">次操作</button>
+  </div>
+</div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>抛弃一切阴影、渐变、纹理、质感，只用纯色块和简单几何图标来传达信息。一切都是"平"的、二维的，像剪贴画。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>iOS/Android 原生界面那种纯色块+简单图标的干净风。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>极简（minimalism）</b>：极简是"留白多、元素少"的整体气质。扁平化是"没有质感细节"的视觉手法。极简可以不扁平（比如极简的拟物按钮），扁平也可以不极简（一堆花花绿绿的色块）。</li>
+          <li><b>拟物（skeuomorphism）</b>：扁平化的反面。拟物拼命模仿真实材质做立体感，扁平化彻底扔掉这些。</li>
+          <li><b>新拟态（neumorphism）</b>：用柔和阴影让元素"从背景里凸出来"，本质上不是扁平。扁平化是绝对的"贴平"。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-flat-design">复制</button>
+          <div id="prompt-flat-design">用扁平化（flat design）风格做这个界面</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 扁平化 / flat design。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

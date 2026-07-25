@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>JWT / token · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">后端术语 · 鉴权 / 安全</div>
+        <h1 class="detail-title">JWT / token</h1>
+        <div class="detail-en">JWT / token</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div style="background:#f7faf6;padding:24px;border-radius:4px"><div style="display:flex;align-items:center;gap:10px;max-width:340px;margin:0 auto"><div style="width:44px;height:44px;border-radius:50%;background:#b08968;display:flex;align-items:center;justify-content:center;font-size:20px">🔑</div><div style="flex:1;background:#3a3631;border-radius:6px;padding:10px 14px;font-family:monospace;font-size:11px;color:#c9a89b">eyJhbGciOiJIUzI1...<span style="color:#7d8b6e">token</span></div><div style="color:#7d8b6e;font-size:16px">→</div><div style="background:#7d8b6e;color:#fff;padding:8px 12px;border-radius:6px;font-size:12px;white-space:nowrap">每次请求带上</div></div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>JWT / token 是一张<b>通行证</b>，登录后服务器发给你，之后每次请求都带上它证明"我还是我"。报"未授权 / unauthorized"，多半是没带 token 或 token 过期了。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>报'未授权'多半是没带 token 或 token 过期了。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul><li><b>token ≠ 密码</b>：密码你长期不变，token 有时效，过期要重新登录换新的。</li><li><b>token 泄露 = 账号被盗</b>：它就是你的身份凭证，别贴到公开地方。</li></ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-jwt">复制</button>
+          <div id="prompt-jwt">登录成功后发一个 token，之后前端每次请求都带上它证明身份。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 JWT / token。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

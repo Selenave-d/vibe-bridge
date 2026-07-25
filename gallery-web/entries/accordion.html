@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>手风琴 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-acc{background:#fff;border-radius:4px;overflow:hidden;border:1px solid #f0ede5}
+.demo-acc .a-item{border-bottom:1px solid #f0ede5}
+.demo-acc .a-item:last-child{border-bottom:none}
+.demo-acc .a-head{padding:13px 16px;font-size:14px;color:#3a3631;cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:#fff}
+.demo-acc .a-head:hover{background:#fafaf6}
+.demo-acc .a-arrow{color:#9a9389;transition:transform .2s}
+.demo-acc .a-item.open .a-arrow{transform:rotate(90deg)}
+.demo-acc .a-body{padding:0 16px;font-size:13px;color:#6b645b;line-height:1.7;max-height:0;overflow:hidden;transition:all .3s}
+.demo-acc .a-item.open .a-body{padding:0 16px 14px;max-height:100px}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端效果 · 导航 / 结构</div>
+        <h1 class="detail-title">手风琴</h1>
+        <div class="detail-en">accordion</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-acc" id="acc"><div class="a-item"><div class="a-head" onclick="this.parentElement.classList.toggle('open')">什么是 vibe coding？<span class="a-arrow">›</span></div><div class="a-body">用自然语言和 AI 对话来写代码，你描述要什么，AI 帮你实现。</div></div><div class="a-item"><div class="a-head" onclick="this.parentElement.classList.toggle('open')">需要会编程吗？<span class="a-arrow">›</span></div><div class="a-body">不需要懂语法，但能描述清楚需求、看懂反馈会更有帮助。</div></div><div class="a-item open"><div class="a-head" onclick="this.parentElement.classList.toggle('open')">这个图鉴是干嘛的？<span class="a-arrow">›</span></div><div class="a-body">帮你说出想要的效果、看懂报错，在你和 AI 之间架一座桥。</div></div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>一列可以折叠的面板，每个面板有个标题，点一下展开露出里面的内容，再点收起。常用来把长内容收起来、按需查看（FAQ、设置分类）。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>FAQ 问答列表，点开一个问题、其他自动收起。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>标签页 tabs</b>：水平排列，一次只显示一个标签的内容，切换时其他全隐藏。手风琴是垂直堆叠，可以同时展开多个（也可设为只展开一个）。</li>
+          <li><b>下拉选择器 select</b>：展开是选项列表，选一个就收起。手风琴展开的是内容详情，不是选项。</li>
+          <li><b>抽屉 drawer</b>：从侧边滑出、带遮罩盖住页面。手风琴是在内容流里就地展开，不浮层、不遮挡。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-accordion">复制</button>
+          <div id="prompt-accordion">做一组手风琴（可同时展开多个）</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 手风琴 / accordion。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

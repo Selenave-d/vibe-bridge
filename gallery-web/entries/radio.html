@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>单选 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-rad{background:#fff;padding:30px;border-radius:4px;max-width:320px;margin:0 auto}
+.demo-rad label{font-size:12px;color:#6b645b;display:block;margin-bottom:10px}
+.demo-rad .r-opt{display:flex;align-items:center;gap:10px;font-size:14px;color:#3a3631;cursor:pointer;padding:8px 0}
+.demo-rad .r-circle{width:18px;height:18px;border:2px solid #d4cdbf;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:border-color .15s}
+.demo-rad .r-inner{width:10px;height:10px;background:#7d8b6e;border-radius:50%;display:none}
+.demo-rad .r-opt.sel .r-circle{border-color:#7d8b6e}.demo-rad .r-opt.sel .r-inner{display:block}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端效果 · 表单 / 输入</div>
+        <h1 class="detail-title">单选</h1>
+        <div class="detail-en">radio</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div class="demo-rad"><label>性别（单选，点击切换）</label><div id="rad"></div></div>
+<script>(function(){var opts=['男','女','保密'];var c=document.getElementById('rad');var sel=0;function render(){c.innerHTML='';opts.forEach(function(o,i){var r=document.createElement('div');r.className='r-opt'+(i===sel?' sel':'');r.innerHTML='<div class="r-circle"><div class="r-inner"></div></div>'+o;r.onclick=function(){sel=i;render();};c.appendChild(r);});}render();})();</script></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>一组圆形按钮，几个里面只能选一个。选中的圆圈中间会出现一个实心点，再选别的，原来那个就自动取消——就像收音机按一个台，同一时间只响一个。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>性别'男/女'只能选一个的圆圈选项。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>复选框（checkbox）</b>：方框打勾，可以同时选好几个。单选是圆形、只能选一个，选新的就把旧的顶掉，是"多选一"。</li>
+          <li><b>下拉选择（select）</b>：也是多选一，但选项收起来藏在框里，点开才看到列表。单选把所有选项直接铺开，一眼能看完，适合选项少（2~5 个）的情况。</li>
+          <li><b>开关（switch）</b>：只管"一个功能开还是关"二选一。单选管"几个选项里挑哪个"，选项可以是多个且含义各不同。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-radio">复制</button>
+          <div id="prompt-radio">做一组单选按钮（radio）</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 单选 / radio button。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

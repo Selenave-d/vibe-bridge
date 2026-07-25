@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>日期选择器 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-dp{background:#fff;padding:30px;border-radius:4px;max-width:340px;margin:0 auto}
+.demo-dp label{font-size:12px;color:#6b645b;display:block;margin-bottom:8px}
+.demo-dp .d-cal{background:#fff;border:1px solid #ebe7dd;border-radius:8px;padding:14px;box-sizing:border-box}
+.demo-dp .d-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:14px;color:#3a3631;font-weight:600}
+.demo-dp .d-nav{width:28px;height:28px;border:none;background:#fafaf6;border-radius:6px;cursor:pointer;color:#6b645b;font-size:14px}.demo-dp .d-nav:hover{background:#ebe7dd}
+.demo-dp .d-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.demo-dp .d-wk{font-size:11px;color:#b0aaa0;padding:6px 0;font-weight:600}
+.demo-dp .d-d{padding:7px 0;font-size:13px;color:#6b645b;border-radius:6px;cursor:pointer;transition:all .12s}.demo-dp .d-d:hover{background:#f0ede5}.demo-dp .d-d.sel{background:#7d8b6e;color:#fff;font-weight:600}.demo-dp .d-d.today{color:#7d8b6e;font-weight:600}.demo-dp .d-d.mute{color:#e0dad0}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端效果 · 表单 / 输入</div>
+        <h1 class="detail-title">日期选择器</h1>
+        <div class="detail-en">date picker</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div class="demo-dp"><label>选择日期（点击日期切换，‹ › 切月份）</label><div class="d-cal"><div class="d-head"><button class="d-nav" id="dp-prev">‹</button><span id="dp-title"></span><button class="d-nav" id="dp-next">›</button></div><div class="d-grid" id="dp-grid"></div></div><div style="text-align:center;margin-top:12px;font-size:13px;color:#7d8b6e" id="dp-pick"></div></div>
+<script>(function(){
+var y=2026,m=6,sel=null;var names=['一月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'];
+var grid=document.getElementById('dp-grid'),title=document.getElementById('dp-title'),pick=document.getElementById('dp-pick');
+function render(){
+  title.textContent=y+'年'+names[m];
+  var html='<div class="d-wk">日</div><div class="d-wk">一</div><div class="d-wk">二</div><div class="d-wk">三</div><div class="d-wk">四</div><div class="d-wk">五</div><div class="d-wk">六</div>';
+  var first=new Date(y,m,1).getDay();var days=new Date(y,m+1,0).getDate();var prevDays=new Date(y,m,0).getDate();
+  for(var i=0;i<first;i++){html+='<div class="d-d mute">'+(prevDays-first+i+1)+'</div>';}
+  for(var d=1;d<=days;d++){var isSel=sel&&sel.y===y&&sel.m===m&&sel.d===d;html+='<div class="d-d'+(isSel?' sel':'')+'" data-d="'+d+'">'+d+'</div>';}
+  var total=first+days;var left=(7-total%7)%7;for(var j=1;j<=left;j++){html+='<div class="d-d mute">'+j+'</div>';}
+  grid.innerHTML=html;
+  if(sel&&sel.y===y&&sel.m===m)pick.textContent='已选：'+y+'年'+(m+1)+'月'+sel.d+'日';
+}
+grid.addEventListener('click',function(e){var t=e.target.closest('.d-d');if(!t||t.classList.contains('mute')||!t.dataset.d)return;sel={y:y,m:m,d:+t.dataset.d};render();});
+document.getElementById('dp-prev').onclick=function(){m--;if(m<0){m=11;y--;}render();};
+document.getElementById('dp-next').onclick=function(){m++;if(m>11){m=0;y++;}render();};
+render();
+})();
+</script></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>点一个输入框，弹出一个小日历，在上面点某一天，选中的日期就填进框里。省得用户手敲日期、还容易写错格式。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>订机票时点一下弹出日历、直接选某天。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>普通文本输入框</b>：直接打字"2026/7/24"，格式容易乱（有人写 7-24 有人写 0724）。日期选择器是点选，格式统一不会错。</li>
+          <li><b>日期范围选择器</b>：选"从哪天到哪天"两个日期，带高亮区间。普通日期选择器只选一个日子。</li>
+          <li><b>下拉选年月日</b>：三个下拉框分别选年、月、日。日期选择器是可视化日历，翻月点天，更直观。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-date-picker">复制</button>
+          <div id="prompt-date-picker">做一个日期选择器</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 日期选择器 / date picker。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>加载转圈 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-ls{background:#fff;padding:30px;border-radius:4px;display:flex;gap:24px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+.demo-ls .ls-item{text-align:center}.demo-ls .ls-label{font-size:11px;color:#9a9389;margin-top:8px}
+.demo-ls .spin{width:40px;height:40px;border-radius:50%;margin:0 auto}
+.demo-ls .s1{border:4px solid #ebe7dd;border-top-color:#7d8b6e;animation:ls-spin .9s linear infinite}
+.demo-ls .s2{border:4px solid #ebe7dd;border-top-color:#b08968;border-right-color:#b08968;animation:ls-spin .7s linear infinite}
+.demo-ls .dots{display:flex;gap:5px;justify-content:center;height:40px;align-items:center}.demo-ls .dots div{width:10px;height:10px;border-radius:50%;background:#8a9aa8;animation:ls-bounce 1.2s infinite}.demo-ls .dots div:nth-child(2){animation-delay:.2s}.demo-ls .dots div:nth-child(3){animation-delay:.4s}
+@keyframes ls-spin{to{transform:rotate(360deg)}}@keyframes ls-bounce{0%,80%,100%{transform:scale(0.5);opacity:0.4}40%{transform:scale(1);opacity:1}}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端效果 · 反馈 / 提示</div>
+        <h1 class="detail-title">加载转圈</h1>
+        <div class="detail-en">loading spinner</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-ls"><div class="ls-item"><div class="spin s1"></div><div class="ls-label">单色环</div></div><div class="ls-item"><div class="spin s2"></div><div class="ls-label">双色环</div></div><div class="ls-item"><div class="dots"><div></div><div></div><div></div></div><div class="ls-label">跳动点</div></div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>页面或按钮在加载时，显示一个不停转的圆圈（或几根线、几个点在动），告诉用户"正在处理，请等一下"。最简单、最常见的加载反馈。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>点登录后那个转圈圈，告诉你'正在处理，稍等'。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>骨架屏（skeleton）</b>：画出未来内容的灰色形状。转圈只表达"等一下"，骨架屏还顺便告诉你"等完长这样"。空白多时骨架屏更友好。</li>
+          <li><b>进度条（progress bar）</b>：能看出走了多少（有具体百分比）。转圈是"不确定要等多久"的转，没有进度信息。</li>
+          <li><b>按钮内 loading</b>：点提交后按钮自己变成转圈，禁用点击。是转圈的一种用法，不是另一种东西。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-loading-spinner">复制</button>
+          <div id="prompt-loading-spinner">给这个加载场景加一个 loading 转圈</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 加载转圈 / loading spinner。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>粗野主义 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-brut{background:#fff200;padding:24px;font-family:'Courier New',monospace;position:relative;overflow:hidden}
+.demo-brut .b-block1{background:#000;color:#fff200;padding:14px 18px;font-size:22px;font-weight:900;display:inline-block;transform:rotate(-2deg);letter-spacing:-1px}
+.demo-brut .b-block2{background:#ff3c00;color:#000;padding:8px 14px;font-size:13px;font-weight:900;border:3px solid #000;display:inline-block;margin-top:10px;margin-left:30px;transform:rotate(1deg)}
+.demo-brut .b-rule{height:4px;background:#000;margin:16px 0}
+.demo-brut .b-text{font-size:11px;line-height:1.5;font-weight:bold;color:#000;max-width:240px}
+.demo-brut .b-mark{position:absolute;top:10px;right:14px;font-size:40px;font-weight:900;color:#000;opacity:0.15}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">设计风格 · 整体风格</div>
+        <h1 class="detail-title">粗野主义</h1>
+        <div class="detail-en">brutalism</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div class="demo-brut">
+  <div class="b-mark">×</div>
+  <div class="b-block1">NO RULES.</div>
+  <div><div class="b-block2">BREAK THE GRID</div></div>
+  <div class="b-rule"></div>
+  <div class="b-text">粗野主义故意打破常规：刺眼的对比、错位的排版、原始的字体。它不讨好，它声明。</div>
+</div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>故意"丑"、故意粗粝、故意打破一切排版规矩的设计风格。粗黑边框、撞色色块、不规整的错位、露骨的系统默认字体、裸露的结构。像 90 年代初的网页，又像街头传单——追求的是"反精致"的原始冲击力。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>独立设计/艺术网站那种故意粗粝、高对比、打破常规的冲击感。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>复古 / 怀旧（retro）</b>：复古是模仿某个年代的美学（像素风、80 年代霓虹），有审美追求。粗野主义是主动"反美学"，丑得有态度。复古怀旧，粗野挑衅。</li>
+          <li><b>做坏了 / 烂设计</b>：粗野主义是"精心地做丑"，每一个错位、撞色都服务于一种态度和品牌个性。烂设计是"真不会做"。前者看得出意图，后者只剩混乱。</li>
+          <li><b>极简（minimalism）</b>：恰恰相反。极简是精心做减法追求精致，粗野主义是故意加粗粝追求反精致。一个克制一个放肆。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-brutalism">复制</button>
+          <div id="prompt-brutalism">用粗野主义（brutalism）风格做这个页面</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 粗野主义 / brutalism。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

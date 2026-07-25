@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>shadcn/ui · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-shad{background:#fff;border:1px solid #f0ede5;padding:30px 40px;border-radius:10px;display:flex;gap:24px;justify-content:center;flex-wrap:wrap}.demo-shad button{padding:14px 30px;border-radius:8px;font-size:15px;font-weight:500;cursor:pointer;border:1px solid #ebe7dd;transition:all .15s}.demo-shad .s-pri{background:#3a3631;color:#fff;border-color:#3a3631}.demo-shad .s-pri:hover{background:#524740}.demo-shad .s-gh{background:#fff;color:#3a3631}.demo-shad .s-gh:hover{background:#fafaf6}.demo-shad .s-out{background:#fff;color:#3a3631;border-color:#8a9aa8}.demo-shad .s-out:hover{background:#f2f5f8}.demo-shad .s-d{background:#fff;color:#b85c4a;border-color:#f0d8d2}.demo-shad .s-d:hover{background:#fef7f5}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端技术栈 · UI 组件库</div>
+        <h1 class="detail-title">shadcn/ui</h1>
+        <div class="detail-en">shadcn/ui</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div style="text-align:center"><div class="demo-shad"><button class="s-pri">主要按钮</button><button class="s-gh">次要</button><button class="s-out">描边</button><button class="s-d">危险</button></div><div style="margin-top:24px;font-family:monospace;font-size:13px;color:#9a9389">&lt;Button variant="outline"&gt;描边&lt;/Button&gt; —— 换 variant 就换样式</div></div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>shadcn/ui 是个<b>"反组件库"的组件库</b>——它不让你 npm 安装，而是让你把组件代码<b>复制粘贴到自己项目里</b>。代码完全归你，想怎么改怎么改。基于 Tailwind + Radix，是这两年的新热门。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>想要现成组件又想完全自己改——拷代码进项目，代码归你。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul><li><b>vs antd</b>：antd 是装包用，改不动底层；shadcn 是拷代码到自己仓库，完全可改。</li><li><b>需要 Tailwind</b>：shadcn 基于 Tailwind，没装 Tailwind 用不了。</li><li><b>非 npm 安装</b>：用 CLI 把组件源码拷进项目，所以每个组件你都能直接改。</li></ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-shadcn">复制</button>
+          <div id="prompt-shadcn">用 shadcn/ui 加一个对话框组件，把它拷进项目，我之后要自己改样式。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 shadcn/ui。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

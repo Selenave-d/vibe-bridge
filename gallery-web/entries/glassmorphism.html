@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>玻璃拟物（毛玻璃） · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-glass{position:relative;height:280px;border-radius:4px;overflow:hidden;background:linear-gradient(135deg,#c9a89b 0%,#8a9aa8 40%,#7d8b6e 70%,#b08968 100%)}
+.demo-glass .g-blob{position:absolute;border-radius:50%}.demo-glass .b1{width:140px;height:140px;background:#e8c4a0;top:-30px;left:-20px}.demo-glass .b2{width:120px;height:120px;background:#a8d8ea;bottom:-20px;right:10px}.demo-glass .b3{width:80px;height:80px;background:#c9a89b;top:40px;right:60px}
+.demo-glass .g-card{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:240px;padding:24px;background:rgba(255,255,255,0.25);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:14px;border:1px solid rgba(255,255,255,0.4);box-shadow:0 8px 32px rgba(0,0,0,0.1)}
+.demo-glass .g-h{color:#fff;font-size:16px;font-weight:600;margin:0 0 6px;text-shadow:0 1px 4px rgba(0,0,0,0.2)}.demo-glass .g-p{color:rgba(255,255,255,0.9);font-size:12px;margin:0;text-shadow:0 1px 4px rgba(0,0,0,0.2)}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">设计风格 · 整体风格</div>
+        <h1 class="detail-title">玻璃拟物（毛玻璃）</h1>
+        <div class="detail-en">Glassmorphism</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-glass"><div class="g-blob b1"></div><div class="g-blob b2"></div><div class="g-blob b3"></div><div class="g-card"><h4 class="g-h">玻璃质感</h4><p class="g-p">半透明 + 背景模糊，透出后面的颜色</p></div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>玻璃拟物（Glassmorphism）是<b>半透明 + 背景模糊</b>的玻璃质感——元素像一块磨砂玻璃，能透出后面的内容但又模糊不清。iOS 7 之后流行，常用于浮层、导航栏、卡片。看起来通透、有层次。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>iOS 控制中心、苹果系统设置那种半透明+模糊的浮层卡片。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul><li><b>vs 毛玻璃（frosted-glass）</b>：同一个东西，叫法不同。</li><li><b>vs 新拟态</b>：新拟态是"从背景凸出/凹下"的浮雕，玻璃拟物是"半透明透出背景"，两种质感。</li><li><b>需要彩色背景</b>：背景越花越能看出模糊效果，纯白背景上不明显。</li></ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-glassmorphism">复制</button>
+          <div id="prompt-glassmorphism">给这个浮层加玻璃拟物效果：半透明背景 + 背景模糊，边框带点高光。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 玻璃拟物（毛玻璃） / Glassmorphism。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

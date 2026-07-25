@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>HTTP 方法 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-hm{width:100%;background:#fafaf6;padding:30px;border-radius:4px;box-sizing:border-box}
+.demo-hm .h-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.demo-hm .h-card{background:#fff;border:1.5px solid #ebe7dd;padding:26px 12px;border-radius:10px;cursor:pointer;transition:all .2s;text-align:center}
+.demo-hm .h-card:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(58,54,49,0.08)}
+.demo-hm .h-tag{display:inline-block;padding:4px 12px;border-radius:4px;font-family:monospace;font-size:13px;font-weight:700;color:#fff;margin-bottom:10px}
+.demo-hm .h-get .h-tag{background:#7d8b6e}.demo-hm .h-post .h-tag{background:#b08968}.demo-hm .h-put .h-tag{background:#8a9aa8}.demo-hm .h-del .h-tag{background:#b85c4a}
+.demo-hm .h-card.sel{border-color:#7d8b6e;background:#f4f8f0;box-shadow:0 8px 18px rgba(125,139,110,0.16)}
+.demo-hm .h-name{font-size:16px;color:#3a3631;font-weight:600}.demo-hm .h-desc{font-size:13px;color:#9a9389;margin-top:4px}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">后端术语 · 接口 / 通信</div>
+        <h1 class="detail-title">HTTP 方法</h1>
+        <div class="detail-en">GET / POST</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-hm" id="hm"><div class="h-grid"><div class="h-card h-get sel" onclick="pick(this)"><span class="h-tag">GET</span><div class="h-name">拿</div><div class="h-desc">取数据来看</div></div><div class="h-card h-post" onclick="pick(this)"><span class="h-tag">POST</span><div class="h-name">交</div><div class="h-desc">提交新内容</div></div><div class="h-card h-put" onclick="pick(this)"><span class="h-tag">PUT</span><div class="h-name">换</div><div class="h-desc">改已有内容</div></div><div class="h-card h-del" onclick="pick(this)"><span class="h-tag">DELETE</span><div class="h-name">扔</div><div class="h-desc">删掉数据</div></div></div></div>
+<script>function pick(c){document.querySelectorAll('#hm .h-card').forEach(function(x){x.classList.remove('sel')});c.classList.add('sel');}</script>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>HTTP 方法就是请求里带的<b>"动词"</b>，告诉服务器这次想干嘛。最常用四个，可以用<b>四个动作</b>记住：</p>
+        <ul>
+          <li><b>GET</b> = <b>拿</b>：从服务器取数据来看（打开一个列表、看一篇文章）。</li>
+          <li><b>POST</b> = <b>交</b>：把新东西交给服务器存起来（提交表单、发评论、注册）。</li>
+          <li><b>PUT</b> = <b>换</b>：把已有的一条数据整个换成新的（修改资料）。</li>
+          <li><b>DELETE</b> = <b>扔</b>：删掉一条数据。</li>
+        </ul>
+        <p>AI 说"用 POST 提交"，就是在说"用户填的东西要发上去存起来"。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>决定一个请求是'拿数据'还是'交数据'还是'删数据'。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>GET ≠ "获取页面"</b>：GET 是"获取数据"，不管那数据最后是显示成页面、还是被代码处理。</li>
+          <li><b>POST ≠ "提交按钮"</b>：按钮是前端的样子，POST 是点完按钮后<em>请求</em>用哪个动词。一个按钮背后可能是 POST，也可能是 PUT/DELETE。</li>
+          <li><b>PUT vs PATCH</b>：PUT 是"整个换掉"，PATCH 是"只改其中几处"。分不清时跟 AI 说清楚"改全部还是改一部分"，它会帮你选。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-http-methods">复制</button>
+          <div id="prompt-http-methods">[发表评论] 这个功能用哪个 HTTP 方法合适？按"看/交/改/删"的实际动作选。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 HTTP 方法（GET / POST 等）。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

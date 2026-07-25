@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>卡片式布局 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-cards{background:#f5f5f7;padding:22px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.demo-cards .c-item{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.08)}
+.demo-cards .c-img{height:60px;background:linear-gradient(135deg,#a8d8ea,#7d8b6e)}
+.demo-cards .c-img:nth-child(1){background:linear-gradient(135deg,#c9a89b,#b08968)}
+.demo-cards .c-body{padding:12px}
+.demo-cards .c-h{font-size:13px;font-weight:600;color:#1a1a1a;margin:0 0 4px}
+.demo-cards .c-p{font-size:11px;color:#888;margin:0}
+.demo-cards .c-card2 .c-img{background:linear-gradient(135deg,#8a9aa8,#b0c4de)}
+.demo-cards .c-card3 .c-img{background:linear-gradient(135deg,#c9a89b,#7d8b6e)}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">设计风格 · 整体风格</div>
+        <h1 class="detail-title">卡片式布局</h1>
+        <div class="detail-en">card layout</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div class="demo-cards">
+  <div class="c-item c-card1"><div class="c-img"></div><div class="c-body"><h4 class="c-h">旅行</h4><p class="c-p">山间的清晨</p></div></div>
+  <div class="c-item c-card2"><div class="c-img"></div><div class="c-body"><h4 class="c-h">美食</h4><p class="c-p">手冲咖啡</p></div></div>
+  <div class="c-item c-card3"><div class="c-img"></div><div class="c-body"><h4 class="c-h">设计</h4><p class="c-p">色彩研究</p></div></div>
+</div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>把内容切成一个个独立的方块（卡片），每张卡片装一条信息（一篇文章、一个商品、一个用户），再用网格排列起来。每张卡片自带边框、留白，是一个独立的"信息单元"，通常能单独点击。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>Pinterest/小红书那种内容切成一个个独立卡片整齐排列。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>列表（list）</b>：列表是一行行窄条，左右铺开，信息密度高。卡片是一块块方框，带留白和边框，视觉更"重"。商品列表 vs 商品卡片就是这个区别。</li>
+          <li><b>杂志风（editorial）</b>：杂志风是整版排布、长文阅读流。卡片式是单元化、网格堆叠。杂志风可以包含卡片，但两者不是一回事。</li>
+          <li><b>瀑布流（masonry）</b>：卡片式的一种变体——卡片高度不一，像 Pinterest 那样错落排列。普通卡片式是整齐网格，瀑布流是不规则。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-card-layout">复制</button>
+          <div id="prompt-card-layout">用卡片式布局（card layout）展示这些内容</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 卡片式布局 / card layout。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

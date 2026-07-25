@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>定时任务 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">后端术语 · 运行 / 部署</div>
+        <h1 class="detail-title">定时任务</h1>
+        <div class="detail-en">cron job</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div style="background:#f7faf6;padding:40px;border-radius:4px;display:flex;align-items:center;justify-content:center;gap:44px;flex-wrap:wrap"><div style="text-align:center"><div style="width:112px;height:112px;border-radius:50%;border:4px solid #8a9aa8;margin:0 auto;position:relative;background:#fff"><div style="position:absolute;top:50%;left:50%;width:4px;height:34px;background:#3a3631;border-radius:2px;transform-origin:bottom center;transform:translate(-50%,-100%) rotate(45deg)"></div><div style="position:absolute;top:50%;left:50%;width:4px;height:26px;background:#b08968;border-radius:2px;transform-origin:bottom center;transform:translate(-50%,-100%) rotate(180deg)"></div><div style="position:absolute;top:50%;left:50%;width:10px;height:10px;background:#3a3631;border-radius:50%;transform:translate(-50%,-50%)"></div></div><div style="margin-top:14px;font-size:14px;color:#3a3631;font-weight:600">⏰ 到点自动跑</div><div style="font-size:13px;color:#9a9389;margin-top:4px">不用人盯着</div></div><div style="background:#3a3631;border-radius:8px;padding:22px 28px;font-family:monospace;font-size:14px;line-height:2.1;color:#e8e2d5"><div><span style="color:#b0c4de">0 9 * * *</span>&nbsp;&nbsp;<span style="color:#c9a89b">每天 09:00</span> 自动备份</div><div><span style="color:#b0c4de">*/30 * * * *</span>&nbsp;&nbsp;<span style="color:#c9a89b">每 30 分钟</span> 同步数据</div><div><span style="color:#b0c4de">0 0 * * 1</span>&nbsp;&nbsp;<span style="color:#c9a89b">每周一 00:00</span> 清理日志</div></div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>定时任务（cron）是<b>到点自动跑的一段代码</b>，像闹钟。每天自动汇总、定时发提醒这类需求就靠它。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>每天自动汇总、定时发提醒这类'到点自动跑'的需求。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul><li><b>cron ≠ 手动执行</b>：你不用守着点运行，服务器到点自动触发。</li><li><b>cron 表达式难读</b>：<code>0 9 * * 1-5</code> 这种是"工作日早 9 点"，让 AI 帮你写别自己拼。</li></ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-cron">复制</button>
+          <div id="prompt-cron">每天/每小时自动跑一次 [数据汇总]，帮我用定时任务实现。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 定时任务 / cron job。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

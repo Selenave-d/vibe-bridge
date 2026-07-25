@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>缓存 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.be-card{width:100%;background:#f7faf6;padding:36px;border-radius:4px}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">后端术语 · 数据存储</div>
+        <h1 class="detail-title">缓存</h1>
+        <div class="detail-en">cache</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="be-card"><div style="display:flex;align-items:center;justify-content:center;gap:32px;flex-wrap:wrap"><div style="background:#7d8b6e;color:#fff;border-radius:10px;padding:24px 20px;width:200px;text-align:center;box-sizing:border-box"><div style="font-size:16px;font-weight:600">缓存</div><div style="font-size:30px;margin:10px 0">⚡</div><div style="font-size:13px;opacity:0.92">快 · 约 1ms 取到</div></div><div style="display:flex;flex-direction:column;gap:12px;align-items:center"><div style="font-size:13px;color:#7d8b6e;background:#eef2e8;padding:6px 16px;border-radius:14px">① 先查缓存：有 → 直接返回</div><div style="color:#b08968;font-size:20px;line-height:1">⇅</div><div style="font-size:13px;color:#b08968;background:#f6ede4;padding:6px 16px;border-radius:14px">② 没有再查数据库，并抄一份回缓存</div></div><div style="background:#8a9aa8;color:#fff;border-radius:10px;padding:24px 20px;width:200px;text-align:center;box-sizing:border-box"><div style="font-size:16px;font-weight:600">数据库</div><div style="font-size:30px;margin:10px 0">💾</div><div style="font-size:13px;opacity:0.92">慢 · 约 100ms</div></div></div><div style="text-align:center;margin-top:22px;font-size:14px;color:#6b645b">常用数据先问缓存（快），缓存没有再问数据库</div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>缓存（cache）是把常用数据<b>临时存一份在更快的地方</b>，下次直接取，不用再问数据库。你改了数据但页面没变，可能是缓存没更新。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>改了数据页面却没变——可能是缓存没更新。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul><li><b>缓存 ≠ 数据库</b>：数据库是"正式存"，缓存是"临时抄一份加速"，以数据库为准。</li><li><b>缓存"脏"了</b>：改了数据但缓存还是旧的，就会出现"改了不生效"，需要清缓存。</li></ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-cache">复制</button>
+          <div id="prompt-cache">我改了数据但页面没变，帮我看看是不是缓存的问题，怎么清或更新缓存。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 缓存 / cache。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

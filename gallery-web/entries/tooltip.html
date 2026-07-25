@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>工具提示 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-tt{background:#fff;padding:50px;border-radius:4px;display:flex;gap:20px;align-items:center;justify-content:center;flex-wrap:wrap}
+.demo-tt .t-wrap{position:relative}
+.demo-tt .t-btn{padding:9px 18px;background:#7d8b6e;color:#fff;border:none;border-radius:6px;font-size:13px;cursor:pointer}.demo-tt .t-btn:hover{background:#6b785e}
+.demo-tt .t-tip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#3a3631;color:#e8e3d8;padding:7px 12px;border-radius:5px;font-size:12px;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}.demo-tt .t-wrap:hover .t-tip{opacity:1}.demo-tt .t-tip::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:#3a3631}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端效果 · 反馈 / 提示</div>
+        <h1 class="detail-title">工具提示</h1>
+        <div class="detail-en">tooltip</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div class="demo-tt"><div class="t-wrap"><button class="t-btn">删除</button><span class="t-tip">永久删除，无法恢复</span></div><div class="t-wrap"><button class="t-btn">保存</button><span class="t-tip">⌘+S 快捷键</span></div><div class="t-wrap"><button class="t-btn">分享</button><span class="t-tip">生成分享链接</span></div><div class="t-wrap"><button class="t-btn">ⓘ</button><span class="t-tip">查看详细信息</span></div></div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>鼠标悬停（或手指长按）在某个元素上时，旁边冒出一个小气泡，简短解释这个东西是什么、怎么用。移开就消失。常用来解释图标按钮（只有图标没文字那种）、缩写、专业术语——空间不够放说明时，藏到 tooltip 里，需要时才显示。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>鼠标悬停在按钮上，弹出的小气泡解释这个按钮干嘛的。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>标题属性（title attribute）</b>：浏览器原生的、几秒后才出现的小黄框，样式丑、不可控。Tooltip 是自定义的气泡，样式和时机都能控制，体验好得多。</li>
+          <li><b>Toast 提示</b>：屏幕角落冒出的操作反馈（"已保存"），系统主动弹、自己消失。Tooltip 是悬停才出现、移开就消失，是解释说明不是反馈。</li>
+          <li><b>弹出层（popover / 弹出菜单）</b>：里面常带交互（按钮、链接），点别处才关闭。Tooltip 一般只放纯文字说明，没有可点内容，鼠标移走就没。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-tooltip">复制</button>
+          <div id="prompt-tooltip">给这些元素加 tooltip 工具提示</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 工具提示 / tooltip。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

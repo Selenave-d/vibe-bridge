@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>面包屑 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-bc{background:#fff;padding:28px;border-radius:4px}
+.demo-bc .b-path{display:flex;align-items:center;gap:8px;font-size:13px}
+.demo-bc .b-item{color:#9a9389}.demo-bc .b-item.act{color:#3a3631;font-weight:600}
+.demo-bc .b-sep{color:#d4cdbf}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端效果 · 导航 / 结构</div>
+        <h1 class="detail-title">面包屑</h1>
+        <div class="detail-en">breadcrumb</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div class="demo-bc"><div class="b-path"><span class="b-item">首页</span><span class="b-sep">›</span><span class="b-item">数码</span><span class="b-sep">›</span><span class="b-item">手机</span><span class="b-sep">›</span><span class="b-item act">iPhone 16</span></div></div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>页面顶部一串"首页 &gt; 分类 &gt; 子类 &gt; 当前页"的路径，告诉用户现在在网站的哪一层、怎么一步步回到上级。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>页面顶部'首页 > 数码 > 手机'显示你当前在哪的路径。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>顶部主导航</b>：网站的一级栏目入口（首页、产品、关于），是"去别处"。面包屑是显示"我从哪来、现在在第几层"，是回溯路径。</li>
+          <li><b>浏览器返回按钮</b>：按浏览历史后退，可能跳到别的网站。面包屑是按网站的层级结构后退，更可控。</li>
+          <li><b>标签页 tabs</b>：是平级内容切换。面包屑是体现父子层级关系，有从属结构。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-breadcrumb">复制</button>
+          <div id="prompt-breadcrumb">给这个详情页加面包屑</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 面包屑 / breadcrumb。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

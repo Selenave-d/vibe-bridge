@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>下拉菜单 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-ddm{background:#fff;padding:40px;border-radius:4px;display:flex;justify-content:center}
+.demo-ddm .d-wrap{position:relative}.demo-ddm .d-btn{padding:10px 20px;background:#7d8b6e;color:#fff;border:none;border-radius:6px;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:6px}.demo-ddm .d-btn:hover{background:#6b785e}
+.demo-ddm .d-menu{position:absolute;top:calc(100% + 6px);right:0;background:#fff;border:1px solid #ebe7dd;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,0.12);min-width:140px;padding:6px;z-index:5;display:none;animation:ddm-in .2s}@keyframes ddm-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.demo-ddm.open .d-menu{display:block}.demo-ddm .d-item{padding:8px 12px;font-size:13px;color:#6b645b;border-radius:5px;cursor:pointer;display:flex;gap:8px;align-items:center}.demo-ddm .d-item:hover{background:#f7faf5;color:#7d8b6e}.demo-ddm .d-sep{height:1px;background:#f0ede5;margin:4px 0}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端效果 · 导航 / 结构</div>
+        <h1 class="detail-title">下拉菜单</h1>
+        <div class="detail-en">dropdown menu</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div class="demo-ddm" id="ddm"><div class="d-wrap"><button class="d-btn" onclick="document.getElementById('ddm').classList.toggle('open');event.stopPropagation()">更多操作 ▾</button><div class="d-menu"><div class="d-item">✎ 编辑</div><div class="d-item">⎘ 复制链接</div><div class="d-item">↗ 分享</div><div class="d-item">📌 固定</div><div class="d-sep"></div><div class="d-item" style="color:#b85c4a">🗑 删除</div></div></div></div>
+<script>document.addEventListener('click',function(){document.getElementById('ddm').classList.remove('open');});</script></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>一个带下拉箭头的按钮，点一下，下方弹出一个垂直的选项列表，选其中一项后列表收起。把一堆选项收起来、要用时才展开，省空间。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>点'更多'按钮，下方弹出一列操作选项的菜单。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>选择框（select）</b>：表单里用来填值的原生控件，长得很像下拉菜单，但本质是"选一个值提交"。下拉菜单更偏导航/动作触发，不局限于表单取值。</li>
+          <li><b>悬浮菜单（hover menu / tooltip menu）</b>：鼠标移上去就弹出，不用点。下拉菜单要点一下才展开。</li>
+          <li><b>级联菜单 / 多级菜单</b>：选项上再悬停会横向弹出二级子菜单。下拉菜单通常只有一级。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-dropdown-menu">复制</button>
+          <div id="prompt-dropdown-menu">做一个下拉菜单</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 下拉菜单 / dropdown menu。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

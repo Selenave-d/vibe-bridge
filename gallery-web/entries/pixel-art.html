@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>像素风 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-pixel{background:#2a2a4a;padding:30px 20px;border-radius:4px;text-align:center;font-family:'Courier New',monospace;image-rendering:pixelated}
+.demo-pixel .p-title{font-size:26px;font-weight:900;color:#ffd700;letter-spacing:4px;margin:0 0 6px;text-shadow:3px 3px 0 #c8302a}.demo-pixel .p-sub{font-size:11px;color:#a8d8ea;letter-spacing:2px;margin:0 0 20px}
+.demo-pixel .p-heart{display:inline-block;position:relative;width:56px;height:50px;margin-bottom:14px}.demo-pixel .p-heart i{position:absolute;width:8px;height:8px;background:#ff4080}.demo-pixel .p-heart i:nth-child(1){left:16px;top:0}.demo-pixel .p-heart i:nth-child(2){left:32px;top:0}.demo-pixel .p-heart i:nth-child(3){left:8px;top:8px}.demo-pixel .p-heart i:nth-child(4){left:24px;top:8px}.demo-pixel .p-heart i:nth-child(5){left:40px;top:8px}.demo-pixel .p-heart i:nth-child(6){left:0;top:16px}.demo-pixel .p-heart i:nth-child(7){left:16px;top:16px}.demo-pixel .p-heart i:nth-child(8){left:32px;top:16px}.demo-pixel .p-heart i:nth-child(9){left:48px;top:16px}.demo-pixel .p-heart i:nth-child(10){left:8px;top:24px}.demo-pixel .p-heart i:nth-child(11){left:24px;top:24px}.demo-pixel .p-heart i:nth-child(12){left:40px;top:24px}.demo-pixel .p-heart i:nth-child(13){left:16px;top:32px}.demo-pixel .p-heart i:nth-child(14){left:32px;top:32px}.demo-pixel .p-heart i:nth-child(15){left:24px;top:40px}
+.demo-pixel .p-btn{display:inline-block;padding:10px 20px;background:#7d8b6e;color:#fff;border:none;font-size:13px;letter-spacing:2px;box-shadow:4px 4px 0 #3a3631;cursor:pointer;font-family:inherit}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">设计风格 · 整体风格</div>
+        <h1 class="detail-title">像素风</h1>
+        <div class="detail-en">Pixel Art</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-pixel"><h4 class="p-title">PIXEL</h4><p class="p-sub">★ PRESS START ★</p><div class="p-heart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><br><button class="p-btn">▶ PLAY</button></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>像素风是<b>复古游戏的 8-bit/16-bit 马赛克质感</b>——所有图形由一个个方块像素拼成，边缘锯齿，色彩鲜明，像红白机、GBA 时代的游戏画面。怀旧游戏、独立游戏、复古向品牌常用，自带童真和情怀。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>怀旧游戏、独立游戏、复古向品牌——8-bit 马赛克像素质感。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul><li><b>vs 复古 80s</b>：80s 是霓虹赛博，像素风是马赛克游戏，都是复古但视觉不同。</li><li><b>关键</b>：像素化图标、方格字体、鲜明色块、锯齿边缘。</li><li><b>字体</b>：用 Press Start、像素宋体等专门的像素字体。</li></ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-pixel-art">复制</button>
+          <div id="prompt-pixel-art">做像素风：图标和字体都用像素方块拼，8-bit 游戏那种马赛克怀旧感。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 像素风 / Pixel Art。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

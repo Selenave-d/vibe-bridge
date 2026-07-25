@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>极繁主义 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-max{background:repeating-linear-gradient(45deg,#ff4080,#ff4080 14px,#ffd6a0 14px,#ffd6a0 28px);padding:20px;border-radius:4px}
+.demo-max .m-inner{background:#fff;padding:20px;border:3px dashed #7d8b6e;border-radius:4px;position:relative}
+.demo-max .m-tag{position:absolute;background:#3a3631;color:#ffd6a0;padding:3px 8px;font-size:10px;font-weight:900;transform:rotate(-3deg);top:-10px;left:14px}
+.demo-max .m-h{font-size:28px;font-weight:900;color:#ff4080;margin:6px 0 4px;text-shadow:2px 2px 0 #7d8b6e,4px 4px 0 #ffd6a0;letter-spacing:1px}.demo-max .m-sub{font-size:11px;color:#8a9aa8;margin:0 0 12px;font-weight:700;letter-spacing:1px}
+.demo-max .m-row{display:flex;gap:6px;flex-wrap:wrap}.demo-max .m-chip{padding:4px 10px;font-size:10px;font-weight:900;border-radius:12px;color:#fff}.demo-max .c1{background:#ff4080;transform:rotate(-2deg)}.demo-max .c2{background:#7d8b6e;transform:rotate(1deg)}.demo-max .c3{background:#8a9aa8;transform:rotate(-1deg)}.demo-max .c4{background:#ffa050;transform:rotate(2deg)}.demo-max .c5{background:#a8d8ea;transform:rotate(-3deg);color:#3a3631}.demo-max .c6{background:#c9a89b;transform:rotate(1deg)}
+.demo-max .m-bar{height:8px;margin-top:12px;background:linear-gradient(90deg,#ff4080,#ffa050,#ffd6a0,#7d8b6e,#8a9aa8);border-radius:4px}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">设计风格 · 整体风格</div>
+        <h1 class="detail-title">极繁主义</h1>
+        <div class="detail-en">Maximalism</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div class="demo-max"><div class="m-inner"><span class="m-tag">★ MORE IS MORE ★</span><h4 class="m-h">极繁主义</h4><p class="m-sub">越多越好 · 视觉轰炸 · 色彩堆叠</p><div class="m-row"><span class="m-chip c1">密集</span><span class="m-chip c2">丰富</span><span class="m-chip c3">堆叠</span><span class="m-chip c4">纹理</span><span class="m-chip c5">撞色</span><span class="m-chip c6">满载</span></div><div class="m-bar"></div></div></div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>极繁主义（Maximalism）是<b>极简的反面</b>——信息密集、色彩丰富、元素堆叠、纹理图案铺满，"越多越好"。和极简的留白克制相反，它追求视觉轰炸和丰富感。时尚杂志、艺术展览、个性潮牌网站常用。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>时尚杂志、艺术展览、个性潮牌——信息密集色彩丰富的视觉轰炸。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul><li><b>vs 极简</b>：极简做减法，极繁做加法，两个极端。</li><li><b>不是乱</b>：好的极繁是"丰富但有秩序"，层次和色彩有讲究，不是随便堆。</li><li><b>慎用</b>：信息类、工具类网站用它会找不着重点，适合展示型。</li></ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-maximalism">复制</button>
+          <div id="prompt-maximalism">做极繁主义：色彩丰富、元素密集、图案纹理铺满，视觉要丰富轰炸。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 极繁主义 / Maximalism。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

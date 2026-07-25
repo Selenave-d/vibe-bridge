@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>新拟态 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-neu{background:#e8e6e0;padding:28px;border-radius:10px;display:flex;gap:20px;align-items:center;justify-content:center}
+.demo-neu .n-card{background:#e8e6e0;border-radius:14px;padding:18px;width:120px;box-shadow:8px 8px 16px #c5c2ba,-8px -8px 16px #fbfbf6}
+.demo-neu .n-circle{width:48px;height:48px;border-radius:50%;background:#e8e6e0;margin:0 auto 12px;box-shadow:6px 6px 12px #c5c2ba,-6px -6px 12px #fbfbf6}
+.demo-neu .n-btn{background:#e8e6e0;border:none;border-radius:10px;padding:9px 18px;color:#8a9aa8;font-size:13px;cursor:pointer;box-shadow:4px 4px 8px #c5c2ba,-4px -4px 8px #fbfbf6}
+.demo-neu .n-btn:active{box-shadow:inset 3px 3px 6px #c5c2ba,inset -3px -3px 6px #fbfbf6}
+.demo-neu .n-h{color:#8a9aa8;font-size:13px;text-align:center;margin:0 0 6px}
+.demo-neu .n-p{color:#b0aaa0;font-size:11px;text-align:center;margin:0}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">设计风格 · 整体风格</div>
+        <h1 class="detail-title">新拟态</h1>
+        <div class="detail-en">neumorphism</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div class="demo-neu">
+  <div class="n-card"><div class="n-circle"></div><h4 class="n-h">柔和凸起</h4><p class="n-p">双向阴影</p></div>
+  <button class="n-btn">按下试试</button>
+</div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>元素和背景同色，靠"一明一暗两道柔和阴影"让按钮、卡片看起来像从背景里"挤出来"或"按进去"的。视觉上特别柔和软糯，像橡皮泥捏的。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>元素从背景柔和'凸出/凹下'，像一块软橡皮浮雕。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>拟物（skeuomorphism）</b>：新拟态是它的"极简后代"。拟物模仿具体真实物体（皮革、金属、玻璃），细节多；新拟态只保留"凸起/凹陷"的柔和错觉，不模仿任何具体材质。</li>
+          <li><b>扁平化（flat design）</b>：扁平化零阴影零立体；新拟态的灵魂恰恰是那两道阴影，没了阴影它就什么都不是。</li>
+          <li><b>普通阴影卡片</b>：普通卡片是"卡片浮在背景之上"（背景和卡片不同色，卡片下方一道投影）。新拟态是"卡片和背景同色，阴影双向（一亮一暗）"。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-neumorphism">复制</button>
+          <div id="prompt-neumorphism">用新拟态（neumorphism）风格做这个界面</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 新拟态 / neumorphism。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

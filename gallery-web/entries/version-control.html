@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>版本控制（Git） · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">通用报错 · 通用 / 报错</div>
+        <h1 class="detail-title">版本控制（Git）</h1>
+        <div class="detail-en">git</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div style="padding:30px;border-radius:4px;text-align:center"><div style="display:flex;align-items:center;justify-content:center"><div style="background:#7d8b6e;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px">v1</div><div style="height:2px;width:40px;background:#8a9aa8"></div><div style="background:#7d8b6e;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px">v2</div><div style="height:2px;width:40px;background:#8a9aa8"></div><div style="background:#7d8b6e;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px">v3</div><div style="height:2px;width:40px;background:#8a9aa8"></div><div style="background:#fff;border:2px solid #8a9aa8;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#8a9aa8;font-size:13px">v4</div></div><div style="margin-top:12px;font-size:12px;color:#6b645b">每次提交 = 一个存档点，能随时回退</div></div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>版本控制（Git）是给代码<b>拍快照、能随时回到之前样子</b>的存档系统。改坏了能回滚、多人改不冲突、每次改动都有记录。AI 说"提交一下 / commit"，就是让你存个档。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>给代码拍快照、能随时回到之前样子的存档系统。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul><li><b>Git ≠ 备份</b>：备份是复制整个文件夹，Git 是记录每次"改了啥"，能精确回到任意一次改动。</li><li><b>Git ≠ GitHub</b>：Git 是工具，GitHub 是存放 Git 项目的网站（还有 Gitee、GitLab）。</li></ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-version-control">复制</button>
+          <div id="prompt-version-control">帮我提交一下当前改动，写个清楚的说明，告诉我怎么回到之前的版本。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 版本控制（Git） / git。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>圆角 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-br{background:#fff;padding:32px;border-radius:4px;display:flex;gap:20px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+.demo-br .b-item{text-align:center}.demo-br .b-label{font-size:11px;color:#9a9389;margin-top:8px;font-family:monospace}
+.demo-br .b-box{width:64px;height:64px;background:#7d8b6e}.demo-br .b1{border-radius:0}.demo-br .b2{border-radius:8px}.demo-br .b3{border-radius:16px}.demo-br .b4{border-radius:50%}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端效果 · 视觉 / 细节</div>
+        <h1 class="detail-title">圆角</h1>
+        <div class="detail-en">border radius</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div class="demo-br"><div class="b-item"><div class="b-box b1"></div><div class="b-label">0 (直角)</div></div><div class="b-item"><div class="b-box b2"></div><div class="b-label">8px</div></div><div class="b-item"><div class="b-box b3"></div><div class="b-label">16px</div></div><div class="b-item"><div class="b-box b4"></div><div class="b-label">50% (圆)</div></div></div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>把方块原本尖锐的四个直角变成圆弧角，用一个"半径（radius）"值控制圆多少。0 是纯直角，值越大越圆，大到一半就成了胶囊或圆形。最影响界面"气质"的一个属性。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>方块四角变圆润，不像直角那么硬邦邦。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>边框（border）</b>：是元素四周那条线的粗细和颜色。圆角是那条线（及填充）拐弯时的弧度，两者独立、但常一起用。</li>
+          <li><b>阴影 / 投影</b>：模拟元素抬起来的光影，跟角圆不圆没关系。圆角方块加阴影才会"浮起来"。</li>
+          <li><b>胶囊 / 药丸形（pill）</b>：是圆角的极端情况——半径大到等于高度的一半，两端变成半圆。圆形（circle）则是宽高相等且半径=一半。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-border-radius">复制</button>
+          <div id="prompt-border-radius">给这些元素设圆角</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 圆角 / border radius。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

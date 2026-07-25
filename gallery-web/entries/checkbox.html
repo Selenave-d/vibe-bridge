@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>复选框 · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+.demo-cb{background:#fff;padding:30px;border-radius:4px;max-width:320px;margin:0 auto}
+.demo-cb label{font-size:12px;color:#6b645b;display:block;margin-bottom:10px}
+.demo-cb .c-opt{display:flex;align-items:center;gap:10px;font-size:14px;color:#3a3631;cursor:pointer;padding:8px 0}
+.demo-cb .c-box{width:18px;height:18px;border:2px solid #d4cdbf;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;flex-shrink:0;transition:all .15s}
+.demo-cb .c-opt.on .c-box{background:#7d8b6e;border-color:#7d8b6e}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">前端效果 · 表单 / 输入</div>
+        <h1 class="detail-title">复选框</h1>
+        <div class="detail-en">checkbox</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div class="demo-cb"><label>兴趣爱好（可多选，点击切换）</label><div id="cb"></div></div>
+<script>(function(){var opts=['编程','阅读','运动','音乐','旅行'];var c=document.getElementById('cb');var state=[true,true,false,true,false];opts.forEach(function(o,i){var r=document.createElement('div');r.className='c-opt'+(state[i]?' on':'');r.innerHTML='<div class="c-box">'+(state[i]?'✓':'')+'</div>'+o;r.onclick=function(){state[i]=!state[i];r.className='c-opt'+(state[i]?' on':'');r.querySelector('.c-box').textContent=state[i]?'✓':'';};c.appendChild(r);});})();</script></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>一个方形小框，点一下打个勾，表示"要这个"。可以同时勾好几个，互不影响——像购物清单上想买什么就打什么勾。再点一下就取消勾。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>'记住我''同意条款'可以多选/勾选的方框。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul>
+          <li><b>单选按钮（radio）</b>：圆形、几个里只能选一个，选新的顶掉旧的。复选框是方形、能同时选好几个，各管各的勾。</li>
+          <li><b>开关（switch）</b>：拨动来切一个功能的开/关，是即时生效的"二态"。复选框常用于表单里"勾选了才提交"的选项（同意条款、订阅），更偏设置而非即时开关。</li>
+          <li><b>下拉多选（multi-select）</b>：也是能多选，但选项收起在框里。复选框是选项直接铺开，适合选项不多、要让用户一眼看完的场景。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-checkbox">复制</button>
+          <div id="prompt-checkbox">做一组复选框（checkbox）</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 复选框 / checkbox。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>

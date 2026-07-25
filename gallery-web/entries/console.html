@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>控制台（Console） · vibe-bridge 图鉴</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">vibe-bridge<span class="brand-sub">图鉴</span></a>
+        <a class="topbar-back" href="../index.html" onclick="if(history.length>1){history.back();return false}">‹ 返回图鉴</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="detail-head">
+        <div class="detail-cat">通用报错 · 通用 / 报错</div>
+        <h1 class="detail-title">控制台（Console）</h1>
+        <div class="detail-en">console</div>
+      </div>
+
+      <div class="illustration illustration-real">
+        <div class="demo-wrap-center"><div style="background:#3a3631;border-radius:8px;overflow:hidden;width:72%;max-width:680px;margin:0 auto;box-shadow:0 8px 24px rgba(58,54,49,0.22)"><div style="background:#6b645b;padding:10px 14px;display:flex;gap:7px;align-items:center"><div style="width:11px;height:11px;border-radius:50%;background:#c97b66"></div><div style="width:11px;height:11px;border-radius:50%;background:#c9b48a"></div><div style="width:11px;height:11px;border-radius:50%;background:#a8b89a"></div><div style="color:#e8e2d6;font-size:12px;margin-left:8px">Console</div></div><div style="padding:16px 20px;font-family:monospace;font-size:14px;line-height:2"><div style="color:#a8b89a">&gt; console.log('页面加载完成')</div><div style="color:#e8e2d6">&nbsp;&nbsp;页面加载完成</div><div style="color:#b0c4de">&gt; fetch('/api/user')</div><div style="color:#c9a89b">&nbsp;&nbsp;⚠ 401 未登录，请先登录</div><div style="color:#d98a76">&nbsp;&nbsp;✕ Uncaught TypeError: Cannot read 'name' of null（第 23 行）</div></div></div></div>
+      </div>
+
+      <section class="section">
+        <h2>这是什么</h2>
+        <p>控制台（Console）是按 F12 弹出的<b>开发者面板</b>，报错、日志、警告都打在这里。页面有问题，第一步就是打开控制台看有没有红字。</p>
+      </section>
+
+      <section class="section section-scenes">
+        <h2>你在哪儿见过它</h2>
+        <p>按 F12 弹出的开发者面板，报错、日志都打在这里。</p>
+      </section>
+
+      <section class="section">
+        <h2>容易搞混的</h2>
+        <ul><li><b>控制台 ≠ 命令行</b>：浏览器控制台是网页调试用，系统命令行是操作系统用，两码事。</li><li><b>红字 = 报错，黄字 = 警告</b>：红字必须看，黄字有时可忽略。</li></ul>
+      </section>
+
+      <section class="section">
+        <h2>给 AI 的话（复制就能用）</h2>
+        <div class="prompt-box">
+          <button class="copy-btn" type="button" data-copy-target="prompt-console">复制</button>
+          <div id="prompt-console">按 F12 打开控制台，帮我看红色报错说的是什么问题。</div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line)">
+        <p style="color:var(--ink-3);font-size:13px;font-style:italic">
+          这个叫 控制台（Console） / console。想顺手了解就说一声。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">vibe-bridge · 不教编程，只翻译</footer>
+
+    <script>
+      document.querySelector(".copy-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const target = document.getElementById(btn.dataset.copyTarget);
+        const text = target ? target.innerText : "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    </script>
+  </body>
+</html>
